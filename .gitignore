@@ -1,0 +1,29 @@
+# Python y entornos locales
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Credenciales y configuración local sensible
+.env
+.env.*
+!.env.example
+
+# Datos, pesos y resultados generados
+RGBT-3M/
+holdout_video9/
+videos/
+data/
+datasets/
+runs/
+wandb/
+*.mp4
+*.MP4
+*.pt
+*.pth
+*.onnx
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
