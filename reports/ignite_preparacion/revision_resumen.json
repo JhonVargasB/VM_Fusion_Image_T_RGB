@@ -1,0 +1,25 @@
+{
+  "sample_size": 48,
+  "geometry_edits": 13,
+  "sample_observed_fraction": 0.2708333333333333,
+  "stratified_point_estimate": 0.2615416129378895,
+  "geometry_edits_by_sequence": {
+    "0001": 4,
+    "0002": 3,
+    "0003": 3,
+    "0004": 3
+  },
+  "candidates_by_sequence": {
+    "0001": 3437,
+    "0002": 7052,
+    "0003": 4310,
+    "0004": 10017
+  },
+  "phenomenon_triage": {
+    "indeterminado": 44,
+    "posible_brasa": 2,
+    "compatible_con_llama_visible": 1,
+    "posible_superficie_caliente": 1
+  },
+  "limitations": "Inspección visual del asistente, 12 cajas aleatorias por secuencia, con objetivo foco compacto. Sin revisión humana independiente ni verdad terreno semántica. Las demás cajas siguen como candidatas."
+}

@@ -42,3 +42,20 @@ La salida incluye los PNG monocromáticos, el ajuste de las paletas y
 reutilizarse con `--lut-file` y un destino nuevo. La auditoría seleccionó
 Rainbow 1 en las cinco secuencias y obtuvo un RMSE por canal de 20,58 al
 reaplicar la LUT. Los valores recuperados son índices de visualización.
+
+## IGNITE
+
+El [diagnóstico de preparación](ignite_preparacion/diagnostico.txt), el
+[resumen estadístico](ignite_preparacion/resumen.json) y el
+[resumen de revisión visual](ignite_preparacion/revision_resumen.json)
+documentan los 1.854 pares procesados y las propuestas de focos calientes.
+
+```bash
+python scripts/prepare_ignite.py --root /ruta/IGNITE \
+  --supplement /ruta/archivos-complementarios
+```
+
+El script verifica los archivos contra el manifiesto original y escribe sus
+resultados en `reports/ignite_preparacion/` y `artifacts/ignite_candidate_v1/`.
+Si todos los pares están en la raíz original, se puede omitir `--supplement`.
+Las máscaras vacías quedan fuera de la versión candidata.

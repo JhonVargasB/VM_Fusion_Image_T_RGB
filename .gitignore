@@ -30,8 +30,10 @@ reports/**/*.jpg
 reports/**/*.jpeg
 reports/**/*.png
 reports/**/*.csv
+reports/**/*.npz
 !reports/flame2_dt/secuencias.csv
 reports/flame2_dt/dataset_audit.json
+reports/ignite/
 
 # Archivos del sistema
 .DS_Store
