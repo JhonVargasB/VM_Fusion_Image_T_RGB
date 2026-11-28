@@ -1,5 +1,148 @@
 # Dataset RGB–Térmico RGBT-3M
 
+## Desarrollo y comprobación de datos
+
+`VM_Project.ipynb` es el punto de partida del desarrollo experimental: objetivos,
+comparación de modelos, CUDA, preparación derivada y prueba de carga multicanal.
+Los scripts M0–M4 construyen y entrenan YOLO11n con los mismos datos preparados.
+
+## Experimentos por variante
+
+Cada variante tiene un YAML en `configs/models/` y un script independiente en
+`experiments/`. Los scripts usan `src/train.py` y guardan un registro por corrida
+en `runs/<variante>/`. Las comparaciones irán en `reports/`.
+
+| Variante | Script |
+|---|---|
+| M0 · RGB | `experiments/train_m0_rgb.py` |
+| M1 · Térmico | `experiments/train_m1_thermal.py` |
+| M2 · Fusión temprana de cuatro canales | `experiments/train_m2_ef4.py` |
+| M3 · Fusión de cuatro canales + ECA en P3 | `experiments/train_m3_ef4_eca.py` |
+| M4 · Fusión de cuatro canales + Coordinate Attention en P3 | `experiments/train_m4_ef4_ca.py` |
+
+Desde `Proyecto_VM`, con el entorno `ia` y el dataset derivado disponible:
+
+```bash
+python -m experiments.train_m2_ef4
+```
+
+M0–M4 ejecutan por defecto una prueba de **un solo paso del optimizador** con
+pesos preentrenados locales. Puedes indicar su ruta con `--weights`. Si omites
+esa opción, el script busca `yolo11n.pt` en el proyecto y en tu carpeta personal.
+M0–M4 requieren CUDA y usan la GPU 0 por defecto. Si PyTorch no tiene acceso
+a CUDA o a la GPU indicada con `--device`, el script muestra un aviso y se detiene.
+
+El entrenador registra en `runs/<variante>/smoke_test_*/first_step.json` la
+procedencia de los lotes, la arquitectura efectiva, la inicialización, la
+pérdida y el cambio de pesos. Los modelos conservan el Backbone y las rutas del
+Neck de YOLO11n y detectan humo, fuego y personas en P3/8, P4/16 y P5/32. M0 copia los
+filtros RGB, M1 usa su media para T y M2 añade esa media como cuarto canal.
+M3 y M4 heredan la inicialización de M2 desde los mismos pesos RGB. Cada variante
+aplica un módulo distinto después del C3k2 de P3. Su prueba verifica la ejecución,
+la forma, las conexiones de salida y que el optimizador actualice sus parámetros.
+
+Indicar `--epochs N` activa el entrenamiento durante N épocas, con la misma
+comprobación en el primer paso y validación sobre el video 1. La configuración
+común inicial usa SGD en FP32, LR 0,001, momentum 0,937, decay 0,0005, semilla 42
+y lotes de dos imágenes de 640 × 640.
+
+### M2 con aumentos moderados
+
+```bash
+python -m experiments.train_m2_ef4 --epochs 10 --batch 2 --device 0 --augmentation rgbt-moderate --train-metrics-every 1
+```
+
+El perfil conserva el volteo horizontal y añade en entrenamiento una escala
+de 0,90 a 1,15 y desplazamientos de hasta el 5 % por eje. La geometría se
+comparte entre RGB, térmica y cajas. El contraste de 0,85 a 1,15 y el brillo
+de ±20 niveles se aplican al RGB. La corrida queda en `runs/m2_ef4/` con el sufijo
+`_rgbt_moderate` y su configuración se registra en `first_step.json`.
+La evaluación de train y la validación se hacen sin aumentos.
+
+### Métricas y tiempo de entrenamiento
+
+Cada entrenamiento guarda `results.csv` en su carpeta de corrida. Allí quedan
+las pérdidas, la precisión, el recall, mAP50, mAP50–95 y el tiempo acumulado en
+segundos por época. Al terminar, `validation_summary.json` registra la validación
+de `weights/best.pt` sobre el video 1. Incluye precisión, recall, F1, AP50 y
+AP50–95 por clase, junto con el número de imágenes e instancias por clase.
+Distingue el tiempo acumulado de las épocas del tiempo total del entrenador,
+que también incluye su preparación y la validación final de `best.pt`.
+
+Para medir también precisión, recall y mAP en entrenamiento, pasa
+`--train-metrics-every 1` al iniciar una corrida con `--epochs`. El entrenador
+evalúa los pares de entrenamiento sin aumentos con los mismos pesos EMA que
+usa para validar esa época. Los resultados y el tiempo de esa pasada se
+guardan en `train_metrics.csv`. Usa `--train-metrics-every 5` para medir cada
+cinco épocas. La opción viene desactivada porque requiere una pasada extra.
+`python -m src.plot_curves` lee ese CSV cuando está disponible y superpone ambas curvas.
+
+Para comparar corridas terminadas, ejecuta `python -m src.evaluate` desde
+`Proyecto_VM`. Muestra una tabla y exporta `reports/validation_comparison.csv`
+y `reports/validation_by_class.csv`.
+
+## Preparación para entrenamiento
+
+`datos.py` implementa la preparación y el cargador de pares. El notebook usa
+`artifacts/prepared_by_video/`, configurado en `configs/split_by_video.json`.
+
+| Partición | Videos | Pares | Proporción de desarrollo |
+|---|---|---:|---:|
+| Entrenamiento | 3, 4, 5, 10 | 7.542 | 72,1 % |
+| Validación | 1 | 1.623 | 15,5 % |
+| Test de desarrollo | 2, 8 | 1.295 | 12,4 % |
+| Prueba final reservada | 9 | 760 | — |
+
+La división se hace por videos completos. Los tres conjuntos de desarrollo
+contienen las tres clases. RGB, IR y etiquetas permanecen juntos, y A/B/C/D
+comparten las mismas muestras. Validación se usa para seleccionar modelos y
+ajustes. El test de desarrollo se usa con la configuración ya fijada. La
+prueba final se hará aparte con los MP4 del video 9, una vez fijados también
+los ajustes de inferencia, seguimiento y alertas. Los videos 6 y 7 se conservan
+como MP4 originales. La preparación aleatoria 80/20 queda como antecedente.
+
+La versión derivada conserva enlaces a las imágenes y copia solo etiquetas. Se
+elimina una caja de fuego de área cero y una anotación repetida de persona,
+registradas en `preparation.json`. `pairs.json` conserva las rutas de origen.
+Los mapeos explícitos en A/B/C/D.yaml sustituyen los classes.txt inconsistentes.
+La versión de desarrollo original y el holdout permanecen intactos.
+
+Los lotes se cargan como uint8; Ultralytics convierte a float y divide por 255
+una sola vez. No se usa normalización ImageNet ni min–max por imagen. Los pares
+comparten resize, padding a 640×640 y flip horizontal (solo train). No se guardan
+copias de cuatro/seis canales ni se precarga todo en RAM.
+
+**Usar los scripts de experimentos para entrenar y validar con los YAML
+generados.** El entrenador común deriva de `FusionTrainer` y usa el cargador
+adaptado de ambas modalidades. La evaluación independiente del test y la prueba
+final en video se implementarán aparte.
+
+El entorno `ia` probado tiene PyTorch 2.12.0+cu130 y Ultralytics 8.4.60. Se
+verificó una operación CUDA en la GTX 1650, batches de 1/3/4/6 canales y su
+normalización. Una sesión restringida puede no acceder al dispositivo.
+
+Pruebas sintéticas de geometría y limpieza:
+
+```bash
+python -m unittest test_datos -v
+```
+
+La auditoría previa está separada en `comprobacion.py`. Revisa inventario,
+aislamiento de video9, etiquetas YOLO, distribuciones, imágenes y redundancia
+térmica, y construye ejemplos de entradas de 1/3/4/6 canales.
+
+```bash
+python comprobacion.py
+# Opcional: mostrar también las figuras en pantalla
+python comprobacion.py --show
+```
+
+Requiere numpy, Pillow y matplotlib. No necesita GPU. `RGBT_DATA_ROOT` permite
+cambiar la ubicación del dataset. Guarda el manifiesto, resumen y figuras en
+`artifacts/preparation/` (excluido de Git), sin modificar los datos originales.
+No hace falta repetir esta auditoría para cada sesión del notebook. La versión
+derivada aplica la limpieza documentada y el split configurado antes de entrenar.
+
 ## Rutas
 
 - Dataset procesado: `/media/jhon/DATOS/UNAL/RGB_IR_RGBT3M_Dataset/RGBT-3M`
@@ -24,7 +167,8 @@ selección de modelos ni ajuste de seguimiento o alertas.
 
 En `videos/` quedan 18 MP4 (9 pares). Los dos originales de video9 están en
 `holdout_video9/videos/`. La separación heredada train/test de los siete videos
-procesados restantes aún mezcla secuencias; queda pendiente redefinirla por video.
+procesados restantes aún mezcla secuencias. La preparación derivada descrita
+arriba sustituye esa división para el entrenamiento del proyecto.
 El paper llama validación al split almacenado como test.
 
 Estructura de la reserva:
@@ -175,15 +319,8 @@ Después de retirar el humo quedan 1.712 archivos de etiquetas vacíos en train 
 754 en test. Estas imágenes son fondos válidos si el entrenamiento admite
 muestras negativas.
 
-## Precaución sobre la división train/test
+## División heredada y división actual
 
-Originalmente, train y test contenían fotogramas de los mismos ocho videos;
-tras reservar video9 siguen compartiendo los otros siete videos procesados. Esto
-puede causar fuga temporal: fotogramas casi consecutivos de una secuencia pueden
-estar en ambos conjuntos y producir métricas demasiado optimistas.
-
-Para medir generalización entre escenas se recomienda crear una división por
-videos completos, dejando algunos videos exclusivamente para test. Antes de
-hacerlo conviene comprobar que las tres clases queden suficientemente
-representadas en ambas particiones.
-
+Las carpetas originales `train` y `test` mezclan fotogramas de los mismos
+videos. La preparación actual reúne esos fotogramas y los distribuye por
+secuencia completa según `configs/split_by_video.json`.

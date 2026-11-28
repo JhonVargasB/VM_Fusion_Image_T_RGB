@@ -17,12 +17,21 @@ videos/
 data/
 datasets/
 runs/
+artifacts/
 wandb/
 *.mp4
 *.MP4
 *.pt
 *.pth
 *.onnx
+
+# Reportes regenerables y ejemplos con imágenes de los datasets
+reports/**/*.jpg
+reports/**/*.jpeg
+reports/**/*.png
+reports/**/*.csv
+!reports/flame2_dt/secuencias.csv
+reports/flame2_dt/dataset_audit.json
 
 # Archivos del sistema
 .DS_Store

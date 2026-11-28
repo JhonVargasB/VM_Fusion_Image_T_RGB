@@ -1,0 +1,112 @@
+Diagnóstico de FLAME2-DT para YOLO11n RGB + térmico
+
+Descarga y organización
+
+La revisión descargada a215d7ad269946fa0c0562f8a0885c37f635a0e0 contiene
+16.641 archivos (1.307.174.206 bytes), todos con contenido acorde a los
+ETag de su caché local. Se comprobaron 8.960 JPEG por SHA-256 y 7.681 TXT
+por Git blob SHA-1. No quedaron archivos parciales, faltantes según la
+caché ni discrepancias de hash. Dos copias RGB de la etiqueta del
+fotograma 5_frame_0239 están vacías en la fuente. La variante fusionada
+sí tiene anotaciones para ese fotograma.
+
+En RGB_IR_fuse_labels, images/{train,val} contiene los fotogramas RGB,
+image/{train,val} los térmicos y labels/{train,val} las cajas fusionadas.
+Hay 1.280 tríos por nombre de fotograma (1.024 train, 256 val), con
+1.280 imágenes por modalidad a 640 × 512 y ninguna sin pareja o etiqueta.
+Se decodificaron los 2.560 archivos de imagen de esta variante. Los RGB
+coinciden por hash con los de ambos paquetes RGB y los térmicos con
+IR/images. Las otras variantes del espejo contienen copias y etiquetas
+alternativas de los mismos fotogramas.
+
+Canales, alineamiento y anotaciones
+
+Los 1.280 JPEG térmicos están en pseudocolor. Ninguno tiene los tres
+canales idénticos. En la imagen mediana, el máximo y mínimo de los tres
+canales difieren por más de dos niveles en el 99,9988 % de los píxeles.
+Antes de alimentar el cuarto canal, buscar IR nativo o una paleta
+documentada y validar su conversión y normalización. Una conversión
+directa a luminancia no permite recuperar temperaturas físicas.
+
+Se revisaron visualmente diez pares de los cinco prefijos. En varias
+muestras coinciden aproximadamente referencias como caminos, vehículos
+y el terreno, con desplazamientos locales visibles, por ejemplo cerca
+del vehículo de 6_frame_0186. Las muestras con pocos puntos comunes no
+permiten verificar la alineación. La revisión no certifica registro
+píxel a píxel ni sincronización de los 1.280 pares. Antes de usar cajas
+de ambas modalidades como anotación común, medir el error con referencias
+estáticas por secuencia y revisar los pares con mayor desplazamiento.
+
+La variante fusionada tiene 34.017 cajas. Hay 29.613 de fuego (FLAME ID 0,
+RGBT-3M ID 1) y 4.404 de humo (FLAME ID 1, RGBT-3M ID 0). Son la suma
+de las cajas RGB e IR en los 1.280 fotogramas. De las cajas de fuego,
+27.117 provienen de IR y 2.496 de RGB. Las 4.404 de humo provienen de
+RGB. No hay cajas numéricamente idénticas dentro de un mismo archivo
+fusionado. Revisar si cajas distintas de ambos sensores representan la
+misma instancia, y si los focos térmicos pequeños siguen el criterio de
+anotación de RGBT-3M.
+
+Se encontraron 1.022 cajas que rebasan el borde en menos de 0,01 píxeles,
+distribuidas en 273 imágenes, y seis de área cero (cinco de fuego y una
+de humo). En la futura copia derivada, recortar las primeras a los
+límites de la imagen y excluir las segundas. Los TXT originales quedan
+como fuente de la auditoría.
+
+FLAME no incluye la clase persona (ID 2 en RGBT-3M). Se observan tres
+personas sin etiqueta en 7_frame_0106 (train) y tres en 7_frame_0054
+(val), entre otras posibles escenas. Con las etiquetas actuales, un
+detector de tres clases entrenado con la pérdida habitual puede aprender
+a tratar a esas personas como fondo.
+
+Procedencia y fuga temporal
+
+Los prefijos 3, 4, 5, 6 y 7 se corresponden de forma plausible con los
+pares de video del mismo número de FLAME 2. Los archivos locales no
+documentan una relación verificable fotograma a fotograma con los videos
+originales o sus marcas de tiempo. La fuente original describe un
+incendio prescrito en el norte de Arizona en 2021. Para garantizar la
+independencia por evento, tratar los cinco prefijos como un solo evento.
+
+Prefijo   Total   Train   Val   Val con vecino train a un índice
+3           291     231    60                             59
+4           291     229    62                             61
+5           259     218    41                             39
+6           191     158    33                             30
+7           248     188    60                             59
+Total     1.280   1.024   256                            248
+
+Los cinco prefijos se repiten entre train y val. El 96,9 % de val tiene
+un fotograma de train a un índice de distancia dentro del mismo prefijo.
+El hash perceptual encontró 50 de 256 imágenes RGB de val con al menos
+una imagen de train del mismo prefijo a una distancia de hasta 4 bits
+sobre 63. Este umbral indica similitud candidata y no identidad. El
+problema temporal existe aunque no haya RGB idénticos por hash entre
+train y val. Una comprobación adicional por SHA-256 halló cero imágenes
+idénticas entre FLAME2-DT y los 20.920 archivos RGB/IR del manifiesto de
+desarrollo de RGBT-3M. El video 9 quedó fuera de esa comparación.
+
+Propuesta de integración
+
+1. Tras validar el cuarto canal y el alineamiento, generar una copia
+   derivada con un manifiesto por fuente, evento, video y fotograma,
+   cajas válidas y el mapa de clases anterior.
+2. Agregar el evento FLAME completo solo a entrenamiento. Conservar
+   RGBT-3M train 3/4/5/10, validación 1 y test 2/8. El video 9 queda
+   reservado como prueba final. Si se evalúa generalización a FLAME
+   como prueba externa, dejar el evento FLAME completo fuera del ajuste.
+3. Para mezclar los datos en un YOLO de tres clases, completar las
+   etiquetas de personas en todas las imágenes FLAME a incorporar, o
+   aplicar una pérdida de clasificación que ignore persona en las
+   imágenes de anotación parcial. Con el entrenamiento habitual, la
+   alternativa es preentrenar FLAME con fuego y humo y transferir los
+   pesos compatibles a un modelo de tres clases ajustado con RGBT-3M.
+4. En la futura comparación, conservar las particiones y el protocolo
+   de RGBT-3M. Medir recall y precisión por clase para detectar efectos
+   sobre persona, además de los resultados agregados.
+
+Fuentes
+
+Espejo auditado: https://huggingface.co/datasets/ObjEarth/ObjEarth-Data/tree/main/FLAME2-DT
+Repositorio de FLAME2-DT: https://github.com/Philharmy-Wang/FLAME2_DT
+Colección original FLAME 2: https://open.clemson.edu/all_data/3173/
+Artículo original de FLAME 2: https://par.nsf.gov/servlets/purl/10428807

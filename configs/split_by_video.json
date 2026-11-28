@@ -1,0 +1,10 @@
+{
+  "strategy": "disjoint_videos",
+  "videos_by_split": {
+    "train": [3, 4, 5, 10],
+    "val": [1],
+    "test": [2, 8]
+  },
+  "holdout_video": 9,
+  "output_directory": "artifacts/prepared_by_video"
+}

@@ -1,7 +1,7 @@
 # Prueba final independiente — video9
 
 Reservado el 13 de noviembre de 2026. Este conjunto se excluye del entrenamiento,
-la validación de desarrollo, la selección de hiperparámetros y el ajuste de
+la validación y el test de desarrollo, la selección de hiperparámetros y el ajuste de
 trackers o alertas. La evaluación final no debe usarse para reajustar modelos.
 
 ## Contenido
@@ -37,5 +37,8 @@ sus anotaciones. El mapeo correcto de esa variante es 0 fire, 1 person.
 
 Este holdout corresponde a una sola secuencia; sus resultados no bastan para
 demostrar generalización a todos los escenarios. Las imágenes no proporcionan
-IDs de seguimiento. El protocolo de entrenamiento/validación de los videos
-restantes todavía está pendiente de definir por secuencias completas.
+IDs de seguimiento. El protocolo actual divide los videos restantes por secuencia
+completa en entrenamiento, validación y test. Video9 permanece fuera de los tres
+conjuntos y su par de MP4 queda reservado para la prueba final con la
+configuración fijada. Consultar `configs/split_by_video.json` y el README del
+proyecto para el reparto actual.

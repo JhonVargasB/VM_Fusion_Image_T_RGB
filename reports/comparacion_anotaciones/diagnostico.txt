@@ -1,0 +1,218 @@
+Comparación de anotaciones de detección
+RGBT-3M · FLAME2-DT · D-Fire
+
+Alcance y método
+
+Se auditaron los TXT originales de 10.460 pares de desarrollo de RGBT-3M,
+en ambas variantes de etiquetas, los 1.280 pares de FLAME2-DT con etiquetas
+RGB, IR y fusionadas, y las 21.527 imágenes de D-Fire. Las comparaciones
+usan las particiones del material original para localizar archivos.
+El video 9 se mantuvo fuera de la auditoría y de todos los ejemplos.
+
+Todas las filas no vacías tienen cinco campos en formato YOLO
+clase x_centro y_centro ancho alto. El ancho y el centro horizontal se
+expresan respecto al ancho de la imagen. El alto y el centro vertical,
+respecto al alto. La referencia tiene el origen arriba a la izquierda.
+Para dibujar, se usan (x ± w/2) × ancho y (y ± h/2) × alto.
+Son cajas alineadas a los ejes, sin ángulo, vértices orientados ni máscaras
+en los TXT inspeccionados. La referencia a precisión de píxel en el README
+de FLAME2-DT describe el protocolo, mientras que los archivos locales
+proporcionan rectángulos. No faltan imágenes ni etiquetas por nombre.
+
+Las distribuciones geométricas se calcularon sobre cajas de área positiva
+tras recortar virtualmente sus esquinas a la imagen. Los conteos de objetos
+usan las filas originales, incluidas las de área cero y la duplicada.
+En los solapamientos se descartan intersecciones de área cero, se calculan
+IoU e intersección respecto al área menor. El recorte para medir y dibujar
+no modifica archivos. Las figuras no recodifican los originales.
+
+Clases y referencia espacial
+
+RGBT-3M, 640 × 480 para los 10.460 pares auditados.
+  labels_all usa 0 humo, 1 fuego, 2 persona. Se muestra sobre el RGB
+  registrado como referencia operativa de la fusión. Las dos modalidades
+  comparten rejilla, de acuerdo con el registro descrito en el artículo.
+  No hay un campo por fila que indique en qué sensor se trazó cada caja.
+  En 10.460 de 10.460 pares, labels_no_smoke es el mismo multiconjunto
+  de fuego y persona, con las mismas coordenadas y 0 fuego, 1 persona.
+  Sus classes.txt indican erróneamente el mapa de tres clases de labels_all.
+  La copia preparada por el proyecto ya emplea el mapa efectivo.
+
+FLAME2-DT, 640 × 512 para los 1.280 pares auditados.
+  Variante RGB, 0 fuego y 1 humo, sobre el visible original.
+  Variante IR, 0 fuego, sobre la imagen térmica. Su classes.txt incluye
+  humo, pero ningún TXT de fotograma IR usa ese ID.
+  Variante fusionada, 0 fuego y 1 humo. En 1.280 de 1.280 fotogramas
+  coincide exactamente con la suma de las dos listas de cajas. Esa igualdad
+  confirma el origen de las filas y el hecho de que se ofrecen en una
+  rejilla común. Queda por verificar la precisión local del registro para
+  los usos que exigen correspondencia espacial estricta.
+
+D-Fire, 3.366 resoluciones almacenadas. 1280 × 720 (9.167 imágenes)
+y 640 × 360 (4.132) son las más frecuentes.
+  0 humo, 1 fuego. Cada caja usa la referencia de su propia imagen,
+  sin un par IR registrado ni una modalidad declarada por etiqueta.
+  Hay imágenes de vigilancia en color y monocromáticas. Por ejemplo,
+  PublicDataset00003 tiene un frente brillante en imagen nocturna
+  monocromática. Los archivos auditados no permiten clasificarlo como
+  captura térmica radiométrica. No asignar una resolución fija a D-Fire.
+  WEB02822 tiene orientación EXIF 6 y su TXT está vacío. Tres archivos
+  registran el valor EXIF 0. Las dimensiones de esta auditoría son las
+  almacenadas. Si se normaliza la orientación al decodificar, comprobar
+  que la imagen y sus coordenadas se mantengan en la misma referencia.
+
+Conteos originales y tamaños
+
+Variante                    Imágenes   Fuego   Humo  Persona  Cajas/img
+RGBT-3M labels_all            10.460  10.555  13.564  4.368      2,72
+RGBT-3M labels_no_smoke       10.460  10.555       0  4.368      1,43
+FLAME2-DT RGB                  1.280   2.496   4.404      0      5,39
+FLAME2-DT IR                   1.280  27.117       0      0     21,19
+FLAME2-DT fusionado            1.280  29.613   4.404      0     26,58
+D-Fire RGB                    21.527  14.692  11.865      0      1,23
+
+D-Fire tiene 9.838 TXT vacíos y 11.689 fotogramas con al menos una fila.
+FLAME2-DT RGB tiene 1.279 fotogramas con filas. Los demás conjuntos
+principales tienen cajas en todos los fotogramas. FLAME2-DT fusionado
+alcanza 100 cajas en un fotograma, D-Fire alcanza 23 y RGBT-3M alcanza 10.
+La frecuencia de una clase ausente de la taxonomía no dice si ese objeto
+aparece en las imágenes.
+
+Medianas geométricas. Ancho y alto como porcentaje de su eje. Área como
+porcentaje del área de su fotograma. Se incluyen las dimensiones en píxeles
+y los percentiles p0, p10, p25, p50, p75, p90, p99 y p100 en resumen.json.
+
+Variante                Clase      Ancho %      Alto %      Área %
+RGBT-3M labels_all      Fuego         3,44        5,63       0,195
+                        Humo         17,34       24,38       5,134
+                        Persona       3,28        5,00       0,172
+FLAME2-DT RGB           Fuego         2,53        2,97       0,077
+                        Humo         26,43       29,77       8,138
+FLAME2-DT IR            Fuego         7,25        7,67       0,571
+FLAME2-DT fusionado      Fuego         6,49        7,01       0,470
+                        Humo         26,43       29,77       8,138
+D-Fire                  Fuego         6,71        7,78       0,539
+                        Humo         35,78       37,78      14,242
+
+RGBT-3M tiene 94,3 % de cajas de fuego por debajo del 1 % de la imagen,
+FLAME2-DT tiene 97,6 % en RGB y 60,8 % en IR, y D-Fire tiene 64,4 %.
+La densidad térmica de FLAME2-DT y las cajas grandes de D-Fire pueden
+cambiar la distribución de escalas aprendida por el modelo.
+
+Integridad y solapamiento
+
+  RGBT-3M labels_all tiene 571 cajas con alguna esquina fuera por hasta
+  0,00032 px, una caja de fuego de área cero y una fila extra duplicada
+  de persona en video2_frame_00294. En labels_no_smoke se repiten ambas
+  incidencias de las mismas instancias (16 bordes por hasta 0,00024 px).
+  FLAME fusionado tiene 1.022 bordes fuera por hasta 0,005 px y seis cajas
+  de área cero (cinco fuego y una humo). La variante RGB aporta 158 de los
+  bordes y cuatro de área cero. IR aporta 864 y dos, respectivamente.
+  D-Fire tiene 379 cajas que exceden bordes, 376 por más de medio píxel,
+  225 por más de un píxel y una por 55 px (WEB09363). Hay 18 cajas
+  de área cero (7 fuego y 11 humo) y ocho cajas de humo con al menos
+  un campo geométrico fuera de [0,1]. Los totales por hallazgo pueden
+  compartir filas. Las demás cajas exteriores pueden tener sus cuatro
+  valores normalizados válidos pero sus esquinas fuera.
+  Ni FLAME2-DT ni D-Fire tienen duplicados exactos por clase y coordenadas
+  dentro de un fotograma. RGBT-3M tiene el duplicado citado, que aparece
+  en ambas variantes. No contar las copias del mismo archivo entre variantes
+  como duplicación de instancias dentro de una variante.
+
+  Pares de fuego del mismo fotograma con IoU ≥ 0,5
+  RGBT-3M 0; FLAME RGB 0; FLAME IR 0; FLAME fusionado 12; D-Fire 3.
+  En FLAME, de 2.496 cajas RGB de fuego, 2.029 tienen alguna caja IR
+  cuya intersección cubre ≥90 % de la menor. Solo 12 cajas RGB alcanzan
+  IoU ≥0,5 con una IR. El criterio de cobertura es direccional por
+  objeto y admite relaciones uno-a-varios. El solapamiento no certifica
+  que dos cajas representen la misma instancia. Se observan objetos RGB
+  pequeños contenidos en zonas térmicas más amplias.
+  El humo puede contener focos y personas. Por ejemplo, los pares con
+  cobertura de al menos el 90 % del área menor entre humo y fuego son
+  3.731 en RGBT-3M, 22.821 en FLAME fusionado y 6.145 en D-Fire.
+  No suprimir etiquetas de distintas clases por superponerse.
+
+Criterios observados en las figuras
+
+RGBT-3M. Las cajas de humo abarcan penachos visibles; en algunos casos
+hay más de una caja en el fotograma. El fuego de las muestras se delimita
+como un foco compacto, asociado a llama o una señal luminosa/caliente.
+En video3_frame_02159, hay una región térmica brillante más amplia que
+las cajas publicadas de fuego. Se encuadran personas como instancias
+individuales. La anotación térmica reutiliza esas cajas y omite el humo.
+El protocolo disponible no aporta una regla de umbral o de cobertura
+para considerar una superficie caliente como fuego.
+
+FLAME2-DT. El RGB encuadra llamas o regiones de combustión visibles, y
+humo desde penachos hasta prácticamente todo el cuadro. IR incluye muchos
+focos y también superficies térmicas amplias sin llama RGB discernible.
+4_frame_0152 muestra esa diferencia: el RGB está cubierto
+de humo y la térmica tiene varias zonas de fuego etiquetadas, incluida
+una caja extensa que engloba varios focos. 7_frame_0106 muestra focos
+térmicos pequeños y tres personas visibles sin etiqueta. Estas muestras
+no permiten distinguir llama oculta de brasas o superficie caliente, ni
+inferir un umbral físico a partir del pseudocolor. Las cajas amplias
+describen regiones anotadas, sin prometer un perímetro completo del evento.
+
+D-Fire. Se observan cajas pequeñas alrededor de focos luminosos,
+rectángulos amplios de frentes visibles de llama y penachos grandes.
+WEB01945 muestra grupos separados de llama dentro de una caja de humo;
+WEB01946 tiene humo y varias personas sin caja. Los TXT vacíos indican que
+no se anotó fuego ni humo. Dado el origen variado de las imágenes, una
+fuente brillante nocturna no confirma un criterio térmico homogéneo.
+Los ejemplos evidencian criterios observados, sin extrapolar a todas las
+imágenes ni identificar objetos fuera de la taxonomía.
+
+Compatibilidad para transferencia
+
+La geometría YOLO es común. La supervisión de fuego cambia por modalidad,
+tamaño y densidad de cajas. El formato permite transferir pesos entre
+experimentos, pero la mezcla directa de todas las etiquetas variaría la
+definición operativa de fuego y dejaría personas sin supervisión.
+
+D-Fire a RGBT-3M. Preentrenamiento RGB en humo y fuego conservando IDs
+0 y 1. Revisar las 379 cajas exteriores (sobre todo los desbordamientos
+materiales), descartar degeneradas y asegurar que la decodificación
+respeta la orientación de referencia. Agrupar fuentes temporales de D-Fire
+para cualquier evaluación propia. Transferir capas compatibles a YOLO11n
+de cuatro canales, inicializar de forma explícita el cuarto canal y
+adaptar el clasificador a tres clases. Ajustar y evaluar con el reparto
+por video de RGBT-3M.
+
+FLAME2-DT a RGBT-3M. Para transferencia RGB, empezar por sus etiquetas
+RGB de humo y fuego. Para transferencia multimodal, validar la rejilla y
+usar una representación térmica consistente, por ejemplo el índice
+Rainbow 1 derivado en la auditoría previa. Remapear 0 fuego a 1 y 1 humo
+a 0, conservar la procedencia RGB/IR y decidir si los focos bajo humo
+integran el criterio de fuego del objetivo. Si se conservan ambos sensores
+en una sola etiqueta, revisar grupos de cajas por instancia. Evitar
+eliminar automáticamente parejas por IoU o por contención. Corregir
+bordes y cajas degeneradas solo en una copia derivada. Mantener el
+evento completo de FLAME fuera de las particiones de prueba cuando
+se use para ajustar pesos.
+
+Para combinar D-Fire o FLAME2-DT directamente en un entrenamiento de tres
+clases, completar las etiquetas de persona o usar una pérdida que no
+penalice esa clase en sus imágenes con anotación parcial. El humo en el
+IR de FLAME2-DT también debe tratarse como clase sin supervisión en una
+rama exclusivamente térmica. Una alternativa que evita adaptar la pérdida
+es el preentrenamiento de dos clases seguido de ajuste con RGBT-3M.
+
+En todas las variantes, usar W y H originales y aplicar la misma geometría
+a imágenes emparejadas y cajas. Si se hace letterbox, transformar las
+esquinas por escala y relleno, recortar y renormalizar en el plano de
+salida. Conservar el video 9 para la prueba final.
+
+Archivos
+  resumen.json                 Inventarios, distribuciones y cruces RGB/IR.
+  objetos_por_fotograma.csv      Conteo de objetos por clase e imagen.
+  cajas_invalidas.csv           Archivo, línea, ID, problema y exceso.
+  solapamientos.csv             Pares con IoU ≥0,8 o cobertura menor ≥0,9.
+  flame_cruce_rgb_ir.csv         Mejor IoU y máxima cobertura por caja RGB.
+  distribuciones.png            Curvas acumuladas de ancho, alto y área.
+  ejemplos/                     Imágenes originales con cajas superpuestas.
+
+Fuentes
+  RGBT-3M: https://www.mdpi.com/2072-4292/17/15/2593#sec2-remotesensing-17-02593
+  FLAME2-DT: https://github.com/Philharmy-Wang/FLAME2_DT
+  D-Fire: https://github.com/gaia-solutions-on-demand/DFireDataset

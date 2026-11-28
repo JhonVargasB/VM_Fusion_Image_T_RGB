@@ -1,0 +1,6 @@
+sequence,frames_total,train,val,first_number,last_number,val_with_train_neighbor_at_gap_1,median_gap,val_with_rgb_phash_distance_le_4,identical_rgb_hashes_between_splits
+3,291,231,60,0,290,59,1.0,8,0
+4,291,229,62,0,305,61,1.0,0,0
+5,259,218,41,3,276,39,1.0,11,0
+6,191,158,33,0,191,30,1.0,4,0
+7,248,188,60,0,247,59,1.0,27,0

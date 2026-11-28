@@ -1,0 +1,44 @@
+# Reportes
+
+Esta carpeta reúne las comparaciones entre modelos y el informe final del video 9. Los registros de cada corrida se guardan en `runs/<variante>/<corrida>/`.
+
+`python -m src.evaluate` genera los CSV de comparación global y por clase con
+los resultados de validación guardados en las corridas completas.
+
+`python -m src.plot_curves` genera las curvas de pérdidas y métricas en
+`reports/curvas/` a partir del último `results.csv` de cada modelo. También acepta
+rutas a CSV específicos como argumentos. Una corrida interrumpida aparece hasta
+la última época registrada.
+Si hay un `train_metrics.csv`, la gráfica de métricas también muestra las
+mediciones de entrenamiento junto a las de validación.
+
+## Auditorías de datasets
+
+- [Diagnóstico de FLAME2-DT](flame2_dt/diagnostico.txt) y [conteos por secuencia](flame2_dt/secuencias.csv).
+- [Comparación de anotaciones de RGBT-3M, FLAME2-DT y D-Fire](comparacion_anotaciones/diagnostico.txt)
+  y [resumen estadístico](comparacion_anotaciones/resumen.json).
+
+Desde la raíz del proyecto, en el entorno `ia`, se pueden regenerar los
+inventarios completos, las tablas por imagen y los ejemplos visuales.
+
+```bash
+python scripts/audit_flame2_dt.py --root /ruta/Datasets/FLAME2-DT
+python scripts/compare_dataset_annotations.py --root /ruta/RGB_IR_RGBT3M_Dataset
+```
+
+Para recuperar el canal térmico de FLAME2-DT, usar el
+[SDK térmico oficial de DJI 1.4](https://dl.djicdn.com/downloads/dji_thermal_sdk/20221108/dji_thermal_sdk_v1.4_20220929.zip)
+extraído, con las bibliotecas Linux x64 y las muestras M2EA.
+
+```bash
+dji_sdk_root=/ruta/al/sdk-extraido
+LD_LIBRARY_PATH="$dji_sdk_root/tsdk-core/lib/linux/release_x64" \
+  python scripts/recover_flame2_thermal.py --root /ruta/Datasets/FLAME2-DT \
+  --sdk-root "$dji_sdk_root"
+```
+
+La salida incluye los PNG monocromáticos, el ajuste de las paletas y
+`paletas_rgb.npz` en `artifacts/flame2_dt_thermal/`. La misma tabla puede
+reutilizarse con `--lut-file` y un destino nuevo. La auditoría seleccionó
+Rainbow 1 en las cinco secuencias y obtuvo un RMSE por canal de 20,58 al
+reaplicar la LUT. Los valores recuperados son índices de visualización.

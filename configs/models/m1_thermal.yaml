@@ -1,0 +1,4 @@
+model: yolo11n
+dataset: B
+channels: 1
+attention: null
