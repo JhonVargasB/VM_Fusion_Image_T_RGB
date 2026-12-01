@@ -1,0 +1,59 @@
+{
+  "checkpoint": "runs/m6_mf_cpca/train_20261129T171602781613Z/weights/best.pt",
+  "checkpoint_sha256": "85889984b107d10af789dbe785581869624ba884d800520e011b13dfbdeadec8",
+  "epoch": 13,
+  "video": 1,
+  "frames": 1623,
+  "mode": "flatten_rgb",
+  "dataset_fingerprint": "ce6059f037a96b421939ff0fd87b3464e2480cceadb8d2a9c68fb3e784e88e13",
+  "device": "cuda:0",
+  "classes": [
+    {
+      "class": "smoke",
+      "instances": 249,
+      "precision": 0.0,
+      "recall": 0.0,
+      "ap50": 0.0,
+      "ap50_95": 0.0,
+      "tp_conf025": 0,
+      "fp_conf025": 0
+    },
+    {
+      "class": "fire",
+      "instances": 1623,
+      "precision": 0.6665002496255616,
+      "recall": 0.822550831792976,
+      "ap50": 0.6755038913195675,
+      "ap50_95": 0.19371650530522072,
+      "tp_conf025": 1041,
+      "fp_conf025": 269
+    },
+    {
+      "class": "person",
+      "instances": 1609,
+      "precision": 0.0,
+      "recall": 0.0,
+      "ap50": 0.0,
+      "ap50_95": 0.0,
+      "tp_conf025": 0,
+      "fp_conf025": 0
+    }
+  ],
+  "fire_by_size": {
+    "small": {
+      "targets": 680,
+      "matched": 251,
+      "recall": 0.36911764705882355
+    },
+    "medium": {
+      "targets": 943,
+      "matched": 790,
+      "recall": 0.8377518557794273
+    },
+    "large": {
+      "targets": 0,
+      "matched": 0,
+      "recall": null
+    }
+  }
+}

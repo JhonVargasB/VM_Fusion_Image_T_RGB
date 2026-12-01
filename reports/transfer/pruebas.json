@@ -1,0 +1,100 @@
+{
+  "unit_tests_passed": 11,
+  "smoke_device": "cpu",
+  "smoke_seconds_wall": 16.3,
+  "optimizer_steps_distinct": 11,
+  "steps_by_stage": {
+    "rgbt3m": 6,
+    "dfire": 1,
+    "flame2_dt": 2,
+    "ignite": 2
+  },
+  "pipelines": [
+    {
+      "strategy": "p0",
+      "stages": [
+        "rgbt3m"
+      ],
+      "auxiliary_reused": [],
+      "report": "runs/transfer/smoke/m2_p0/train_final_verification_36fa7f12dbed/pipeline.json"
+    },
+    {
+      "strategy": "p1",
+      "stages": [
+        "dfire",
+        "rgbt3m"
+      ],
+      "auxiliary_reused": [],
+      "report": "runs/transfer/smoke/m2_p1/train_final_verification_d11b6774a448/pipeline.json"
+    },
+    {
+      "strategy": "p2",
+      "stages": [
+        "flame2_dt",
+        "rgbt3m"
+      ],
+      "auxiliary_reused": [],
+      "report": "runs/transfer/smoke/m2_p2/train_final_verification_4c8c4dd300eb/pipeline.json"
+    },
+    {
+      "strategy": "p3",
+      "stages": [
+        "dfire",
+        "flame2_dt",
+        "rgbt3m"
+      ],
+      "auxiliary_reused": [
+        "dfire"
+      ],
+      "report": "runs/transfer/smoke/m2_p3/train_final_verification_8a1a1ca6aa02/pipeline.json"
+    },
+    {
+      "strategy": "p4",
+      "stages": [
+        "ignite",
+        "rgbt3m"
+      ],
+      "auxiliary_reused": [],
+      "report": "runs/transfer/smoke/m2_p4/train_final_verification_8980b5ae245e/pipeline.json"
+    },
+    {
+      "strategy": "p5",
+      "stages": [
+        "dfire",
+        "flame2_dt",
+        "ignite",
+        "rgbt3m"
+      ],
+      "auxiliary_reused": [
+        "dfire",
+        "flame2_dt"
+      ],
+      "report": "runs/transfer/smoke/m2_p5/train_final_verification_9ad769cc4aa5/pipeline.json"
+    }
+  ],
+  "resume_test": {
+    "device": "cpu",
+    "last_saved_epoch": 1,
+    "final_epoch": 2,
+    "updates": 4,
+    "samples": 8,
+    "live_weights_exact_on_resume": true,
+    "optimizer_restored": true,
+    "analysis_and_benchmark_smoke": true
+  },
+  "time_estimate": {
+    "historical_run": "runs/m2_ef4/train_20261126T043633281567Z/results.csv",
+    "historical_epochs": 33,
+    "historical_train_pairs_per_epoch": 7542,
+    "historical_median_seconds_per_epoch": 385.8,
+    "projections_seconds_per_epoch": {
+      "rgbt3m": 452.0,
+      "dfire": 1101.0,
+      "flame2_dt": 65.3,
+      "ignite": 66.0
+    },
+    "method": "Extrapolación proporcional al número de pares de la corrida base histórica. No es benchmark de las fuentes nuevas."
+  },
+  "video9_read": false,
+  "full_training_started": false
+}

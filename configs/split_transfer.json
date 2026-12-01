@@ -1,0 +1,10 @@
+{
+  "strategy": "disjoint_videos",
+  "videos_by_split": {
+    "train": [2, 3, 4, 5, 8, 10],
+    "val": [1]
+  },
+  "expected_pairs": {"train": 8837, "val": 1623},
+  "holdout_video": 9,
+  "output_directory": "artifacts/prepared_transfer"
+}

@@ -46,12 +46,18 @@ def p3_node(model):
     return index
 
 
-def build_yolo11n(cfg, channels, classes, pretrained, verbose=True, *, attention=None):
+def new_yolo11n(cfg, channels, classes, verbose=True):
     # Backbone y Neck oficiales de YOLO11n. Detect conserva P3/8, P4/16 y P5/32.
     model = DetectionModel(cfg, ch=channels, nc=classes, verbose=verbose)
     stem = model.model[0].conv
     if model.yaml.get('scale') != 'n' or stem.in_channels != channels:
         raise ValueError('La arquitectura construida no coincide con la entrada de YOLO11n')
+    return model
+
+
+def build_yolo11n(cfg, channels, classes, pretrained, verbose=True, *, attention=None):
+    model = new_yolo11n(cfg, channels, classes, verbose)
+    stem = model.model[0].conv
     if pretrained is None:
         raise ValueError('Los experimentos requieren pesos RGB preentrenados')
     if pretrained.yaml.get('scale') != 'n' or any(

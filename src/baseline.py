@@ -82,7 +82,7 @@ class BaselineTrainer(FusionTrainer):
     # Inspección previa del grafo y de los dos cargadores efectivos.
     def check_setup(self, trainer):
         channels = trainer.data['channels']
-        head = check_model(trainer.model, channels)
+        head = check_model(trainer.model, channels, trainer.data['names'])
         trainer.report.update(
             classes=trainer.model.names,
             parameters=sum(p.numel() for p in trainer.model.parameters()),
@@ -111,7 +111,7 @@ class BaselineTrainer(FusionTrainer):
             normalized = super().preprocess_batch(val)['img']
             decoded, predictions = trainer.model(normalized)
             trainer.report['val_feature_maps'] = check_head_forward(
-                predictions['feats'], predictions, trainer.args.imgsz
+                predictions['feats'], predictions, trainer.args.imgsz, head.nc
             )
             if decoded.shape[1] != 4 + head.nc or not torch.isfinite(decoded).all():
                 raise RuntimeError('La salida de validación no coincide con la cabeza de detección')
@@ -121,7 +121,7 @@ class BaselineTrainer(FusionTrainer):
             self.attention_check = AttentionCheck(trainer.model, head, self.attention)
 
     def check_training_head(self, _head, args, predictions):
-        self.report['train_feature_maps'] = check_head_forward(args[0], predictions, self.args.imgsz)
+        self.report['train_feature_maps'] = check_head_forward(args[0], predictions, self.args.imgsz, _head.nc)
 
     # Verificar el primer lote que entra al forward del bucle de Ultralytics.
     def preprocess_batch(self, batch):

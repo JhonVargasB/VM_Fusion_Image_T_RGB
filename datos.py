@@ -113,11 +113,10 @@ def random_split_by_video(rows, val_fraction=0.2, seed=42):
     return result, counts
 
 
-def split_by_video(rows, videos_by_split):
+def split_by_video(rows, videos_by_split, *, splits=('train', 'val', 'test')):
     """Asignar secuencias completas a entrenamiento, validación y test."""
-    splits = ('train', 'val', 'test')
     if set(videos_by_split) != set(splits) or not all(videos_by_split.values()):
-        raise ValueError('Se requieren listas de videos para train, val y test')
+        raise ValueError(f'Se requieren listas de videos para {", ".join(splits)}')
     assignments = {}
     for split in splits:
         for video in videos_by_split[split]:
@@ -147,7 +146,8 @@ def write_split_manifests(output, rows, splits):
                 raise ValueError(f'Manifiesto de partición modificado: {path}')
 
 
-def prepare_dataset(root, output, val_fraction=0.2, seed=42, *, videos_by_split=None):
+def prepare_dataset(root, output, val_fraction=0.2, seed=42, *, videos_by_split=None,
+                    development_splits=('train', 'val', 'test')):
     """Construir un dataset derivado, con secuencias completas si se especifican.
 
     Solo escribe dentro de output; nunca en root.
@@ -189,8 +189,8 @@ def prepare_dataset(root, output, val_fraction=0.2, seed=42, *, videos_by_split=
                         'temporal_independence': False}
         splits = ('train', 'val')
     else:
-        rows = split_by_video(rows, videos_by_split)
-        splits = ('train', 'val', 'test')
+        splits = development_splits
+        rows = split_by_video(rows, videos_by_split, splits=splits)
         split_config = {'strategy': 'disjoint_videos', 'temporal_independence': True}
         split_config.update({f'{split}_videos': sorted(videos_by_split[split]) for split in splits})
     config = {'version': VERSION, 'root': str(root), **split_config, 'holdout_video': 9,

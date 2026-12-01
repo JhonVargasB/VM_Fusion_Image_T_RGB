@@ -508,3 +508,43 @@ repo/
 **Primer cambio a implementar con Codex:** crear una auditoría reproducible del dataset, sin modificar los datos originales, que identifique pares RGB/T, clases y etiquetas, compruebe la duplicación de canales térmicos y agrupe las imágenes por video. Entregar un reporte con problemas encontrados y un plan de splits independientes.
 
 **No comenzar todavía con el entrenamiento completo ni con módulos de atención.** Una vez completado D0/D1/D2, ejecutar un `smoke test` de YOLO11n-EF de cuatro canales; posteriormente entrenar M2 y usarlo como referencia para M3/M4.
+
+## 14. Fase vigente de transferencia multidataset
+
+Esta fase mide el aporte del preentrenamiento antes de comparar nuevos
+mecanismos de atención. Los códigos P0–P5 de esta fase son estrategias de
+inicialización y ajuste. M0–M4 conservan sus arquitecturas, y las tablas,
+configuraciones y corridas de las secciones anteriores siguen siendo
+referencias históricas.
+
+La partición nueva usa los videos 2, 3, 4, 5, 8 y 10 (8.837 pares) para
+entrenar y el video 1 (1.623 pares) para seleccionar modelos. El video 9
+(760 pares) queda reservado para la evaluación final. Las comparaciones
+P0–P5 deben compartir dataset, pesos COCO de origen, dispositivo,
+hiperparámetros y aumentos en el ajuste final. Registrar las diferencias de
+presupuesto entre las fases auxiliares.
+
+### Preparación y procedencia
+
+- D-Fire aporta RGB para humo y fuego. Se usan ambas carpetas publicadas
+  para preentrenamiento, puesto que la fase no usa su reparto publicado
+  como evaluación independiente. Los negativos de fuego y humo anotados
+  se conservan durante la etapa de dos clases.
+- FLAME2-DT conserva por caja si proviene de RGB o IR. El canal térmico
+  se lee del PNG monocromático obtenido con la LUT inversa Rainbow 1.
+  La etapa utiliza la unión de anotaciones y queda sujeta a las
+  limitaciones de alineamiento y semántica detectadas en la auditoría.
+- IGNITE usa `ignite_candidate_v1`, con 1.295 pares y 24.816 cajas
+  candidatas antes de separar la sonda de cuatro imágenes. La ventana fija
+  de 10–190 °C genera el cuarto canal. El clasificador de focos calientes
+  se reinicializa al pasar a humo, fuego y persona. Las máscaras vacías
+  quedan fuera.
+- Las sondas de las etapas auxiliares comprueban el validador y no sirven
+  para elegir el checkpoint. Se transfiere el último EMA de cada etapa.
+  Para el ajuste final se conserva y evalúa `best.pt` en el video 1.
+
+El punto de entrada es `experiments.train_transfer`. El README contiene
+los comandos de preparación, prueba, entrenamiento, reanudación,
+comparación y benchmark. Los resultados obtenidos durante las pruebas
+cortas comprueban infraestructura. Su muestra reducida queda fuera de las
+comparaciones experimentales.

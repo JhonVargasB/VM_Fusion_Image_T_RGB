@@ -8,7 +8,7 @@
 
 Estudiar **YOLO11n con fusión temprana RGB (3) + térmica (1) = 4 canales** para detectar `smoke`, `fire` y `person`. Comparar baseline RGB, térmico, EF, EF+ECA y EF+Coordinate Attention en calidad de detección y eficiencia para una futura aplicación UAV.
 
-**No introducir CPCA, PPAS, MF/LF, homografía ni M-RIFT en la implementación actual.** ECA y Coordinate Attention son variantes separadas, no acumulativas. FP16/INT8 se estudian solo después de obtener los baselines y comprobar compatibilidad. La poda es opcional y posterior.
+**Mantener intactas las arquitecturas M0–M4.** ECA y Coordinate Attention son variantes separadas. Los experimentos de fusión media, CPCA y PPAS tienen sus propias entradas. La homografía y M-RIFT quedan fuera de esta fase. FP16/INT8 se estudian después de validar los baselines.
 
 ## Secuencia obligatoria
 
@@ -34,6 +34,15 @@ Estudiar **YOLO11n con fusión temprana RGB (3) + térmica (1) = 4 canales** par
 - No afirmar velocidad real de UAV si solo se ha medido en un ordenador.
 - Antes de editar, explicar qué archivos cambiarás y por qué; al terminar, resumir modificaciones y pruebas ejecutadas.
 
-## Primera tarea permitida
+## Fase vigente de transferencia
 
-**Implementar únicamente auditoría del dataset y pruebas de integridad (`D0`), con resultados guardados en `reports/`, antes de construir modelos completos.**
+Usar `configs/split_transfer.json` para M2-P0 a M2-P5 y preservar las
+configuraciones, las arquitecturas y las corridas históricas. El video 9
+queda completamente reservado. Mantener separadas las etiquetas y las
+etapas de los cuatro datasets. `foco_caliente_candidato` de IGNITE es una
+clase auxiliar propia.
+
+Ejecutar la preparación y las pruebas cortas antes de lanzar una corrida
+larga. Registrar condiciones finales iguales para las comparaciones P0–P5
+y contabilizar el presupuesto auxiliar de cada estrategia. Iniciar
+entrenamientos largos de forma controlada, una estrategia a la vez.

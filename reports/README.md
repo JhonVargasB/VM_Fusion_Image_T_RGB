@@ -12,6 +12,19 @@ la última época registrada.
 Si hay un `train_metrics.csv`, la gráfica de métricas también muestra las
 mediciones de entrenamiento junto a las de validación.
 
+## Fusión RGB–térmica y prueba por video
+
+- [Comparación de los checkpoints en el video 9](video9_all_models/comparison.csv).
+  Usa los mismos 760 pares y promedia fuego y persona. La etapa auxiliar
+  D-Fire se evalúa en fuego. Los conteos de cajas usan confianza 0,25 e IoU 0,50.
+- [Comparación de M5 de dos y tres clases](m5_fire_person_thresholds/comparison.csv).
+  Los umbrales con presupuesto de falsos positivos se fijaron en el video 1.
+- [Inferencia con recortes en el video 1](m5_tiled_validation/comparison.csv).
+  Compara el fotograma completo, cuatro recortes y su combinación con los mismos pesos.
+- [Ablación de RGB y térmica](rgbt_modality_audit/comparison.csv) y
+  [contraste térmico del fuego por video](rgbt_modality_audit/fire_thermal_contrast.csv).
+  El contraste se mide en niveles de gris sobre las imágenes disponibles.
+
 ## Auditorías de datasets
 
 - [Diagnóstico de FLAME2-DT](flame2_dt/diagnostico.txt) y [conteos por secuencia](flame2_dt/secuencias.csv).

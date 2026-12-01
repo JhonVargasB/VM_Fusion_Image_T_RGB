@@ -1,0 +1,5 @@
+# El ajuste RGBT-3M se comparte entre estrategias.
+dfire: {epochs: 10, lr: 0.001, channels: 3, augmentation: baseline}
+flame2_dt: {epochs: 10, lr: 0.001, channels: 4, augmentation: baseline}
+ignite: {epochs: 10, lr: 0.001, channels: 4, augmentation: baseline}
+rgbt3m: {epochs: 50, lr: 0.001, channels: 4, augmentation: baseline}

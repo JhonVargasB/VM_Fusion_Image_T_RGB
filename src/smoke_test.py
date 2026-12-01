@@ -34,7 +34,7 @@ def check_batch(batch, dataset, channels, size, allow_flip=False):
     paths = batch['im_file']
     if images.dtype != torch.uint8 or tuple(images.shape) != (len(paths), channels, size, size):
         raise RuntimeError(f'Lote inesperado: {tuple(images.shape)} {images.dtype}')
-    if not torch.isin(batch['cls'], torch.tensor(list(NAMES), dtype=batch['cls'].dtype)).all():
+    if not torch.isin(batch['cls'], torch.tensor(list(dataset.data['names']), dtype=batch['cls'].dtype)).all():
         raise RuntimeError('El lote contiene clases fuera del protocolo')
     paired_augmentation = batch.get('paired_augmentation')
     if (paired_augmentation is not None) != (dataset.augment and dataset.augmentation_profile == MODERATE_PROFILE):
@@ -79,22 +79,22 @@ def check_batch(batch, dataset, channels, size, allow_flip=False):
 
 
 # Grafo efectivo: cabeza Detect y mapas recibidos en el forward real.
-def check_model(model, channels):
+def check_model(model, channels, names=NAMES):
     head = model.model[-1]
     if (model.model[0].conv.in_channels != channels or type(head) is not Detect
-            or head.nc != len(NAMES) or head.nl != 3 or head.stride.tolist() != [8, 16, 32]
-            or model.names != NAMES):
-        raise RuntimeError('La arquitectura efectiva difiere de YOLO11n con tres clases en P3–P5')
+            or head.nc != len(names) or head.nl != 3 or head.stride.tolist() != [8, 16, 32]
+            or model.names != names):
+        raise RuntimeError('La arquitectura efectiva difiere de las clases configuradas de YOLO11n en P3–P5')
     return head
 
 
-def check_head_forward(features, predictions, size):
+def check_head_forward(features, predictions, size, classes=len(NAMES)):
     spatial = [list(feature.shape[-2:]) for feature in features]
     if spatial != [[size // stride] * 2 for stride in (8, 16, 32)]:
         raise RuntimeError(f'Escalas efectivas inesperadas: {spatial}')
     scores = predictions['scores']
     anchors = sum(height * width for height, width in spatial)
-    if (tuple(scores.shape) != (features[0].shape[0], len(NAMES), anchors)
+    if (tuple(scores.shape) != (features[0].shape[0], classes, anchors)
             or not torch.isfinite(scores).all() or not torch.isfinite(predictions['boxes']).all()):
         raise RuntimeError('La cabeza produjo predicciones de clase inválidas')
     return spatial

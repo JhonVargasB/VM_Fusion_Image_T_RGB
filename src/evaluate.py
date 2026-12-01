@@ -80,9 +80,10 @@ def write_table(path, fields, rows):
         writer.writerows(rows)
 
 
-def compare_runs(runs, reports):
+def compare_runs(runs, reports, *, summaries=None):
     run_rows, class_rows = [], []
-    for path in sorted(runs.glob(f'*/*/{SUMMARY_NAME}')):
+    paths = runs.glob(f'*/*/{SUMMARY_NAME}') if summaries is None else summaries
+    for path in sorted(paths):
         summary = json.loads(path.read_text(encoding='utf-8'))
         identity = {key: summary[key] for key in ('variant', 'run', 'split', 'dataset_fingerprint')}
         run_rows.append({

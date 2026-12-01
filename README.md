@@ -1,5 +1,122 @@
 # Dataset RGB–Térmico RGBT-3M
 
+## Transferencia multidataset con M2
+
+La fase de transferencia usa una preparación independiente, con 8.837 pares
+de los videos 2/3/4/5/8/10 en entrenamiento y 1.623 pares del video 1 en
+validación. El video 9 se reserva para la prueba final. Los comandos de M0–M4
+descritos más abajo siguen usando el reparto histórico.
+
+Ejecuta la preparación y la prueba corta desde `Proyecto_VM` con el
+entorno `ia`, las fuentes auditadas y los derivados de FLAME2-DT e IGNITE.
+
+```bash
+conda activate ia
+python -m experiments.train_transfer --prepare
+python -m experiments.train_transfer --smoke --device 0
+```
+
+La prueba corta comprueba las seis estrategias a 640 × 640 con cuatro
+imágenes de entrenamiento y cuatro de validación por dataset. Hace un
+paso del optimizador por etapa distinta, guarda el checkpoint y lo
+recarga para una pasada por el validador. Usar `--device cpu` para
+comprobar el funcionamiento cuando CUDA no esté accesible.
+
+| Estrategia | Etapas entre la inicialización COCO y RGBT-3M |
+|---|---|
+| P0 | Ajuste directo |
+| P1 | D-Fire |
+| P2 | FLAME2-DT |
+| P3 | D-Fire → FLAME2-DT |
+| P4 | IGNITE |
+| P5 | D-Fire → FLAME2-DT → IGNITE |
+
+```bash
+python -m experiments.train_transfer --train --strategy p0
+python -m experiments.train_transfer --train --strategy p1
+python -m experiments.train_transfer --train --strategy p2
+python -m experiments.train_transfer --train --strategy p3
+python -m experiments.train_transfer --train --strategy p4
+python -m experiments.train_transfer --train --strategy p5
+```
+
+Lanzar cada comando por separado. Por defecto se usan los pesos locales
+`yolo11n.pt`, CUDA 0, 10 épocas por etapa auxiliar y 50 para RGBT-3M.
+`configs/pretraining/stages.yaml` centraliza las épocas, LR y aumentos.
+También se pueden pasar `--epochs ETAPA=N`, `--lr ETAPA=LR` y
+`--augmentation ETAPA=PERFIL` varias veces. Los nombres de etapa son
+`dfire`, `flame2_dt`, `ignite` y `rgbt3m`. Mantener el mismo ajuste
+final, dispositivo y perfil de aumentos en las seis corridas.
+`--train-metrics-every N` habilita la evaluación de train cada N épocas
+del ajuste final, con el costo de una pasada extra por sus 8.837 pares.
+
+Para continuar una corrida interrumpida, reemplaza `--train` por
+`--resume` y conserva estrategia, pesos y opciones.
+
+```bash
+python -m experiments.train_transfer --resume --strategy p3
+```
+
+Se recupera la última época guardada, con sus parámetros vivos, EMA y
+optimizador FP32. Si aún no se había guardado una época, la etapa vuelve
+a empezar desde su inicialización y conserva la carpeta del intento anterior.
+`--run-id` permite nombrar otro plan sin reutilizar el nombre de una
+corrida existente. Las etapas auxiliares completas se reutilizan cuando
+coinciden el checkpoint de entrada, el dataset, el código, el entorno y los
+ajustes. Se transfiere el EMA de su última época, sin elegirlo por métricas
+auxiliares. Cada dataset auxiliar reserva cuatro imágenes para una sonda
+de funcionamiento procedente de la misma fuente.
+
+Las corridas finales quedan en `runs/transfer/m2_p*/train_*/`. Guardan
+`results.csv`, `validation_summary.json`, curvas P–R, matrices de confusión,
+errores por imagen, recall de fuego por tamaño, ejemplos visuales y el
+presupuesto por etapa. El tamaño de fuego usa el área relativa en la
+imagen original, con cortes de 0,1 % y 1 %. El conteo de errores usa
+confianza 0,25 e IoU 0,50. Estos comandos comparan las corridas terminadas
+y ejecutan el benchmark por separado.
+
+```bash
+python -m experiments.train_transfer --compare
+python -m src.plot_curves runs/transfer/m2_p*/train_*/results.csv --output-dir reports/transfer/curvas
+python -m experiments.train_transfer --benchmark /ruta/a/corrida_final --device 0
+```
+
+El benchmark usa el mismo video 1, batch 1, FP32, 100 imágenes de
+calentamiento y 500 mediciones separadas en preparación, red y
+posprocesamiento. Genera `efficiency.json` para la comparación.
+
+D-Fire utiliza ambas carpetas publicadas como fuente auxiliar, con recorte
+de cajas fuera de la imagen y descarte de las degeneradas. FLAME2-DT usa
+los PNG de Rainbow 1 y un registro por caja de su origen RGB o térmico.
+IGNITE conserva la definición de foco caliente candidato y excluye las
+máscaras vacías. Se comparan los modelos solo después del ajuste sobre
+RGBT-3M y se registran épocas, muestras, actualizaciones y tiempo por etapa.
+
+## Experimentos de fusión media RGB–T
+
+Estos experimentos leen el reparto de transferencia de RGBT-3M. M5 concatena
+las dos ramas en P2. M6 añade CPCA en P3 y M7 añade PPAS en P2, con CPCA en P3.
+El piloto de recortes usa M5 y recorta pares sincronizados durante el
+entrenamiento. La validación de ese piloto usa fotogramas completos.
+
+```bash
+conda activate ia
+python -m experiments.train_mid_fusion --epochs 10 --device 0
+python -m experiments.train_mid_fusion --fire-person --epochs 10 --device 0
+python -m experiments.train_mid_fusion_cpca --epochs 30 --device 0 --save-all
+python -m experiments.train_mid_fusion_ppas --epochs 10 --device 0 --save-all
+python -m experiments.train_mid_fusion_crops --epochs 10 --device 0
+```
+
+Ejecuta una corrida a la vez. Omitir `--epochs` activa una comprobación
+de un paso. Las corridas guardan su configuración, métricas y pesos
+en `runs/`. Con `--save-all`, M6 y M7 conservan cada checkpoint de época.
+El piloto de recortes permite seleccionar videos completos de validación
+con `--val-videos 1 2`. Usar `--crop-fraction 0` con esos mismos videos
+da el control de fotogramas completos con el mismo presupuesto.
+
+Los resultados y el protocolo de comparación están en el [índice de reportes](reports/README.md).
+
 ## Desarrollo y comprobación de datos
 
 `VM_Project.ipynb` es el punto de partida del desarrollo experimental: objetivos,

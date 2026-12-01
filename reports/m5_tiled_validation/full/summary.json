@@ -1,0 +1,104 @@
+{
+  "video": 1,
+  "frames": 1623,
+  "mode": "full",
+  "checkpoint": "runs/m5_mf_concat/train_20261129T040658472503Z/weights/best.pt",
+  "checkpoint_sha256": "12dcbd0b5704218fb43794face9adc1f3cc54f3161c1c7f04d9600aaaaf6167b",
+  "device": "cuda:0",
+  "imgsz": 640,
+  "batch": 4,
+  "tile_wh": [
+    384,
+    288
+  ],
+  "offsets_xy": [
+    [
+      0,
+      0
+    ],
+    [
+      256,
+      0
+    ],
+    [
+      0,
+      192
+    ],
+    [
+      256,
+      192
+    ]
+  ],
+  "merge_iou": 0.5,
+  "mean_ms_per_frame_including_tile_preprocess_and_nms": 6.748181586057942,
+  "classes": {
+    "fire": {
+      "precision": 0.7300265188337579,
+      "recall": 0.43818231648774664,
+      "ap50": 0.4833635093859364,
+      "ap50_95": 0.12068130864869164
+    },
+    "person": {
+      "precision": 0.5296967043371071,
+      "recall": 0.310130515848353,
+      "ap50": 0.32856727218849524,
+      "ap50_95": 0.14187102373652277
+    }
+  },
+  "macro_metrics": {
+    "precision": 0.6298616115854325,
+    "recall": 0.37415641616804984,
+    "map50": 0.40596539078721583,
+    "map50_95": 0.1312761661926072
+  },
+  "fixed_confidence": {
+    "confidence": 0.25,
+    "fire_tp": 502,
+    "fire_fp": 128,
+    "fire_fp_per_100_frames": 7.886629698089957,
+    "fire_precision": 0.7968253968253968,
+    "fire_recall": 0.3093037584719655,
+    "by_size": {
+      "small": {
+        "matched": 16,
+        "targets": 680,
+        "recall": 0.023529411764705882
+      },
+      "medium": {
+        "matched": 486,
+        "targets": 943,
+        "recall": 0.5153764581124072
+      },
+      "large": {
+        "matched": 0,
+        "targets": 0,
+        "recall": null
+      }
+    }
+  },
+  "equal_false_positive_budget": {
+    "confidence": 0.2473420798778534,
+    "fire_tp": 504,
+    "fire_fp": 128,
+    "fire_fp_per_100_frames": 7.886629698089957,
+    "fire_precision": 0.7974683544303798,
+    "fire_recall": 0.31053604436229204,
+    "by_size": {
+      "small": {
+        "matched": 16,
+        "targets": 680,
+        "recall": 0.023529411764705882
+      },
+      "medium": {
+        "matched": 488,
+        "targets": 943,
+        "recall": 0.5174973488865323
+      },
+      "large": {
+        "matched": 0,
+        "targets": 0,
+        "recall": null
+      }
+    }
+  }
+}

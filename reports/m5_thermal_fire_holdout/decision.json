@@ -1,0 +1,9 @@
+{
+  "calibrated_on_video": 1,
+  "test_video": 9,
+  "checkpoint_sha256": "12dcbd0b5704218fb43794face9adc1f3cc54f3161c1c7f04d9600aaaaf6167b",
+  "intervention": "flatten RGB content to each image per-channel mean, keep thermal and padding",
+  "decision_metric": "fire only",
+  "fixed_confidence": 0.25,
+  "matching_iou": 0.5
+}
