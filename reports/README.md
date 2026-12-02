@@ -75,3 +75,7 @@ El script verifica los archivos contra el manifiesto original y escribe sus
 resultados en `reports/ignite_preparacion/` y `artifacts/ignite_candidate_v1/`.
 Si todos los pares están en la raíz original, se puede omitir `--supplement`.
 Las máscaras vacías quedan fuera de la versión candidata.
+
+## Homogeneización multidominio
+
+El [informe del piloto](dataset_harmonization/README.md) documenta los criterios de anotación, inventarios, revisión visual y exportación de RGBT_Unified_v1 y D-Fire RGB. Las propuestas se revisan localmente y los resultados aprobados se exportan en carpetas nuevas.

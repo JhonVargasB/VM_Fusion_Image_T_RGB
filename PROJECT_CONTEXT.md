@@ -548,3 +548,9 @@ los comandos de preparación, prueba, entrenamiento, reanudación,
 comparación y benchmark. Los resultados obtenidos durante las pruebas
 cortas comprueban infraestructura. Su muestra reducida queda fuera de las
 comparaciones experimentales.
+
+## 15. Piloto de homogeneización multidominio
+
+La preparación de RGBT_Unified_v1 estudia si un criterio común y más diversidad de escenas ayudan a la detección de humo, fuego y personas. Mantiene M0–M7 y P0–P5 como referencias reproducibles. El [informe del piloto](reports/dataset_harmonization/README.md) reúne 120 muestras de cada fuente auxiliar y 48 pares de referencia de los videos 2, 3, 4, 5, 8 y 10. Ninguna anotación de este piloto utiliza los videos 1 o 9. Se conserva el video 1 como validación fija para el futuro entrenamiento y el video 9 como evidencia exploratoria archivada.
+
+FLAME2-DT e IGNITE aportan pares RGB–T potenciales para entrenamiento. D-Fire conserva una salida RGB de tres canales. Antes de ampliar el piloto, completar la revisión ciega, verificar la exhaustividad de las tres clases y adjudicar casos ambiguos. Los experimentos futuros P6–P8 y la cohorte de control se detallan en el informe.

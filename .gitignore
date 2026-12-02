@@ -37,6 +37,8 @@ reports/**/*.npz
 !reports/rgbt_modality_audit/comparison.csv
 !reports/rgbt_modality_audit/fire_thermal_contrast.csv
 !reports/video9_all_models/comparison.csv
+!reports/dataset_harmonization/pilot_selection.csv
+!reports/dataset_harmonization/person_candidate_review.csv
 !reports/thermal_protocol/curves_summary.csv
 !reports/thermal_protocol/frozen_summary.csv
 !reports/thermal_protocol/representation/box_thermal_percentiles.csv
