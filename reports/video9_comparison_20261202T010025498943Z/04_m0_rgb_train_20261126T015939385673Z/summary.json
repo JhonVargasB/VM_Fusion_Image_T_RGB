@@ -1,0 +1,40 @@
+{
+  "model": "M0 RGB",
+  "checkpoint": "runs/m0_rgb/train_20261126T015939385673Z/weights/best.pt",
+  "checkpoint_sha256": "2b9d5d129f12bce4cd8c1ebac97cfd2dc56d3af837c98a3c5c44500090976b9f",
+  "epoch": 7,
+  "scope": [
+    "fire",
+    "person"
+  ],
+  "channels": 3,
+  "video": 9,
+  "pairs": 760,
+  "split": "holdout",
+  "device": "cuda:0",
+  "ultralytics": "8.4.60",
+  "thermal": null,
+  "classes": {
+    "fire": {
+      "instances": 760,
+      "precision": 0.003777932324140055,
+      "recall": 0.005263157894736842,
+      "ap50": 0.0007471031591634357,
+      "ap50_95": 0.00011550358466997125
+    },
+    "person": {
+      "instances": 1520,
+      "precision": 0.3328183864511474,
+      "recall": 0.3081664854754248,
+      "ap50": 0.1745076948425045,
+      "ap50_95": 0.0424178217291289
+    }
+  },
+  "macro_metrics": {
+    "precision": 0.16829815938764373,
+    "recall": 0.15671482168508083,
+    "map50": 0.08762739900083397,
+    "map50_95": 0.021266662656899433
+  },
+  "elapsed_seconds": 8.67
+}

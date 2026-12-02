@@ -14,6 +14,9 @@ mediciones de entrenamiento junto a las de validación.
 
 ## Fusión RGB–térmica y prueba por video
 
+- [Protocolo térmico de M5](thermal_protocol/README.md),
+  [validación de A0, A1 y A3–63](thermal_protocol/validation/metrics.csv) y
+  [comparación exploratoria de 15 checkpoints en el video 9](thermal_protocol/video9_comparison.csv).
 - [Comparación de los checkpoints en el video 9](video9_all_models/comparison.csv).
   Usa los mismos 760 pares y promedia fuego y persona. La etapa auxiliar
   D-Fire se evalúa en fuego. Los conteos de cajas usan confianza 0,25 e IoU 0,50.

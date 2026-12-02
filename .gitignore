@@ -37,6 +37,13 @@ reports/**/*.npz
 !reports/rgbt_modality_audit/comparison.csv
 !reports/rgbt_modality_audit/fire_thermal_contrast.csv
 !reports/video9_all_models/comparison.csv
+!reports/thermal_protocol/curves_summary.csv
+!reports/thermal_protocol/frozen_summary.csv
+!reports/thermal_protocol/representation/box_thermal_percentiles.csv
+!reports/thermal_protocol/validation/epochs.csv
+!reports/thermal_protocol/validation/metrics.csv
+!reports/thermal_protocol/video9_comparison.csv
+!reports/video9_comparison_20261202T010025498943Z/comparison.csv
 reports/flame2_dt/dataset_audit.json
 reports/ignite/
 

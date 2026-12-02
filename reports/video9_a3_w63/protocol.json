@@ -1,0 +1,40 @@
+{
+  "video": 9,
+  "pairs": 760,
+  "test_scope": "exploratory",
+  "source_manifest_sha256": "2ebbd0ec0772eca064dbe7939f6822078a21a38efa1eb4eb50c5c03f6097498d",
+  "total_known_labels": {
+    "person": 1520,
+    "fire": 760,
+    "smoke": 10
+  },
+  "reported_classes": [
+    "fire",
+    "person"
+  ],
+  "auxiliary_reported_classes": [
+    "fire"
+  ],
+  "settings": {
+    "split": "val",
+    "imgsz": 640,
+    "batch": 4,
+    "workers": 0,
+    "plots": false,
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "half": false
+  },
+  "error_confidence": 0.25,
+  "error_match_iou": 0.5,
+  "augmentation": false,
+  "precision": "FP32",
+  "ultralytics": "8.4.60",
+  "torch": "2.12.0+cu130",
+  "device": "NVIDIA GeForce GTX 1650",
+  "checkpoints": [
+    "runs/m5_thermal_profiles/train_a3_w63_20261202T020610268735Z/weights/best.pt"
+  ],
+  "reference_protocol": "reports/video9_comparison_20261202T010025498943Z/protocol.json"
+}

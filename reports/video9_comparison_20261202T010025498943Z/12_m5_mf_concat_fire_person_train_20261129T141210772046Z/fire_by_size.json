@@ -1,0 +1,33 @@
+{
+  "confidence": 0.25,
+  "iou": 0.5,
+  "size_thresholds_relative_to_source": [
+    0.001,
+    0.01
+  ],
+  "fire": {
+    "small": {
+      "targets": 204,
+      "matched": 18,
+      "recall": 0.08823529411764706
+    },
+    "medium": {
+      "targets": 556,
+      "matched": 55,
+      "recall": 0.09892086330935251
+    },
+    "large": {
+      "targets": 0,
+      "matched": 0,
+      "recall": null
+    }
+  },
+  "errors": {
+    "fire_tp": 73,
+    "fire_fp": 10,
+    "fire_fn": 687,
+    "person_tp": 34,
+    "person_fp": 26,
+    "person_fn": 1486
+  }
+}

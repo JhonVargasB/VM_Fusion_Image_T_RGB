@@ -1,0 +1,46 @@
+{
+  "profile": "a3",
+  "window": 31,
+  "perturbation": "clean",
+  "frames": 1623,
+  "iou": 0.5,
+  "targets": {
+    "small": 680,
+    "medium": 943
+  },
+  "first_batch": {
+    "rgb_identical": true,
+    "padding_identical": true,
+    "shape": [
+      4,
+      4,
+      640,
+      640
+    ],
+    "thermal_max_change": 0.5355132818222046,
+    "thermal_range": [
+      0.017243802547454834,
+      1.0
+    ]
+  },
+  "min_precision": 0.7,
+  "max_fire_fp_budget": 128,
+  "best_at_precision": {
+    "confidence": 0.1270163208246231,
+    "tp": 327,
+    "fp": 137,
+    "precision": 0.7047413793103449,
+    "recall": 0.20147874306839186,
+    "small_recall": 0.030882352941176472,
+    "fp_per_100_frames": 8.441158348736908
+  },
+  "best_within_fp_budget": {
+    "confidence": 0.13355641067028046,
+    "tp": 317,
+    "fp": 128,
+    "precision": 0.7123595505617978,
+    "recall": 0.19531731361675908,
+    "small_recall": 0.030882352941176472,
+    "fp_per_100_frames": 7.886629698089957
+  }
+}

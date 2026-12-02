@@ -1,0 +1,44 @@
+{
+  "video": 1,
+  "pairs": 1623,
+  "perturbation": "clean",
+  "checkpoint": "/home/jhon/Projects/AI/VM/Proyecto_VM/runs/m5_mf_concat/train_20261129T040658472503Z/weights/best.pt",
+  "checkpoint_sha256": "12dcbd0b5704218fb43794face9adc1f3cc54f3161c1c7f04d9600aaaaf6167b",
+  "epoch": 10,
+  "device": "cuda:0",
+  "trained": {
+    "name": "a0",
+    "window": null
+  },
+  "input": {
+    "name": "a3",
+    "window": 31
+  },
+  "frozen_profile_override": true,
+  "metrics": {
+    "precision": 0.35361944589135336,
+    "recall": 0.2154363590448586,
+    "map50": 0.22096772357465924,
+    "map50_95": 0.07919774327804527
+  },
+  "classes": {
+    "smoke": {
+      "precision": 0.010564618388217076,
+      "recall": 0.028112449799196786,
+      "ap50": 0.0009976383007864183,
+      "ap50_95": 0.00020910156648208588
+    },
+    "fire": {
+      "precision": 0.5683062509322828,
+      "recall": 0.30868761552680224,
+      "ap50": 0.3488065139521315,
+      "ap50_95": 0.08585223627223951
+    },
+    "person": {
+      "precision": 0.4819874683535602,
+      "recall": 0.30950901180857676,
+      "ap50": 0.3130990184710598,
+      "ap50_95": 0.15153189199541423
+    }
+  }
+}

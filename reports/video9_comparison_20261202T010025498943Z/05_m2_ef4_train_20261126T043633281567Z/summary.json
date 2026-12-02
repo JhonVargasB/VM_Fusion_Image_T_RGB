@@ -1,0 +1,40 @@
+{
+  "model": "M2 histórico base",
+  "checkpoint": "runs/m2_ef4/train_20261126T043633281567Z/weights/best.pt",
+  "checkpoint_sha256": "87d144e7647327349fba4d074f66c9163612e1b4a04a96bb42f20459994b2437",
+  "epoch": 3,
+  "scope": [
+    "fire",
+    "person"
+  ],
+  "channels": 4,
+  "video": 9,
+  "pairs": 760,
+  "split": "holdout",
+  "device": "cuda:0",
+  "ultralytics": "8.4.60",
+  "thermal": null,
+  "classes": {
+    "fire": {
+      "instances": 760,
+      "precision": 0.15451871591022698,
+      "recall": 0.28289473684210525,
+      "ap50": 0.11931957322852182,
+      "ap50_95": 0.027193906869431322
+    },
+    "person": {
+      "instances": 1520,
+      "precision": 0.21633887259944085,
+      "recall": 0.20789473684210527,
+      "ap50": 0.10900953136616472,
+      "ap50_95": 0.022224599430341774
+    }
+  },
+  "macro_metrics": {
+    "precision": 0.1854287942548339,
+    "recall": 0.24539473684210528,
+    "map50": 0.11416455229734326,
+    "map50_95": 0.024709253149886548
+  },
+  "elapsed_seconds": 10.15
+}

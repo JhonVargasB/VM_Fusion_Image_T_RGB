@@ -1,0 +1,12 @@
+{
+  "input": [
+    1,
+    4,
+    640,
+    640
+  ],
+  "parameters": 2597321,
+  "network_gflops": 6.74619228,
+  "method": "PyTorch profiler, supported operators",
+  "checkpoint_sha256": "12dcbd0b5704218fb43794face9adc1f3cc54f3161c1c7f04d9600aaaaf6167b"
+}

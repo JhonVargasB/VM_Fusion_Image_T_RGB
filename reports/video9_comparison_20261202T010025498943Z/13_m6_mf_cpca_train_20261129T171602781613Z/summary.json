@@ -1,0 +1,40 @@
+{
+  "model": "M6 con CPCA",
+  "checkpoint": "runs/m6_mf_cpca/train_20261129T171602781613Z/weights/best.pt",
+  "checkpoint_sha256": "85889984b107d10af789dbe785581869624ba884d800520e011b13dfbdeadec8",
+  "epoch": 13,
+  "scope": [
+    "fire",
+    "person"
+  ],
+  "channels": 4,
+  "video": 9,
+  "pairs": 760,
+  "split": "holdout",
+  "device": "cuda:0",
+  "ultralytics": "8.4.60",
+  "thermal": null,
+  "classes": {
+    "fire": {
+      "instances": 760,
+      "precision": 0.3352736108607566,
+      "recall": 0.19473684210526315,
+      "ap50": 0.14914085280678385,
+      "ap50_95": 0.04101085564997707
+    },
+    "person": {
+      "instances": 1520,
+      "precision": 0.366156543769796,
+      "recall": 0.19838650996997212,
+      "ap50": 0.18359632443707252,
+      "ap50_95": 0.0485395445934921
+    }
+  },
+  "macro_metrics": {
+    "precision": 0.3507150773152763,
+    "recall": 0.19656167603761765,
+    "map50": 0.1663685886219282,
+    "map50_95": 0.04477520012173459
+  },
+  "elapsed_seconds": 11.87
+}
