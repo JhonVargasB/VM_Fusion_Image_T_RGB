@@ -556,3 +556,23 @@ La preparación de RGBT_Unified_v1 estudia si un criterio común y más diversid
 FLAME2-DT e IGNITE aportan pares RGB–T potenciales para entrenamiento. D-Fire conserva una salida RGB de tres canales. Antes de ampliar el piloto, completar la revisión ciega, verificar la exhaustividad de las tres clases y adjudicar casos ambiguos. Los experimentos futuros P6–P8 y la cohorte de control se detallan en el informe.
 
 La [prueba de automatización](reports/dataset_harmonization_automation/README.md) compara propuestas externas de fuego, humo y persona sobre las 360 muestras auxiliares, junto con morfología y propagación temporal. El visor permite separar la referencia ciega y aprobar trayectorias sin declarar una imagen exhaustivamente verificada. Los resultados del piloto permiten ordenar el trabajo de revisión. La ampliación masiva depende de medir precisión, omisiones y tiempo sobre una muestra revisada.
+
+## 16. Infraestructura experimental multidominio
+
+Las nuevas entradas `experiments.multidomain`, `experiments.grouped_validation`,
+`experiments.optuna_multidomain`, `experiments.experimental_probe` y
+`experiments.experimental_audit` preparan los ensayos P6–P8 y su control.
+Incluyen aumentos RGB–T, muestreo con presupuesto de actualizaciones,
+supervisión parcial aislada, dos variantes M5 con P2, auditoría de errores
+y métricas de falsas alarmas. El
+[informe de infraestructura](reports/experimental_infrastructure/README.md)
+documenta hipótesis, comandos, sondas y el benchmark en GTX 1650.
+
+Los folds toman los videos 2, 3, 4, 5, 8 y 10, agrupables por incendio
+cuando se verifique su procedencia. El video 1 queda como validación
+histórica, el 9 como evaluación exploratoria archivada y FireMan-UAV-RGBT
+como fuente externa reservada. Las pruebas cortas verifican el flujo de
+datos y entrenamiento. La comparación del efecto de homogeneizar etiquetas
+depende de cohortes aprobadas con exactamente los mismos pares y reparto.
+Los videos 6 y 7 requieren confirmar negativos por clase y validar pares
+sincronizados antes de medir falsas alarmas.

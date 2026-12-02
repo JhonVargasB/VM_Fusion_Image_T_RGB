@@ -1,0 +1,153 @@
+{
+  "fold_results": [
+    {
+      "scenario": "10",
+      "metrics": {
+        "precision": 0.001104728236853734,
+        "recall": 0.25,
+        "map50": 0.001258485626551268,
+        "map50_95": 0.0003069428610266892,
+        "smoke_ap50": null,
+        "smoke_ap50_95": null,
+        "smoke_recall": null,
+        "fire_ap50": 0.0,
+        "fire_ap50_95": 0.0,
+        "fire_recall": 0.0,
+        "person_ap50": 0.002516971253102536,
+        "person_ap50_95": 0.0006138857220533783,
+        "person_recall": 0.5,
+        "fire_recall_small_conf025": 0.0,
+        "fire_recall_medium_conf025": 0.0,
+        "fire_recall_large_conf025": null
+      }
+    },
+    {
+      "scenario": "2",
+      "metrics": {
+        "precision": 0.005698005698005698,
+        "recall": 0.0784313725490196,
+        "map50": 0.03114350945857795,
+        "map50_95": 0.00997870189171559,
+        "smoke_ap50": 0.09343052837573385,
+        "smoke_ap50_95": 0.02993610567514677,
+        "smoke_recall": 0.23529411764705882,
+        "fire_ap50": 0.0,
+        "fire_ap50_95": 0.0,
+        "fire_recall": 0.0,
+        "person_ap50": 0.0,
+        "person_ap50_95": 0.0,
+        "person_recall": 0.0,
+        "fire_recall_small_conf025": 0.0,
+        "fire_recall_medium_conf025": 0.0,
+        "fire_recall_large_conf025": null
+      }
+    }
+  ],
+  "across_scenarios": {
+    "precision": {
+      "mean": 0.003401366967429716,
+      "std_population": 0.0022966387305759822,
+      "worst_value": 0.001104728236853734,
+      "worst_scenario": "10",
+      "scenarios_with_support": 2
+    },
+    "recall": {
+      "mean": 0.1642156862745098,
+      "std_population": 0.0857843137254902,
+      "worst_value": 0.0784313725490196,
+      "worst_scenario": "2",
+      "scenarios_with_support": 2
+    },
+    "map50": {
+      "mean": 0.01620099754256461,
+      "std_population": 0.014942511916013342,
+      "worst_value": 0.001258485626551268,
+      "worst_scenario": "10",
+      "scenarios_with_support": 2
+    },
+    "map50_95": {
+      "mean": 0.005142822376371139,
+      "std_population": 0.00483587951534445,
+      "worst_value": 0.0003069428610266892,
+      "worst_scenario": "10",
+      "scenarios_with_support": 2
+    },
+    "fire_ap50": {
+      "mean": 0.0,
+      "std_population": 0.0,
+      "worst_value": 0.0,
+      "worst_scenario": "10",
+      "scenarios_with_support": 2
+    },
+    "fire_ap50_95": {
+      "mean": 0.0,
+      "std_population": 0.0,
+      "worst_value": 0.0,
+      "worst_scenario": "10",
+      "scenarios_with_support": 2
+    },
+    "fire_recall": {
+      "mean": 0.0,
+      "std_population": 0.0,
+      "worst_value": 0.0,
+      "worst_scenario": "10",
+      "scenarios_with_support": 2
+    },
+    "person_ap50": {
+      "mean": 0.001258485626551268,
+      "std_population": 0.001258485626551268,
+      "worst_value": 0.0,
+      "worst_scenario": "2",
+      "scenarios_with_support": 2
+    },
+    "person_ap50_95": {
+      "mean": 0.0003069428610266892,
+      "std_population": 0.0003069428610266892,
+      "worst_value": 0.0,
+      "worst_scenario": "2",
+      "scenarios_with_support": 2
+    },
+    "person_recall": {
+      "mean": 0.25,
+      "std_population": 0.25,
+      "worst_value": 0.0,
+      "worst_scenario": "2",
+      "scenarios_with_support": 2
+    },
+    "fire_recall_small_conf025": {
+      "mean": 0.0,
+      "std_population": 0.0,
+      "worst_value": 0.0,
+      "worst_scenario": "10",
+      "scenarios_with_support": 2
+    },
+    "fire_recall_medium_conf025": {
+      "mean": 0.0,
+      "std_population": 0.0,
+      "worst_value": 0.0,
+      "worst_scenario": "10",
+      "scenarios_with_support": 2
+    },
+    "smoke_ap50": {
+      "mean": 0.09343052837573385,
+      "std_population": 0.0,
+      "worst_value": 0.09343052837573385,
+      "worst_scenario": "2",
+      "scenarios_with_support": 1
+    },
+    "smoke_ap50_95": {
+      "mean": 0.02993610567514677,
+      "std_population": 0.0,
+      "worst_value": 0.02993610567514677,
+      "worst_scenario": "2",
+      "scenarios_with_support": 1
+    },
+    "smoke_recall": {
+      "mean": 0.23529411764705882,
+      "std_population": 0.0,
+      "worst_value": 0.23529411764705882,
+      "worst_scenario": "2",
+      "scenarios_with_support": 1
+    }
+  }
+}

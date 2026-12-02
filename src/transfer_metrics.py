@@ -43,10 +43,13 @@ def match_at_threshold(pred, target):
 
 
 class TransferValidator(DetectionValidator):
+    classes_by_size = False
+
     def init_metrics(self, model):
         super().init_metrics(model)
         self.detection_rows = []
         self.size_counts = Counter()
+        self.class_size_counts = Counter()
         self.examples = {}
 
     def update_metrics(self, preds, batch):
@@ -64,12 +67,16 @@ class TransferValidator(DetectionValidator):
             for j,cid in enumerate(gt['cls'].tolist()):
                 category = self.names[int(cid)]
                 count[category,'tp' if j in matched else 'fn'] += 1
-                if category=='fire':
+                if category=='fire' or self.classes_by_size:
                     x1,y1,x2,y2 = gt['bboxes'][j].tolist()
                     h,w = target['ori_shape']
                     group = area_group((x2-x1)*(y2-y1)/(h*w))
-                    self.size_counts[group,'targets'] += 1
-                    self.size_counts[group,'found'] += j in matched
+                    if category=='fire':
+                        self.size_counts[group,'targets'] += 1
+                        self.size_counts[group,'found'] += j in matched
+                    if self.classes_by_size:
+                        self.class_size_counts[category,group,'targets'] += 1
+                        self.class_size_counts[category,group,'found'] += j in matched
             for j in fp:
                 count[self.names[int(detected['cls'][j])],'fp'] += 1
             row = {'sample':Path(target['im_file']).stem}
@@ -94,6 +101,14 @@ class TransferValidator(DetectionValidator):
             'confidence':CONFIDENCE,'iou':IOU,'size_thresholds_relative_to_source':[.001,.01], 'fire':size,
             'errors':{k:sum(row[k] for row in self.detection_rows) for k in self.detection_rows[0] if k!='sample'},
         },indent=2)+'\n')
+        if self.classes_by_size:
+            metrics={}
+            for category in self.names.values():
+                metrics[category]={}
+                for group in ('small','medium','large'):
+                    total,found=(self.class_size_counts[category,group,key] for key in ('targets','found'))
+                    metrics[category][group]={'targets':total,'matched':found,'recall':found/total if total else None}
+            (output/'classes_by_size.json').write_text(json.dumps(metrics,indent=2)+'\n')
         for name,(path,gt,gt_ids,pred,pred_ids) in self.examples.items():
             rgb=cv2.imread(path)
             left,right=rgb.copy(),rgb.copy()

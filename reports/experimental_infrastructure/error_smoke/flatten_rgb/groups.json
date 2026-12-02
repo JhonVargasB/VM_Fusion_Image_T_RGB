@@ -1,0 +1,212 @@
+{
+  "domain=rgbt3m": {
+    "frames": 12,
+    "recall_by_size_at_fixed_confidence": {
+      "smoke": {
+        "small": {
+          "targets": 0,
+          "recovered": 0,
+          "recall": null
+        },
+        "medium": {
+          "targets": 0,
+          "recovered": 0,
+          "recall": null
+        },
+        "large": {
+          "targets": 0,
+          "recovered": 0,
+          "recall": null
+        }
+      },
+      "fire": {
+        "small": {
+          "targets": 1,
+          "recovered": 0,
+          "recall": 0.0
+        },
+        "medium": {
+          "targets": 11,
+          "recovered": 0,
+          "recall": 0.0
+        },
+        "large": {
+          "targets": 0,
+          "recovered": 0,
+          "recall": null
+        }
+      },
+      "person": {
+        "small": {
+          "targets": 0,
+          "recovered": 0,
+          "recall": null
+        },
+        "medium": {
+          "targets": 9,
+          "recovered": 0,
+          "recall": 0.0
+        },
+        "large": {
+          "targets": 1,
+          "recovered": 0,
+          "recall": 0.0
+        }
+      }
+    },
+    "classes": {
+      "fire": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "ap50": 0.0,
+        "ap50_95": 0.0
+      },
+      "person": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "ap50": 0.0,
+        "ap50_95": 0.0
+      }
+    }
+  },
+  "sequence=rgbt3m/10": {
+    "frames": 12,
+    "recall_by_size_at_fixed_confidence": {
+      "smoke": {
+        "small": {
+          "targets": 0,
+          "recovered": 0,
+          "recall": null
+        },
+        "medium": {
+          "targets": 0,
+          "recovered": 0,
+          "recall": null
+        },
+        "large": {
+          "targets": 0,
+          "recovered": 0,
+          "recall": null
+        }
+      },
+      "fire": {
+        "small": {
+          "targets": 1,
+          "recovered": 0,
+          "recall": 0.0
+        },
+        "medium": {
+          "targets": 11,
+          "recovered": 0,
+          "recall": 0.0
+        },
+        "large": {
+          "targets": 0,
+          "recovered": 0,
+          "recall": null
+        }
+      },
+      "person": {
+        "small": {
+          "targets": 0,
+          "recovered": 0,
+          "recall": null
+        },
+        "medium": {
+          "targets": 9,
+          "recovered": 0,
+          "recall": 0.0
+        },
+        "large": {
+          "targets": 1,
+          "recovered": 0,
+          "recall": 0.0
+        }
+      }
+    },
+    "classes": {
+      "fire": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "ap50": 0.0,
+        "ap50_95": 0.0
+      },
+      "person": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "ap50": 0.0,
+        "ap50_95": 0.0
+      }
+    }
+  },
+  "event=rgbt3m/video10": {
+    "frames": 12,
+    "recall_by_size_at_fixed_confidence": {
+      "smoke": {
+        "small": {
+          "targets": 0,
+          "recovered": 0,
+          "recall": null
+        },
+        "medium": {
+          "targets": 0,
+          "recovered": 0,
+          "recall": null
+        },
+        "large": {
+          "targets": 0,
+          "recovered": 0,
+          "recall": null
+        }
+      },
+      "fire": {
+        "small": {
+          "targets": 1,
+          "recovered": 0,
+          "recall": 0.0
+        },
+        "medium": {
+          "targets": 11,
+          "recovered": 0,
+          "recall": 0.0
+        },
+        "large": {
+          "targets": 0,
+          "recovered": 0,
+          "recall": null
+        }
+      },
+      "person": {
+        "small": {
+          "targets": 0,
+          "recovered": 0,
+          "recall": null
+        },
+        "medium": {
+          "targets": 9,
+          "recovered": 0,
+          "recall": 0.0
+        },
+        "large": {
+          "targets": 1,
+          "recovered": 0,
+          "recall": 0.0
+        }
+      }
+    },
+    "classes": {
+      "fire": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "ap50": 0.0,
+        "ap50_95": 0.0
+      },
+      "person": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "ap50": 0.0,
+        "ap50_95": 0.0
+      }
+    }
+  }
+}
