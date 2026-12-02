@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+from statistics import median
 from tempfile import TemporaryDirectory
 
 import cv2
@@ -57,9 +58,25 @@ def load_review(pilot, reviewed=None, blind=None):
         if set(source['reference']) & set(review['reference']):
             raise ValueError('La muestra ciega contiene casos ya registrados')
         review['reference'].update(source['reference'])
+    groups = {row['id']:row for row in manifest.get('groups',[])}
+    group_reviews = review.get('group_reviews',{})
+    if not set(group_reviews)<=groups.keys():
+        raise ValueError('Una trayectoria revisada no corresponde a este piloto')
+    for gid,entry in group_reviews.items():
+        group=groups[gid]
+        if (entry.get('decision')!='reviewed' or not entry.get('reviewer','').strip() or not entry.get('reviewed_at')
+            or entry.get('kind') not in KINDS[group['class']] or entry.get('checked_frames')!=group['context_length']):
+            raise ValueError(f'Revisión de trayectoria incompleta: {gid}')
     for part in ('edits','reference'):
         for sid, entry in review[part].items():
             validate_entry(items[sid],entry,part)
+            for box in entry.get('boxes',[]):
+                if gid:=box.get('temporal_group'):
+                    if part!='edits' or gid not in group_reviews or not any(
+                        member['item_id']==sid and member['proposal_id'] in box['sources']
+                        for member in groups[gid]['members']
+                    ):
+                        raise ValueError(f'Procedencia temporal inválida: {sid} {gid}')
     return items,review
 
 
@@ -140,9 +157,11 @@ def qa(items,review):
                     if review['edits'].get(r['id'],{}).get('decision')=='verified']
         refs = [(r,review['reference'][r['id']]) for r in rows
                 if review['reference'].get(r['id'],{}).get('decision')=='verified']
-        scores = {phase:defaultdict(Counter) for phase in ('original_rgb','proposal','reviewed')}
+        models = {'r3e6':{'fire','smoke'},'v6a':{'smoke'},'yolo11n_coco_rgb':{'person'}} if any('suggested' in r for r in rows) else {}
+        scores = {phase:defaultdict(Counter) for phase in ('original_rgb','proposal','reviewed',*models)}
         concordance = Counter()
         common = 0
+        paired_times = []
         changes = Counter()
         kinds = Counter()
         for row,entry in approved:
@@ -157,30 +176,44 @@ def qa(items,review):
         for row,ref in refs:
             raw = [{**b, 'xyxy':clipped(bbox(b))} for b in original(row) if area(clipped(bbox(b)))>0]
             proposals = [b for b in row['proposals'] if b['class'] in CLASS_IDS and b['status']!='rechazada']
-            versions = {'original_rgb':raw,'proposal':proposals}
+            versions = {'original_rgb':raw,'proposal':row.get('suggested',proposals)}
+            versions.update({method:[box for box in proposals if box['method']==method] for method in models})
             disposition = review['edits'].get(row['id'],{})
             if disposition.get('decision')=='verified':
                 common+=1
                 concordance['same_reviewer'] += disposition['reviewer']==ref['reviewer']
+                seconds = (ref.get('seconds'),disposition.get('seconds'))
+                if all(type(n) in (int,float) and n>0 for n in seconds):
+                    paired_times.append(seconds)
                 versions['reviewed']=disposition['boxes']
             for version,boxes in versions.items():
-                for label,counts in measure_matches(boxes,ref['boxes']).items():
+                reference = [box for box in ref['boxes'] if version not in models or box['class'] in models[version]]
+                for label,counts in measure_matches(boxes,reference).items():
                     scores[version][label].update(counts)
-        times = sorted(e['seconds'] for _,e in approved if type(e.get('seconds')) in (int,float) and e['seconds']>0)
-        projection = None
-        if times:
-            projection = times[len(times)//2]
+        times = [e['seconds'] for _,e in approved if type(e.get('seconds')) in (int,float) and e['seconds']>0]
+        paired_effort = None
+        if paired_times:
+            blind_seconds,assist_seconds = map(sum,zip(*paired_times))
+            paired_effort = {'images':len(paired_times),'blind_seconds':blind_seconds,
+                             'assisted_seconds':assist_seconds,
+                             'elapsed_time_reduction':1-assist_seconds/blind_seconds}
+        groups = {g for row in rows for g in row.get('temporal_groups',[])}
+        approves = set(review.get('group_reviews',{})) & groups
         results[name] = {'pilot_images':len(rows),
+                         'human_reviewed_track_groups':len(approves),
+                         'images_with_reviewed_track':sum(bool(approves.intersection(row.get('temporal_groups',[]))) for row in rows),
                          'review_states':Counter(review['edits'].get(r['id'],{}).get('decision','pending') for r in rows),
                          'verified':len(approved),'reference_verified':len(refs),'paired_reference_and_edit':common,
                          'reference_overlap_same_reviewer':concordance['same_reviewer'],
                          'changes_with_provenance':changes,'instance_appearance':kinds,
-                         'median_review_seconds':projection,
+                         'median_review_seconds':median(times) if times else None,
+                         'paired_elapsed_effort':paired_effort,
                          'registration_decisions':Counter(e['alignment'] for r in rows if (e:=review['edits'].get(r['id']))),
                           'before_on_verified':geometry([original(r) for r,_ in approved]) if approved else None,
                          'after_on_verified':geometry([e['boxes'] for _,e in approved]) if approved else None,
                          'against_blind_reference_iou_05':{
-                             k:finalize_scores(s) if (common if k=='reviewed' else refs) else None
+                             k:{cls:v for cls,v in finalize_scores(s).items() if k not in models or cls in models[k]}
+                             if (common if k=='reviewed' else refs) else None
                              for k,s in scores.items()}}
     return results
 

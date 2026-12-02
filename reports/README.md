@@ -79,3 +79,5 @@ Las máscaras vacías quedan fuera de la versión candidata.
 ## Homogeneización multidominio
 
 El [informe del piloto](dataset_harmonization/README.md) documenta los criterios de anotación, inventarios, revisión visual y exportación de RGBT_Unified_v1 y D-Fire RGB. Las propuestas se revisan localmente y los resultados aprobados se exportan en carpetas nuevas.
+
+El [piloto automatizado](dataset_harmonization_automation/README.md) añade tres detectores, flujo óptico, borradores combinados, revisión priorizada y aprobación de trayectorias con trazabilidad. La validación humana sigue en una etapa separada.

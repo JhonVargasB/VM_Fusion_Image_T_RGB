@@ -23,12 +23,16 @@ canvas { display: block; width: 100%; background: #252b31; }
 #notes { width: 95%; }
 #status { min-height: 1.4em; font-weight: 600; }
 #frame { max-width: 42vw; }
+#groupStrip { display: block; width: 100%; background: #252b31; }
+#risks { color: #63311e; font-weight: 600; }
+#temporalDetails:not([hidden]) { padding: 8px; background: white; border-radius: 4px; }
 @media (max-width:850px) { main { grid-template-columns: 1fr; } }
 </style>
 <body>
 <h1>Revisión de anotaciones RGB–T</h1>
 <nav>
   <select id="domain" aria-label="Dataset"></select>
+  <label id="queueWrap" hidden>Cola <select id="queue" aria-label="Cola de revisión"></select></label>
   <label><input id="pending" type="checkbox"> Solo pendientes</label>
   <button id="prev" type="button">Anterior</button>
   <select id="frame" aria-label="Fotograma"></select>
@@ -39,7 +43,7 @@ canvas { display: block; width: 100%; background: #252b31; }
   <section>
     <div class="actions">
       <label><input id="blind" type="checkbox"> Revisión ciega</label>
-      <label>RGB <select id="overlay"><option value="draft">Edición</option><option value="none">Original sin cajas</option><option value="originals">Originales fusionadas o de referencia</option><option value="originalRgb">Originales RGB</option><option value="originalIr">Originales IR</option><option value="proposals">Propuestas</option></select></label>
+      <label>RGB <select id="overlay"><option value="draft">Edición</option><option value="none">Original sin cajas</option><option value="originals">Originales fusionadas o de referencia</option><option value="originalRgb">Originales RGB</option><option value="originalIr">Originales IR</option><option value="proposals">Todas las propuestas</option><option id="suggestedMode" value="suggested" hidden>Propuestas para revisar</option></select></label>
       <label>Térmica <select id="thermalMode"><option value="thermal_original">Original</option><option value="thermal">Canal del modelo</option><option value="mask">Máscara ≥80 °C</option></select></label>
       <label><input id="thermalBoxes" type="checkbox" checked> Cajas sobre térmica</label>
     </div>
@@ -52,6 +56,20 @@ canvas { display: block; width: 100%; background: #252b31; }
       <button id="seqNext" type="button">Vecino siguiente</button>
     </div>
     <p id="evidence"></p>
+    <p id="risks"></p>
+    <details id="temporalDetails" hidden>
+      <summary>Comprobar trayectoria</summary>
+      <div class="actions">
+        <select id="group" aria-label="Trayectoria"></select>
+        <select id="groupKind" aria-label="Evidencia de la trayectoria"></select>
+      </div>
+      <p id="trackMetrics"></p>
+      <img id="groupStrip" alt="Fotogramas de la trayectoria con sus cajas">
+      <div class="actions">
+        <label><input id="groupAck" type="checkbox"> Confirmo la misma instancia y las cajas en toda la secuencia</label>
+        <button id="approveGroup" type="button">Aprobar trayectoria y añadir al borrador</button>
+      </div>
+    </details>
     <p id="status" role="status">Cargando el piloto…</p>
   </section>
   <section>
@@ -61,6 +79,7 @@ canvas { display: block; width: 100%; background: #252b31; }
       <label>Evidencia <select id="kind"></select></label>
       <div class="actions">
         <button id="useSources" type="button">Copiar cajas RGB originales</button>
+        <button id="useSuggested" type="button" hidden>Añadir borrador combinado</button>
         <button id="usePeople" type="button">Añadir propuestas de persona</button>
         <button id="useHint" type="button">Adoptar propuesta ID</button>
       </div>
@@ -89,12 +108,21 @@ canvas { display: block; width: 100%; background: #252b31; }
 'use strict';
 const el = id => document.getElementById(id);
 const colors = {smoke:'#28d5f7', fire:'#ff813e', person:'#8af376', hot_region:'#de6cf2'};
+const confidenceLabels = {
+  alta_confianza:'Alta confianza automática',
+  confianza_intermedia:'Confianza intermedia',
+  baja_confianza:'Baja confianza',
+};
+const classLabels = {fire:'Fuego',smoke:'Humo',person:'Persona'};
+const evidenceLabels = {dense:'Denso',thin:'Tenue',diffuse:'Difuso',partly_visible:'Parcialmente visible',
+  visible_flame:'Llama visible',confirmed_thermal_fire:'Combustión térmica corroborada',front:'Frente continuo',
+  small_focus:'Foco pequeño',visible:'Visible',partly_occluded:'Parcialmente ocluida',uncertain:'Por decidir'};
 const evidence = {
   smoke:['dense','thin','diffuse','partly_visible','uncertain'],
   fire:['visible_flame','confirmed_thermal_fire','front','small_focus','uncertain'],
   person:['visible','partly_occluded','uncertain'],
 };
-let manifest, items, current, media, reviews, storage, images = {}, start, elapsed;
+let manifest, items, current, media, groups, reviews, storage, images = {}, start, elapsed;
 const newReview = item => ({
   decision:'pending', annotation_complete:false, original_compatible:false,
   alignment:item.paths.thermal ? 'unknown' : 'na', boxes:[], reviewer:'', notes:'',
@@ -115,6 +143,9 @@ const visible = () => {
   if (el('blind').checked) return currentEntry().boxes;
   const view = el('overlay').value;
   if (view === 'none') return [];
+  if (view === 'suggested') return current.suggested ?? [];
+  if (view === 'hot_only') return current.proposals.filter(b=>b.class==='hot_region' && b.status!=='rechazada');
+  if (view.startsWith('method:')) return current.proposals.filter(b=>b.method===view.slice(7));
   if (view === 'proposals') return current.proposals.filter(b => b.status !== 'rechazada');
   if (view === 'originalRgb') return original().map(box => ({...box,xyxy:xyxy(box)}));
   if (view === 'originalIr') return (current.originals.ir ?? []).map(box => ({...box,xyxy:xyxy(box)}));
@@ -175,7 +206,7 @@ function showBoxes() {
     const klass = row.insertCell();
     klass.textContent = box.class+' ';
     const kind = document.createElement('select');
-    kind.replaceChildren(...evidence[box.class].map(v=>option(v,v)));
+    kind.replaceChildren(...evidence[box.class].map(v=>option(v,evidenceLabels[v])));
     kind.value = box.kind;
     kind.onchange = () => { box.kind=kind.value; invalidate(); paint(); };
     klass.append(kind);
@@ -202,7 +233,8 @@ function form() {
   el('compatible').checked = entry.original_compatible;
   el('notes').value = entry.notes;
   el('reviewer').value = entry.reviewer || localStorage.getItem('harmonization_reviewer') || '';
-  for (const id of ['useSources','usePeople','useHint','overlay','compatible']) el(id).disabled = el('blind').checked;
+  for (const id of ['useSources','usePeople','useHint','useSuggested','overlay']) el(id).disabled = el('blind').checked;
+  el('compatible').disabled = el('blind').checked || current.dataset==='ignite';
   el('proposed').hidden = el('blind').checked;
   el('proposalList').replaceChildren(...(el('blind').checked ? [] : current.proposals.map(b=>{
     const li = document.createElement('li');
@@ -211,6 +243,7 @@ function form() {
   })));
   el('status').textContent = entry.decision === 'pending' ? 'Pendiente de verificación' : entry.decision;
   showBoxes();
+  groupForm();
 }
 function loadImages(item) {
   images = {};
@@ -228,8 +261,13 @@ function show(item) {
   el('frame').value = item.id;
   const position = [...el('frame').options].findIndex(o => o.value===item.id);
   el('counter').textContent = (position+1)+' / '+el('frame').options.length;
-  el('seqPrev').disabled = !item.previous;
-  el('seqNext').disabled = !item.next;
+  el('seqPrev').disabled = !item.previous || (el('blind').checked && !media.get(item.previous)?.blind_sample);
+  el('seqNext').disabled = !item.next || (el('blind').checked && !media.get(item.next)?.blind_sample);
+  const q = el('blind').checked ? null : item.auto_review;
+  el('risks').textContent = q ? [
+    confidenceLabels[q.confidence], ...q.flags.map(k=>manifest.risk_labels[k]),
+    item.keyframe && 'Fotograma clave',
+  ].filter(Boolean).join(' · ') : '';
   el('evidence').textContent = [
     item.sequence && 'Secuencia ' + item.sequence,
     item.cues.hot_pixels !== undefined && item.cues.hot_pixels + ' píxeles ≥80 °C',
@@ -241,11 +279,71 @@ function show(item) {
   paint();
 }
 function filter() {
-  const list = items.filter(item => item.dataset===el('domain').value && (!el('blind').checked || item.blind_sample) &&
-    (!el('pending').checked || !reviews[currentId()][item.id] || reviews[currentId()][item.id].decision==='pending'));
-  el('frame').replaceChildren(...list.map(item => option(item.id,el('blind').checked ? item.stem : item.stem+' · '+item.sampling_stratum)));
+  const blind = el('blind').checked;
+  el('queueWrap').hidden = blind || !manifest.risk_labels;
+  const queue = blind ? 'all' : el('queue').value;
+  const list = items.filter(item => item.dataset===el('domain').value && (!blind || item.blind_sample) &&
+    (!el('pending').checked || !reviews[currentId()][item.id] || reviews[currentId()][item.id].decision==='pending') &&
+    (queue === 'all' || !item.auto_review || (queue === 'first' && item.auto_review.first_pass) ||
+      (queue === 'tracks' && item.temporal_groups.length) || item.auto_review.flags.includes(queue) ||
+      item.auto_review.confidence === queue));
+  if (!blind && manifest.risk_labels) list.sort((a,b)=>b.auto_review.priority-a.auto_review.priority);
+  el('frame').replaceChildren(...list.map(item => option(item.id,blind ? item.stem : item.stem+' · '+
+    (item.auto_review ? 'Prioridad '+item.auto_review.priority : item.sampling_stratum))));
   if (list.length) show(list.find(item => item===current) ?? list[0]);
-  else el('status').textContent = 'Sin fotogramas para este filtro';
+  else {
+    el('counter').textContent = '0 / 0';
+    el('status').textContent = 'Sin fotogramas para este filtro';
+  }
+}
+function showGroup() {
+  const group = groups.get(el('group').value);
+  el('groupAck').checked=false;
+  if (!group) return;
+  el('groupStrip').src=group.strip;
+  el('trackMetrics').textContent=group.context_length+' fotogramas · IoU con detección final '+
+    group.destination_iou.toFixed(2)+' · IoU de retorno '+group.roundtrip_iou.toFixed(2)+
+    (reviews.group_reviews?.[group.id] ? ' · Trayectoria revisada' : '');
+  el('groupKind').replaceChildren(...evidence[group.class].filter(v=>v!=='uncertain').map(v=>option(v,evidenceLabels[v])));
+}
+function groupForm() {
+  const ids = el('blind').checked ? [] : current.temporal_groups ?? [];
+  el('temporalDetails').hidden=!ids.length;
+  el('group').replaceChildren(...ids.map(id=>{
+    const group=groups.get(id);
+    return option(id,classLabels[group.class]+' · '+group.members.map(m=>media.get(m.item_id).frame).join(' → '));
+  }));
+  showGroup();
+}
+function approveGroup() {
+  const group=groups.get(el('group').value);
+  const reviewer=el('reviewer').value.trim();
+  if (!group || el('blind').checked || !el('groupAck').checked || !reviewer || !el('groupStrip').naturalWidth) {
+    el('status').textContent='Revisa la trayectoria completa y confirma la identidad con tu nombre.';
+    return;
+  }
+  if (group.members.some(member=>{
+    const existing=reviews.edits[member.item_id];
+    return existing && existing.decision!=='pending';
+  })) {
+    el('status').textContent='Algún fotograma ya tiene una decisión manual. Conserva esa revisión.';
+    return;
+  }
+  const kind=el('groupKind').value;
+  for (const member of group.members) {
+    const draft=reviews.edits[member.item_id] ??= newReview(media.get(member.item_id));
+    if (!draft.boxes.some(b=>b.sources.includes(member.proposal_id))) {
+      draft.boxes.push({class:group.class,kind,xyxy:member.xyxy,sources:[member.proposal_id],temporal_group:group.id});
+    }
+  }
+  reviews.group_reviews ??= {};
+  reviews.group_reviews[group.id]={
+    decision:'reviewed', reviewer, reviewed_at:new Date().toISOString(), kind,
+    checked_frames:group.context_length,
+  };
+  localStorage.setItem('harmonization_reviewer',reviewer);
+  form(); paint(); save();
+  el('status').textContent='Trayectoria revisada y añadida a los borradores. Las imágenes siguen pendientes.';
 }
 function go(offset) {
   const choices = [...el('frame').options];
@@ -265,7 +363,7 @@ function changeDecision(decision) {
     el('status').textContent = 'Decide las cajas inciertas o deja el fotograma ambiguo.'; return;
   }
   Object.assign(entry,{
-    decision, annotation_complete:decision==='verified', original_compatible:el('compatible').checked,
+    decision, annotation_complete:decision==='verified', original_compatible:!el('compatible').disabled && el('compatible').checked,
     alignment:el('registration').value, reviewer, notes:el('notes').value,
     reviewed_at:new Date().toISOString(), seconds:Math.round((performance.now()-elapsed)/1000),
   });
@@ -319,9 +417,12 @@ el('useHint').onclick = () => {
   if (proposal) appendList([proposal]);
   else el('status').textContent = 'No se encontró esa propuesta.';
 };
-function updateEvidence() { el('kind').replaceChildren(...evidence[el('category').value].map(v=>option(v,v))); }
+function updateEvidence() { el('kind').replaceChildren(...evidence[el('category').value].map(v=>option(v,evidenceLabels[v]))); }
 el('category').onchange = updateEvidence;
-el('domain').onchange = el('pending').onchange = filter;
+el('domain').onchange = el('pending').onchange = el('queue').onchange = filter;
+el('useSuggested').onclick = () => appendList(current.combined_draft ?? current.suggested ?? []);
+el('group').onchange = showGroup;
+el('approveGroup').onclick = approveGroup;
 el('frame').onchange = () => show(media.get(el('frame').value));
 el('prev').onclick = () => go(-1);
 el('next').onclick = () => go(1);
@@ -353,6 +454,14 @@ el('upload').onchange = async event => {
   manifest=await response.json();
   items=manifest.items;
   media=new Map(items.map(x=>[x.id,x]));
+  groups=new Map((manifest.groups ?? []).map(g=>[g.id,g]));
+  el('queue').replaceChildren(option('all','Todos por prioridad'),option('first','Primera pasada'),
+    option('tracks','Con trayectoria'),...Object.entries(confidenceLabels).map(([k,v])=>option(k,v)),
+    ...Object.entries(manifest.risk_labels ?? {}).map(([k,v])=>option(k,v)));
+  el('useSuggested').hidden=el('suggestedMode').hidden=!manifest.risk_labels;
+  if (manifest.risk_labels) el('overlay').append(option('method:r3e6','R3-E6 · fuego y humo'),
+    option('method:v6a','V6A · humo'),option('method:yolo11n_coco_rgb','YOLO COCO · persona'),
+    option('hot_only','Regiones calientes sin semántica confirmada'));
   storage='harmonization:'+manifest.fingerprint;
   reviews=JSON.parse(localStorage.getItem(storage) ?? 'null') ??
     {protocol:manifest.protocol,pilot_fingerprint:manifest.fingerprint,edits:{},reference:{}};

@@ -39,6 +39,8 @@ reports/**/*.npz
 !reports/video9_all_models/comparison.csv
 !reports/dataset_harmonization/pilot_selection.csv
 !reports/dataset_harmonization/person_candidate_review.csv
+!reports/dataset_harmonization_automation/review_queue.csv
+!reports/dataset_harmonization_automation/temporal_intervals.csv
 !reports/thermal_protocol/curves_summary.csv
 !reports/thermal_protocol/frozen_summary.csv
 !reports/thermal_protocol/representation/box_thermal_percentiles.csv
