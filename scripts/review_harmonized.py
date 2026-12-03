@@ -20,16 +20,19 @@ from src.harmonization_sources import (
     AUXILIARY, PROJECT_DIR, PROTOCOL, PROTOCOL_FILE, REFERENCE, TRAIN_VIDEOS,
     area, bbox, clipped, image_signature, iou,
 )
+from src.partial_detection import validate_entry as validate_partial_entry
 from src.transfer_data import digest, json_digest
 
 
 KINDS = {
     'smoke': {'dense','thin','diffuse','partly_visible'},
-    'fire': {'visible_flame','confirmed_thermal_fire','front','small_focus'},
+    'fire': {'visible_flame','thermal_focus','microfocus','hidden_combustion','active_embers',
+             'confirmed_thermal_fire','front','small_focus'},
     'person': {'visible','partly_occluded'},
 }
 CLASS_IDS = {name:key for key,name in NAMES.items()}
 REGEX_ID = re.compile(r'^[\w.-]+$')
+ANNOTATION_REVISION = '0.2'
 
 
 def read(path):
@@ -82,11 +85,13 @@ def load_review(pilot, reviewed=None, blind=None):
 
 def validate_entry(item, entry, part):
     decision = entry['decision']
-    if decision not in ('pending','verified','ambiguous','rejected'):
+    if decision not in ('pending','verified','partial','ambiguous','rejected'):
         raise ValueError(f'Estado no reconocido en {item["id"]}')
-    if decision!='verified':
+    if decision not in ('verified','partial'):
         return
-    if entry.get('annotation_complete') is not True or not entry.get('reviewer','').strip() or not entry.get('reviewed_at'):
+    full = decision=='verified'
+    if (entry.get('annotation_complete') is not full or not entry.get('reviewer','').strip()
+        or not entry.get('reviewed_at') or (not full and part=='reference')):
         raise ValueError(f'Revisión incompleta: {item["id"]}')
     flag = 'ok' if item['paths']['thermal'] else 'na'
     if entry.get('alignment')!=flag or item['orientation'] not in (0,1):
@@ -95,18 +100,53 @@ def validate_entry(item, entry, part):
         b['id'] for group in item['originals'].values() for b in group
     }
     seen = set()
+    thermal = entry.get('thermal_reviews',{})
     for box in entry['boxes']:
         name, coords = box['class'], box['xyxy']
-        if (name not in KINDS or box['kind'] not in KINDS[name] or len(coords)!=4
+        indeterminate = name=='fire' and box['kind']=='indeterminate' and not full
+        if (name not in KINDS or (box['kind'] not in KINDS[name] and not indeterminate) or len(coords)!=4
             or not all(type(x) in (int,float) and 0<=x<=1 for x in coords) or area(coords)<=0
             or not set(box['sources'])<=source_ids):
             raise ValueError(f'Etiqueta verificada inválida: {item["id"]} {box}')
+        thermal_ids = box.get('thermal_ids',[])
+        if thermal_ids and (item['dataset']!='ignite' or part=='reference' or name!='fire' or indeterminate
+                            or any(thermal.get(k,{}).get('decision') not in ('accepted','modified','grouped')
+                                   for k in thermal_ids)
+                            or (len(thermal_ids)>1 and not box.get('front_evidence','').strip())):
+            raise ValueError(f'Procedencia térmica inválida: {item["id"]}')
         key = (name,*coords)
         if key in seen or (part=='reference' and box['sources']):
             raise ValueError(f'Duplicado o referencia dependiente de propuestas: {item["id"]}')
         seen.add(key)
-    if entry.get('original_compatible') and (part=='reference' or item['dataset']=='ignite'):
+    if entry.get('original_compatible') and (not full or part=='reference' or item['dataset']=='ignite'):
         raise ValueError(f'El original no puede usarse en el control de {item["id"]}')
+    if not full and 'supervision' not in entry:
+        raise ValueError(f'Falta la supervisión por clase: {item["id"]}')
+    if 'supervision' in entry or thermal:
+        supervision = partial_supervision(entry)
+        if full and (set(supervision['states'])-{'exhaustive','absent'} or supervision['ignore']):
+            raise ValueError(f'La revisión exhaustiva contiene clases o regiones sin resolver: {item["id"]}')
+        if not full and not confirmed_boxes(entry) and not set(supervision['states']) & {'exhaustive','absent'}:
+            raise ValueError(f'La revisión parcial carece de supervisión confirmada: {item["id"]}')
+
+
+def confirmed_boxes(entry):
+    return [b for b in entry['boxes'] if b['kind']!='indeterminate']
+
+
+def partial_supervision(entry):
+    present = {CLASS_IDS[b['class']] for b in confirmed_boxes(entry)}
+    supplied = entry.get('supervision',{})
+    regions = [*supplied.get('ignore',[]), *(
+        {'xyxy':b['xyxy'],'classes':[CLASS_IDS['fire']]} for b in entry['boxes'] if b['kind']=='indeterminate'
+    ), *(
+        {'xyxy':proposal['xyxy'],'classes':[CLASS_IDS['fire']]}
+        for proposal in entry.get('thermal_reviews',{}).values() if proposal['decision']=='indeterminate'
+    )]
+    result = {'states':supplied.get('states',['exhaustive' if c in present else 'absent' for c in NAMES]),
+              'ignore':regions}
+    validate_partial_entry(result,len(NAMES),present)
+    return result
 
 
 def original(item):
@@ -250,10 +290,11 @@ def serialize_yolo(boxes):
                    for b in boxes for x1,y1,x2,y2 in (b['xyxy'],))
 
 
-def auxiliary_rows(items,review,mode):
+def auxiliary_rows(items,review,mode,include_partial=False):
     for sid,entry in review['edits'].items():
         row=items[sid]
-        if entry['decision']!='verified' or row['dataset'] not in AUXILIARY:
+        if (entry['decision']!='verified' and not (include_partial and entry['decision']=='partial')
+            or row['dataset'] not in AUXILIARY):
             continue
         if mode!='all' and not entry.get('original_compatible'):
             continue
@@ -277,9 +318,12 @@ def auxiliary_rows(items,review,mode):
                'group':row['group'],'rgb':Path(paths['rgb']),'thermal':Path(paths['thermal']) if paths['thermal'] else None,
                'raw_label_paths':row['source_label_files'],'label_path':None,'phash':row['phash'],
                'original_paths':paths,'geometry_review':entry['alignment'],'orientation':row['orientation'],
-               'boxes':raw if mode=='original' else entry['boxes'],
+               'boxes':raw if mode=='original' else confirmed_boxes(entry),
                'method':'original_rgb_reviewed_compatible' if mode=='original' else 'human_verified',
-               'reviewer':entry['reviewer'],'reviewed_at':entry['reviewed_at'],'hashes':row['hashes'],'notes':entry['notes']}
+               'reviewer':entry['reviewer'],'reviewed_at':entry['reviewed_at'],'hashes':row['hashes'],'notes':entry['notes'],
+               'annotation_revision':entry.get('annotation_revision','0.1'),
+               'thermal_reviews':entry.get('thermal_reviews',{}),
+               'supervision':partial_supervision(entry) if include_partial else entry.get('supervision')}
 
 
 def phash(path):
@@ -362,7 +406,7 @@ def write_plan(path, rows):
                                  1/(len(domain_counts)*domain_counts[dataset]*group_counts[dataset,group])))
 
 
-def write_release(out, rows, channels, final=None):
+def write_release(out, rows, channels, final=None, include_partial=False):
     final = final or out
     out.mkdir(parents=True)
     pairs, records = {}, []
@@ -407,7 +451,13 @@ def write_release(out, rows, channels, final=None):
     cfg = {'path':str(out),'channels':channels,'names':NAMES,'rgbt_pairs':str(out/'pairs.json'),
            'experiment':'C' if channels==4 else 'A'}
     cfg.update({split:f'images/{split}' for split in sorted({r['split'] for r in rows})})
-    data = out/'dataset.yaml'
+    data = out/('dataset_partial.yaml' if include_partial else 'dataset.yaml')
+    if include_partial:
+        cfg['partial_annotations'] = True
+        dump(out/'partial_supervision.json',{
+            row['id']:row.get('supervision') or {'states':['exhaustive']*len(NAMES),'ignore':[]}
+            for row in rows if row['split']=='train'
+        })
     data.write_text(yaml.safe_dump(cfg),encoding='utf-8')
     groups = defaultdict(Counter)
     for row in rows:
@@ -433,10 +483,11 @@ def write_release(out, rows, channels, final=None):
 def build(args, items, review):
     if args.rgbt.exists() or args.dfire.exists() or args.rgbt==args.dfire:
         raise FileExistsError('Indica dos carpetas de salida nuevas')
-    approved = [r for r in items.values() if review['edits'].get(r['id'],{}).get('decision')=='verified']
+    decisions = {'verified','partial'} if args.include_partial else {'verified'}
+    approved = [r for r in items.values() if review['edits'].get(r['id'],{}).get('decision') in decisions]
     if not set(AUXILIARY) <= {r['dataset'] for r in approved}:
         raise ValueError('La revisión del piloto aún no tiene ejemplos verificados de las tres fuentes auxiliares')
-    aux=list(auxiliary_rows(items,review,args.cohort))
+    aux=list(auxiliary_rows(items,review,args.cohort,args.include_partial))
     rgbt=inherited()+[r for r in aux if r['dataset']!='dfire']
     dfire=[r for r in aux if r['dataset']=='dfire']
     excluded=audit_boundaries(rgbt,dfire)
@@ -450,12 +501,13 @@ def build(args, items, review):
             final.parent.mkdir(parents=True,exist_ok=True)
             temp = stack.enter_context(TemporaryDirectory(dir=final.parent,prefix='.unified_'))
             stage = Path(temp)/'dataset'
-            write_release(stage,rows,channels,final=final)
+            write_release(stage,rows,channels,final=final,include_partial=args.include_partial)
             if channels == 4:
                 dump(stage/'duplicate_audit.json',{
                     'findings':excluded,'scope':'RGB exacto y perceptual por dominio y partición',
                     'cohort':args.cohort,'pilot_review_sha256':digest(args.review)})
-            dump(stage/'release_protocol.json',{'protocol_id':PROTOCOL,'protocol_sha256':digest(PROTOCOL_FILE),
+            dump(stage/'release_protocol.json',{'protocol_id':PROTOCOL,'annotation_revision':ANNOTATION_REVISION,
+                                                'partial_annotations':args.include_partial,'protocol_sha256':digest(PROTOCOL_FILE),
                                                 'cohort':args.cohort,'pilot_fingerprint':review['pilot_fingerprint'],
                                                 'review_file_sha256':digest(args.review),
                                                 'pilot_file_sha256':digest(args.pilot)})
@@ -487,6 +539,7 @@ def main():
     release.add_argument('--rgbt',type=Path,default=PROJECT_DIR/'artifacts/rgbt_unified_v1')
     release.add_argument('--dfire',type=Path,default=PROJECT_DIR/'artifacts/dfire_unified_v1')
     release.add_argument('--cohort',choices=('all','matched_reviewed','original'),default='all')
+    release.add_argument('--include-partial',action='store_true',help='Publicar un derivado para pérdida parcial')
     args=parser.parse_args()
     items,review=load_review(args.pilot,args.review,args.reference)
     if args.mode=='quality':
@@ -495,6 +548,8 @@ def main():
     else:
         if args.review is None:
             parser.error('build requiere --review con las verificaciones del piloto')
+        if args.include_partial and args.cohort!='all':
+            parser.error('--include-partial requiere --cohort all')
         args.rgbt,args.dfire=args.rgbt.resolve(),args.dfire.resolve()
         build(args,items,review)
 

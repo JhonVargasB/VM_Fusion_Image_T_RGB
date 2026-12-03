@@ -54,10 +54,14 @@ Las 11 trayectorias de FLAME2-DT corresponden a humo y conectan 19 fotogramas el
 Desde la raíz del repositorio, inicia el visor:
 
 ```bash
-python -m http.server 8766 --bind 127.0.0.1 --directory artifacts/harmonization_auto_v2
+python -m scripts.serve_harmonization --port 8766 --directory artifacts/harmonization_auto_v2
 ```
 
-Abre [el visor local](http://127.0.0.1:8766/review.html). **Primera pasada** filtra las situaciones de más riesgo. Puedes filtrar por confianza, contradicción entre modelos, inconsistencia temporal, ambigüedad semántica o problemas de alineamiento. **Añadir borrador combinado** carga la base de trabajo. Puedes elegir las capas de cada detector, comparar originales o dibujar cajas nuevas. La capa térmica solo aporta evidencias.
+Abre [el visor local](http://127.0.0.1:8766/review.html). **Primera pasada** filtra las situaciones de más riesgo. Puedes filtrar por confianza, contradicción entre modelos, inconsistencia temporal, ambigüedad semántica o problemas de alineamiento. **Añadir borrador combinado** carga la base de trabajo. Puedes elegir las capas de cada detector, comparar originales o dibujar cajas nuevas. También puedes dibujar sobre la térmica usando la rejilla compartida.
+
+Si el visor ya responde en el puerto 8766, abre la página directamente. El navegador guarda los borradores por dirección y puerto, así que conviene mantener la misma URL al retomar una revisión.
+
+El visor actual se sirve sobre el piloto existente y conserva su dirección y la clave de los borradores del navegador. La vista triple compara RGB original, térmica original y el canal monocromático de 8 bits que lee el cargador. Puedes ajustar los niveles negro y blanco en el canal de 8 bits y restablecerlos cuando quieras. La rueda acerca alrededor del cursor. Elige **Desplazar** o arrastra con Alt para mover todas las vistas juntas. **Ampliar** ocupa el área de comparación con un panel y **Volver a comparar** recupera los demás. Dibuja en RGB o en cualquier panel térmico desde **Edición**, incluso con zoom. Para IGNITE, **Temperatura bajo el cursor** lee el TIFF radiométrico de 16 bits y muestra °C según la calibración del dataset, en la cuadrícula térmica alineada. En D-Fire solo aparece RGB.
 
 Para medir calidad real, activa **Revisión ciega** antes de ver las propuestas. Verás 12 muestras diversas por fuente. Elige un segundo revisor si es posible. La evaluación contabiliza objetos omitidos, cajas extra, precisión y recall por clase e IoU a partir de esta referencia. En la vista normal, **Comprobar trayectoria** muestra el tramo completo. La aprobación humana añade su caja a los borradores de ambos extremos y registra quién revisó la trayectoria. Las imágenes siguen pendientes hasta comprobar las tres clases y el registro.
 
@@ -81,3 +85,27 @@ python -m scripts.automate_harmonization \
 ```
 
 Con CUDA ausente se puede usar `--device cpu`. Los nombres exactos y SHA-256 de los ONNX están en [el código de inferencia](../../scripts/harmonization_inference.py) y [el resumen](summary.json). Las imágenes de ejemplo y los recortes temporales se generan localmente. El constructor de la fase anterior puede usar el manifiesto de este piloto tras la validación. El control de aprobación conserva separadas las propuestas geométricas, las trayectorias revisadas y la supervisión exhaustiva por imagen. La ampliación a los demás fotogramas y el entrenamiento quedan para la evaluación posterior.
+
+## Microfocos y supervisión por clase
+
+En IGNITE abre **Microfocos de IGNITE**. El visor resalta los componentes conexos de la máscara original a 80 °C. En otros umbrales usa el TIFF radiométrico. El área mínima es ajustable y el valor inicial es 1 píxel. Cada propuesta muestra su área y la temperatura máxima. **Comparar anterior, actual y posterior** muestra los vecinos del piloto y su distancia en fotogramas. Estas muestras pueden estar separadas varios fotogramas. Un fotograma sin vecino disponible se indica en el panel.
+
+Selecciona la evidencia de combustión antes de aceptar. **Modificar** redibuja la caja en RGB o térmica. Para agrupar, marca varios componentes y escribe qué permite reconocer un mismo frente. **Rechazar** descarta la propuesta. **Indeterminada** registra la región como ambigua para fuego. Los IDs y resultados de propuestas quedan en el JSON de revisión. El panel de propuestas está desactivado durante la revisión ciega.
+
+En **Supervisión por clase** puedes registrar positivos confirmados, ausencia confirmada, revisión exhaustiva o estado desconocido para humo, fuego y persona. **Guardar revisión parcial** conserva las cajas confiables y la incertidumbre. Las cajas o propuestas de fuego indeterminadas se exportan como regiones ambiguas para la pérdida parcial. Las categorías de evidencia viajan como metadatos de revisión y conservan las tres clases de salida.
+
+La construcción normal utiliza revisiones verificadas. Para producir una salida separada, añade `--include-partial` a `build` con `--cohort all` y elige carpetas nuevas con `--rgbt` y `--dfire`. Se escriben `dataset_partial.yaml` y `partial_supervision.json`. La ruta RGB–T se conecta al experimento existente `experiments.multidomain partial --data …/dataset_partial.yaml --partial …/partial_supervision.json`. La salida D-Fire conserva su modalidad RGB y la supervisión como metadatos, separada del experimento RGB–T.
+
+### Selección y aceptación de cajas
+
+Activa la capa que quieras revisar. Haz clic sobre varias cajas o márcalas en **Seleccionar desde la lista de cajas** si se superponen. Puedes aceptar o rechazar la selección, redibujar una caja en RGB o térmica o usar las herramientas **Aceptar con clic** y **Rechazar con clic**. **Aceptar todas las cajas IR** copia las anotaciones IR originales elegibles desde cualquier capa. **Aceptar todas las cajas de la capa actual** copia las propuestas u originales visibles de humo, fuego y persona. Las regiones calientes sin clase se revisan en el flujo de microfocos o mediante la adopción explícita por ID.
+
+Las cajas copiadas aparecen en **Edición** como pendientes de revisar. Puedes seguir trabajando en la capa de origen tras aceptar. El visor evita volver a copiar una misma fuente o cajas de la misma clase con IoU de al menos 0,95. **Deshacer** o Ctrl+Z revierte la última edición de cajas del fotograma en la sesión actual.
+
+### Modo básico
+
+El visor abre en **Básico** con el RGB y la térmica lado a lado. Pulsa sobre una caja para seleccionarla, arrastra su interior para moverla y arrastra una esquina seleccionada para ajustar el tamaño. Arrastra en un espacio libre para dibujar. Usa Mayús+arrastrar si necesitas dibujar sobre una caja existente. El menú **Atajos** muestra las teclas de navegación, clases, edición y zoom.
+
+**Guardar y siguiente** conserva las cajas como borrador. Para declarar ausencia por clase o exportar etiquetas verificadas, usa **Avanzado** y completa la revisión y el registro. Del selector RGBT-3M se cargan las 48 muestras de desarrollo del piloto de referencia. El JSON exportado corresponde al piloto activo. El RGBT-3M de referencia y el piloto auxiliar conservan sus huellas y borradores anteriores por separado.
+
+Si mueves la raíz de los datasets a otro volumen, arranca el servidor con `--media-root /ruta/RGB_IR_RGBT3M_Dataset`. Se resuelven las rutas para el visor sin cambiar los manifiestos. Si el volumen vuelve a estar disponible durante la sesión, pulsa **Reintentar carga**.

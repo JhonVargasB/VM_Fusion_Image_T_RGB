@@ -63,11 +63,11 @@ Las rutas de fuentes y pesos se pueden ajustar con las opciones del comando. El 
 Desde la raíz del proyecto, inicia el visor local y abre [Revisión RGB–T](http://127.0.0.1:8765/review.html).
 
 ```bash
-python -m http.server 8765 --bind 127.0.0.1 --directory artifacts/harmonization_pilot_v1
+python -m scripts.serve_harmonization --port 8765 --directory artifacts/harmonization_pilot_v1
 ```
 
 1. Elige un dataset. Para obtener la referencia, activa **Revisión ciega** antes de mirar las originales o propuestas. En esa vista solo aparecen los 12 casos seleccionados por fuente.
-2. Compara la imagen RGB y la térmica a resolución completa. Arrastra en el panel RGB para dibujar cajas. En modo normal puedes copiar cajas RGB, añadir las sugerencias de persona o adoptar una propuesta por ID. Para agrupar, dibuja la caja definitiva, vincula las fuentes y quita las cajas que sustituye.
+2. Compara RGB original, térmica original y el canal de entrenamiento de 8 bits, con zoom, desplazamiento y cajas sincronizadas. Para dibujar, arrastra en un panel RGB o térmico en la capa Edición. En modo normal puedes copiar cajas RGB, añadir las sugerencias de persona o adoptar una propuesta por ID. Para agrupar, dibuja la caja definitiva, vincula las fuentes y quita las cajas que sustituye. [Controles del visor](../dataset_harmonization_automation/README.md#revisión-priorizada-y-estimación-del-esfuerzo)
 3. Ajusta la evidencia de cada caja y marca el estado de registro. Usa **Marcar verificada** tras revisar las tres clases en toda la imagen. Los casos con evidencia insuficiente pueden quedar ambiguos o excluidos.
 4. Exporta el JSON. Los borradores se guardan localmente en el navegador. Guarda un JSON independiente si otra persona hace la revisión ciega para evitar que ambos vean las decisiones de la otra. Mide concordancia de clase y geometría a IoU 0,50, detecciones extra, omisiones y la mediana de tiempo de revisión.
 

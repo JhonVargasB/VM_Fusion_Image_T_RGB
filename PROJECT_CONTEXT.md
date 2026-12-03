@@ -576,3 +576,14 @@ datos y entrenamiento. La comparación del efecto de homogeneizar etiquetas
 depende de cohortes aprobadas con exactamente los mismos pares y reparto.
 Los videos 6 y 7 requieren confirmar negativos por clase y validar pares
 sincronizados antes de medir falsas alarmas.
+
+## 17. Auditoría semiautomática RGB–T
+
+El comando `scripts.audit_rgbt_data` genera una cola de revisión por video,
+candidatos térmicos sin asignación automática de clase y mediciones de
+sincronía y registro. Una transformación solo se autoriza al confirmar el
+pareo temporal y comprobar puntos espaciales independientes. La variante
+factorial A–D aplica correcciones exclusivamente a entrenamiento y mantiene
+la misma validación. El
+[informe de auditoría](reports/rgbt_data_audit/README.md) recoge el piloto,
+los comandos y las limitaciones.

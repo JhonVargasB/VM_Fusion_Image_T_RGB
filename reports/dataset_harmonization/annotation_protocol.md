@@ -1,13 +1,23 @@
-# Protocolo de anotación RGB–T 0.1
+# Protocolo de anotación RGB–T 0.2
 
 El piloto toma como referencia las etiquetas de los videos 2, 3, 4, 5, 8 y 10 de RGBT-3M. Usa cajas horizontales sobre la rejilla RGB, con origen arriba a la izquierda. El formato final es YOLO con clases 0 humo, 1 fuego y 2 persona. Para dibujar se usan las esquinas normalizadas en [0,1] y se convierten a centro, ancho y alto al exportar.
 
 ## Fuego
 
-- **Llama visible.** Encierra la llama y la base activa observable. Excluye humo, resplandor, reflejos y terreno quemado fuera de la combustión activa.
-- **Foco principalmente térmico.** Anota cuando la localización RGB–T se pueda comprobar y el foco tenga evidencia visual o temporal de combustión activa. Una intensidad alta o una máscara de temperatura aporta una pista. Si puede tratarse de brasa, vegetación calentada, superficie caliente o llama oculta, deja el caso ambiguo hasta confirmarlo.
-- **Regiones continuas.** Dibuja una sola caja sobre la envolvente visible cuando se pueda seguir el frente activo entre focos. Separa focos independientes por una discontinuidad observable o por su evolución temporal. Un foco conectado y parcialmente oculto sigue siendo uno si la evidencia permite seguirlo. Distancia, IoU y conectividad de máscara sirven para localizar candidatos a revisar.
-- **Tamaño y oclusión.** Conserva focos identificables aun con pocos píxeles. Recorta en el borde de la imagen y encierra las regiones visibles o corroboradas. Sombras, reflejos, nubes calientes, llamas en pantallas y luminarias van a las notas de negativos difíciles. Las brasas sin llama ni frente activo establecido quedan fuera de la clase de fuego.
+La clase `fire` (ID 1) representa **combustión activa**, con o sin llama visible. Usa una caja ajustada sobre la región activa observada o corroborada. Excluye terreno calentado por el sol, calor residual, superficies calientes sin combustión, reflejos, luces y humo por sí solo.
+
+| Evidencia | Criterio |
+|---|---|
+| Llama visible | La forma o evolución de la llama y su base identifica combustión. |
+| Foco térmico | La térmica aporta la señal principal. Corrobora la combustión con el registro RGB–T y evidencia de la escena o de su evolución. |
+| Microfoco | Combustión corroborada en pocos píxeles. Conserva la caja ajustada en la rejilla original. |
+| Combustión oculta | Humo o vegetación ocultan parte de un foco activo que puede localizarse por evidencias convergentes. Excluye regiones ocultas cuya extensión no puede justificarse. |
+| Brasa activa | Hay evidencia de que el material sigue combustionando, por ejemplo reactivación o propagación en el combustible. El brillo persistente por sí solo también puede ser calor residual. |
+| Indeterminado | La evidencia disponible resulta insuficiente. Conserva la caja como región ambigua para la supervisión parcial de fuego. |
+
+Agrupa únicamente cuando exista evidencia de un frente común, por ejemplo continuidad visible en el combustible o evolución temporal coherente que vincula los focos. Registra qué evidencia viste. Separa focos independientes, incluso si las cajas se solapan. La proximidad, el solapamiento y la conectividad en una sola máscara sirven para proponer, y requieren corroboración para agrupar.
+
+En **IGNITE**, aplica inicialmente la máscara térmica suministrada de ≥80 °C como evidencia auxiliar y revisa sus componentes de ocho vecinos. El área mínima y el umbral de consulta se pueden ajustar. A otros umbrales se usa el TIFF radiométrico alineado y su calibración. Compara área, temperatura máxima, RGB, térmica y vecinos disponibles. Una región mayor de 80 °C no basta para confirmar fuego. Una máscara vacía no certifica ausencia. En **FLAME2-DT** y **RGBT-3M**, la paleta y el canal monocromático aportan intensidad relativa, con revisión del registro y de la evolución cuando esté disponible. En **D-Fire** usa señales RGB que permitan corroborar combustión, sin inferir evidencia térmica; si el humo, la oclusión o un punto brillante dejan dudas sobre fuego, conserva el estado desconocido.
 
 ## Humo
 
@@ -24,9 +34,9 @@ El piloto toma como referencia las etiquetas de los videos 2, 3, 4, 5, 8 y 10 de
 
 ## Verificación de imagen y registro
 
-1. Primero observa RGB y la térmica original. En IGNITE puedes activar la máscara ≥80 °C. En FLAME2-DT compara también el PNG recuperado. Revisa estructuras próximas al objeto y en dos zonas separadas. El error importa cuando es comparable al tamaño del objeto pequeño. Marca desalineación si impide la correspondencia y deja el par fuera de la versión RGB–T hasta corregirlo en una derivada.
-2. Revisa las tres clases en toda la imagen. Una caja difusa difícil o una persona sin revisar mantiene la imagen pendiente. Una imagen de fondo solo se acepta al confirmar la ausencia de las tres clases. La ausencia de cajas RGB o de máscara ≥80 °C por sí sola queda como estado desconocido.
-3. Traza la caja en RGB sobre la rejilla original. Si desplazas, agrupas o divides una caja, conserva los IDs de las fuentes involucradas. El verificador exige geometría válida y excluye duplicados exactos.
+1. Primero observa RGB y la térmica original. En IGNITE puedes activar la máscara ≥80 °C. En FLAME2-DT compara también el PNG recuperado. Revisa estructuras próximas al objeto y en dos zonas separadas. El error importa cuando es comparable al tamaño del objeto pequeño. Marca desalineación si impide la correspondencia y deja el par fuera de la versión RGB–T hasta corregirlo en una derivada. Mientras el registro esté pendiente, cada panel muestra sus propias cajas. La previsualización explícita de la proyección en Avanzado sirve para comparar posiciones y no valida el registro.
+2. Revisa cada clase por separado. Usa revisión exhaustiva para una clase cubierta por completo, ausencia confirmada solo tras revisar la imagen, positivos confirmados cuando las cajas sean confiables pero la cobertura sea parcial, y desconocida cuando falte evidencia. Conserva una revisión parcial si alguna clase o región queda abierta. Una imagen de fondo exhaustiva requiere ausencia confirmada de las tres clases.
+3. Traza la caja en RGB o en un panel térmico con el registro comprobado. El visor usa la rejilla RGB original para guardar todas las cajas. Si desplazas, agrupas o divides una caja, conserva los IDs de las fuentes involucradas. El verificador exige geometría válida y excluye duplicados exactos.
 4. En revisión ciega, traza las cajas antes de ver las originales o propuestas, idealmente con un segundo revisor. Conserva una revisión independiente por imagen y adjudica los desacuerdos de clase, objetos omitidos y límites antes de medir calidad.
 5. Para el control de etiquetas originales, marca compatibilidad solo si el TXT original RGB cubre las tres clases y las instancias necesarias. Una imagen con persona añadida o fuego confirmado que faltaba se excluye de esa cohorte. Las máscaras de IGNITE quedan fuera del control.
 
@@ -44,4 +54,4 @@ Las láminas son recortes de trabajo de este piloto. Cada caso orienta la revisi
 | IGNITE 0003_000019_20260226_033942 | Hay velo visible sobre el paisaje y la máscara no genera cajas. Decidir identidad del humo con continuidad temporal y revisar las demás clases. | [Vista](examples/ignite_02.jpg) |
 | D-Fire PublicDataset01330 | Una persona impresa sobre un autobús provocó una propuesta de alta puntuación. Excluirla de la clase persona. | [Candidatos de persona](person_candidate_review.csv) |
 
-Estas decisiones son la versión 0.1 del protocolo. Las notas de fotos y el análisis de cajas ayudan a reproducir significado y geometría. Las distribuciones de áreas de la referencia sirven para diagnosticar diferencias y estratificar el muestreo.
+La revisión semántica 0.2 conserva los identificadores YOLO y la identidad del piloto. Los borradores y verificaciones anteriores siguen siendo legibles con su evidencia original. Las notas de fotos y el análisis de cajas ayudan a reproducir significado y geometría. Las distribuciones de áreas de la referencia sirven para diagnosticar diferencias y estratificar el muestreo.

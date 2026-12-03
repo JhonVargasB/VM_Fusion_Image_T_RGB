@@ -24,9 +24,11 @@ STAGES=('control','joint-original','p6','p7','p8','fold','partial')
 OPTIONS={'lr0','optimizer','momentum','weight_decay','warmup_epochs','cos_lr','lrf','box','cls','dfl'}
 
 
-def source(path,rgb=False,fold=False):
+def source(path,rgb=False,fold=False,allow_partial=False):
     path=Path(path).resolve()
     data=dataset_config(path)
+    if data.get('partial_annotations') and not allow_partial:
+        raise ValueError('Este derivado requiere el experimento partial y su manifiesto de supervisión')
     base=Path(data['path']).resolve()
     pairs=json.loads(Path(data['rgbt_pairs']).read_text())
     assert_development(pairs)
@@ -136,7 +138,7 @@ def small_rows(rows):
 
 
 def run_one(target,path,model,settings,spec,device,weights,smoke):
-    p,cfg,rows=source(path,rgb=model=='rgb',fold=spec['fold'])
+    p,cfg,rows=source(path,rgb=model=='rgb',fold=spec['fold'],allow_partial=bool(spec['partial']))
     technical=model=='rgb' and 'val' not in cfg
     if spec['partial'] and {sid for sid,r in rows.items() if r['split']=='train'} != set(spec['partial']):
         raise ValueError('El manifiesto parcial debe declarar explícitamente todos los IDs de entrenamiento')
@@ -165,7 +167,7 @@ def plan(args):
     exp=args.experiment
     if exp in ('control','fold','partial'):
         path=args.data or REG
-        _,_,rows=source(path,fold=exp=='fold')
+        _,_,rows=source(path,fold=exp=='fold',allow_partial=exp=='partial')
         if exp=='control' and any(row.get('dataset','rgbt3m')!='rgbt3m' for row in rows.values()):
             raise ValueError('El control usa exclusivamente RGBT-3M')
         return [(exp,path,args.model,args.epochs)]
