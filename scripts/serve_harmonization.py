@@ -86,6 +86,40 @@ class ReviewHandler(SimpleHTTPRequestHandler):
             self.respond(self.audit[0],'application/json; charset=utf-8')
             return True
         params = parse_qs(request.query)
+        catalog = self.audit[1] if self.audit and params.get('catalog')==['audit'] else self.items
+        if request.path == '/viewer/homography':
+            from scripts.viewer_homography import manual_preview, preview, propose
+            pair = catalog.get(params.get('id',[''])[0])
+            if not pair:
+                self.send_error(HTTPStatus.NOT_FOUND)
+                return True
+            item, directory = pair
+            try:
+                if item['dataset']!='flame2_dt' or item['source_split']!='train':
+                    raise ValueError('Disponible en pares de entrenamiento de FLAME2-DT')
+                method=params.get('method',['homography'])[0]
+                if method not in ('homography','similarity','loftr','manual'):
+                    raise ValueError('Método de registro desconocido')
+                if 'saved_matrix' in params:
+                    matrix=np.asarray(json.loads(params['saved_matrix'][0]),dtype=float)
+                    if matrix.shape!=(3,3) or not np.isfinite(matrix).all() or abs(np.linalg.det(matrix))<1e-12:
+                        raise ValueError('Matriz guardada inválida')
+                    thermal=cv2.imread(str(resolve_media(item,directory,'thermal_original',self.media_root)))
+                    if thermal is None:
+                        raise ValueError('Térmica no disponible')
+                    result=preview(thermal,matrix,'Ajuste guardado',False,0,0)
+                elif method=='manual':
+                    thermal=cv2.imread(str(resolve_media(item,directory,'thermal_original',self.media_root)))
+                    if thermal is None:
+                        raise ValueError('Térmica no disponible')
+                    result=manual_preview(thermal,json.loads(params.get('points',['[]'])[0]))
+                else:
+                    result = propose(*(resolve_media(item,directory,key,self.media_root)
+                                       for key in ('rgb','thermal_original','thermal')),method=method)
+            except (OSError, ValueError, RuntimeError, ImportError, cv2.error) as error:
+                result = {'error':str(error)}
+            self.respond(json.dumps(result).encode(),'application/json; charset=utf-8')
+            return True
         readers = {
             '/viewer/thermal.png': (training_png, 'image/png'),
             '/viewer/radiometric': (radiometric_samples, 'application/octet-stream'),
@@ -94,7 +128,6 @@ class ReviewHandler(SimpleHTTPRequestHandler):
             return False
         key = params.get('kind',[''])[0] if request.path == '/viewer/media' else (
             'thermal' if request.path == '/viewer/thermal.png' else 'tiff')
-        catalog = self.audit[1] if self.audit and params.get('catalog')==['audit'] else self.items
         pair = catalog.get(params.get('id',[''])[0])
         if pair is None or (request.path == '/viewer/media' and key not in ('rgb','thermal_original','mask')):
             self.send_error(HTTPStatus.NOT_FOUND)

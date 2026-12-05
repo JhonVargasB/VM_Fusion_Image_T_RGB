@@ -15,6 +15,7 @@ body:not(.advanced) #annotationPanel { display:none; }
 .reviewBar { padding:5px 7px; background:white; border-radius:5px; }
 .reviewBar input[type="range"] { vertical-align:middle; width:100px; }
 #saveNext { background:#2b594b; color:#fff; border-color:#2b594b; }
+#expressIndicator { border:2px solid; border-radius:6px; padding:5px 8px; font-weight:600; }
 #shortcuts { margin-left:auto; }
 #shortcuts p { margin:4px 0; }
 #status, #viewStatus { margin:6px 0; }
@@ -58,7 +59,7 @@ canvas { display: block; width: 100%; background: #252b31; touch-action:none; cu
 <body>
 <header>
   <h1>Revisión de anotaciones RGB–T</h1>
-  <label>Modo <select id="uiMode"><option value="basic">Básico</option><option value="advanced">Avanzado</option></select></label>
+  <label>Modo <select id="uiMode"><option value="basic">Básico</option><option value="express">Exprés</option><option value="advanced">Avanzado</option></select></label>
 </header>
 <nav>
   <select id="domain" aria-label="Dataset"></select>
@@ -75,10 +76,12 @@ canvas { display: block; width: 100%; background: #252b31; touch-action:none; cu
   <section>
     <div class="actions reviewBar">
       <label>Clase <select id="category"><option value="fire">Fuego</option><option value="smoke">Humo</option><option value="person">Persona</option></select></label>
+      <output id="expressIndicator" hidden aria-live="polite"></output>
+      <button id="expressInitial" type="button" hidden>Cargar cajas iniciales</button>
       <button id="useSources" type="button">Aceptar originales RGB</button>
       <button id="acceptAllIr" type="button">Aceptar originales IR</button>
       <button id="undoEdit" type="button" disabled>Deshacer</button>
-      <button id="saveNext" class="basic-only" type="button">Guardar y siguiente</button>
+      <button id="saveNext" type="button" aria-keyshortcuts="Enter">Guardar y siguiente</button>
       <button id="ambiguous" type="button">Marcar ambigua</button>
       <button id="reject" type="button">Excluir</button>
     </div>
@@ -98,7 +101,6 @@ canvas { display: block; width: 100%; background: #252b31; touch-action:none; cu
       <label>Vista <select id="viewLayout"><option value="dual">RGB + térmica</option><option value="triple">RGB + térmica original + canal 8 bits</option><option value="rgb">Solo RGB</option></select></label>
       <label>Térmica <select id="thermalMode"><option value="thermal_original">Original</option><option value="thermal">Canal 8 bits</option><option value="adjusted">Contraste ajustable</option><option value="mask">Máscara ≥80 °C</option></select></label>
       <label id="tripleContrastControl" hidden><input id="tripleContrast" type="checkbox"> Ajustar contraste del tercer panel</label>
-      <label><input id="thermalBoxes" type="checkbox"> Previsualizar proyección sin verificar</label>
     </div>
     <div class="actions" aria-label="Zoom y desplazamiento sincronizados">
       <label class="advanced-only">Herramienta <select id="viewTool"><option value="box">Dibujar cajas</option><option value="select">Seleccionar cajas</option><option value="accept">Aceptar con clic</option><option value="reject">Rechazar con clic</option><option value="pan">Desplazar</option></select></label>
@@ -128,6 +130,23 @@ canvas { display: block; width: 100%; background: #252b31; touch-action:none; cu
     <p id="viewStatus" hidden role="status"></p>
     <button id="retryImages" type="button" hidden>Reintentar carga</button>
     <p id="projectionStatus" hidden></p>
+    <div class="actions" id="blendTools" hidden>
+      <label><input id="thermalBoxes" type="checkbox"> Mostrar cajas en ambos paneles (proyección)</label>
+      <label><input id="blendEnabled" type="checkbox"> Superponer térmica en RGB</label>
+      <label>Fuente <select id="blendSource"><option value="original">Original</option><option value="candidate" disabled>Candidata sin validar</option></select></label>
+      <label>Opacidad <input id="blendOpacity" type="range" min="0" max="100" value="50"></label>
+      <label id="blendBoxesControl" hidden><input id="blendBoxes" type="checkbox"> Proyectar cajas IR sobre RGB</label>
+      <label id="registrationMethodControl" hidden>Método <select id="registrationMethod"><option value="loftr">LoFTR + RANSAC</option><option value="similarity">Similitud multimodal</option><option value="homography">SuperGlue + RANSAC</option><option value="manual">Puntos manuales</option></select></label>
+      <span id="manualControls" hidden>
+        <button id="manualStart" type="button">Marcar puntos</button>
+        <button id="manualUndo" type="button">Quitar último punto</button>
+        <button id="manualClear" type="button">Borrar puntos</button>
+        <output id="manualStatus" aria-live="polite"></output>
+      </span>
+      <button id="computeHomography" type="button" hidden>Calcular y mostrar ajuste</button>
+      <button id="applyHomography" type="button" hidden disabled>Aplicar ajuste a la revisión</button>
+      <output id="homographyStatus" aria-live="polite"></output>
+    </div>
     <div class="panes" id="panes" data-tool="box">
       <figure><figcaption>RGB original <button type="button" data-focus="rgb" aria-label="Ampliar RGB original">Ampliar</button></figcaption><canvas id="rgb" aria-label="RGB original"></canvas></figure>
       <figure><figcaption><span id="thermalTitle">Térmica original</span><button type="button" data-focus="thermal" aria-label="Ampliar vista térmica">Ampliar</button></figcaption><canvas id="thermal" aria-label="Vista térmica"></canvas></figure>
@@ -238,7 +257,8 @@ const evidence = {
 };
 let manifest, items, current, media, groups, reviews, storage, images = {}, start, elapsed;
 const catalogs=new Map();
-const basicMode=()=>el('uiMode').value==='basic';
+const expressMode=()=>el('uiMode').value==='express';
+const basicMode=()=>el('uiMode').value!=='advanced';
 const newReview = item => ({
   decision:'pending', annotation_complete:false, original_compatible:false,
   alignment:item.paths.thermal ? 'unknown' : 'na', boxes:[], reviewer:'', notes:'',
@@ -282,7 +302,9 @@ function nativeThermal(box) {
 }
 
 function boxesForPanel(id,boxes) {
-  const allowed = !current.paths.thermal || el('registration').value==='ok' || (!basicMode() && el('thermalBoxes').checked);
+  const approved=images.appliedHomography && currentEntry().viewer_homography;
+  if (approved) boxes=boxes.map(box=>nativeThermal(box)?{...box,xyxy:projectHomography(box.xyxy,approved.matrix)}:box);
+  const allowed = approved || !current.paths.thermal || el('registration').value==='ok' || el('thermalBoxes').checked;
   const matching=allowed ? boxes : boxes.filter(box=>nativeThermal(box)===(id!=='rgb'));
   return id==='rgb' ? matching.map(box=>box.projected_xyxy ? {...box,xyxy:box.projected_xyxy} : box) : matching;
 }
@@ -620,6 +642,15 @@ function draw(canvas,image,boxes,showFoci) {
   const [originX,originY] = screenPoint([0,0]);
   ctx.imageSmoothingEnabled = view.zoom<2;
   ctx.drawImage(image,originX*width,originY*height,width*view.zoom,height*view.zoom);
+  if (!images.manualActive && canvas.id==='rgb' && el('blendEnabled').checked) {
+    const layer=el('blendSource').value==='candidate' ? images.registrationPreview : images.thermal_original;
+    if (layer) {
+      ctx.save();
+      ctx.globalAlpha=Number(el('blendOpacity').value)/100;
+      ctx.drawImage(layer,originX*width,originY*height,width*view.zoom,height*view.zoom);
+      ctx.restore();
+    }
+  }
   if (showFoci && canvas.id!=='rgb' && foci.mask && el('focusMask').checked) {
     ctx.imageSmoothingEnabled=false;
     ctx.drawImage(foci.mask,originX*width,originY*height,width*view.zoom,height*view.zoom);
@@ -636,7 +667,7 @@ function draw(canvas,image,boxes,showFoci) {
     ctx.fillStyle = colors[box.class];
     ctx.strokeStyle = box.selected ? '#ffffff' : box.color ?? colors[box.class];
     ctx.lineWidth = Math.max(2,width/300) * (box.selected ? 2 : 1);
-    ctx.setLineDash(box.class==='hot_region' || box.kind==='indeterminate' ? [6,4] : []);
+    ctx.setLineDash(box.class==='hot_region' || box.kind==='indeterminate' || box.previewOnly ? [6,4] : []);
     ctx.strokeRect(x,y,w,h);
     if (box.selected && basicMode()) {
       ctx.fillStyle='#fff';
@@ -652,18 +683,41 @@ function draw(canvas,image,boxes,showFoci) {
       ctx.fillText(label,x+1,y);
     }
   }
+  if (images.manualActive && (canvas.id==='rgb' || canvas.id==='thermal')) {
+    const side=canvas.id==='rgb'?0:1;
+    const pairs=[...(images.manualPairs ?? []),...(images.manualPoint?[[images.manualPoint]]:[])];
+    ctx.setLineDash([]);
+    for (const [i,pair] of pairs.entries()) {
+      if (!pair[side]) continue;
+      const [x,y]=screenPoint(pair[side]);
+      ctx.beginPath();
+      ctx.arc(x*width,y*height,7,0,Math.PI*2);
+      ctx.fillStyle='#fdfa72'; ctx.fill();
+      ctx.strokeStyle='#17212f'; ctx.stroke();
+      ctx.fillStyle='#fdfa72'; ctx.fillText(String(i+1),x*width+10,y*height-8);
+    }
+  }
 }
 
 function paint() {
   if (!current) {
     el('panes').hidden = true;
     el('projectionStatus').hidden = true;
+    el('blendTools').hidden=true;
     el('auditTools').hidden=true;
     updateBoxActions();
     return;
   }
   const hasThermal = Boolean(current.viewer.thermal_original || current.viewer.thermal);
-  const layout = hasThermal ? (basicMode() ? 'dual' : el('viewLayout').value) : 'rgb';
+  const homographyAvailable=current.dataset==='flame2_dt' && current.source_split==='train' && !el('blind').checked;
+  el('computeHomography').hidden=el('applyHomography').hidden=!homographyAvailable;
+  el('registrationMethodControl').hidden=!homographyAvailable;
+  el('manualControls').hidden=!homographyAvailable || el('registrationMethod').value!=='manual';
+  el('manualStatus').textContent=images.manualActive ? (images.manualPairs?.length ?? 0)+' pares · clic en '+
+    (images.manualPoint?'térmica':'RGB') : (images.manualPairs?.length ?? 0)+' pares de puntos';
+  const applied=images.appliedHomography && currentEntry().viewer_homography;
+  el('blendTools').hidden=!current.viewer.thermal_original;
+  const layout = hasThermal ? (basicMode() || images.manualActive ? 'dual' : el('viewLayout').value) : 'rgb';
   const triple = layout==='triple';
   if (!current.viewer.mask && el('thermalMode').value==='mask') el('thermalMode').value='thermal_original';
   const contrast = basicMode() ? Number(el('basicContrast').value)>0 :
@@ -681,7 +735,7 @@ function paint() {
   el('thermalMode').querySelector('[value="mask"]').disabled = !current.viewer.mask;
   el('thermalBoxes').disabled = layout==='rgb';
   const registered=el('registration').value;
-  const previewProjection=!basicMode() && el('thermalBoxes').checked;
+  const previewProjection=el('thermalBoxes').checked;
   el('projectionStatus').hidden=layout==='rgb' || registered==='ok';
   el('projectionStatus').textContent=previewProjection ? 'Proyección de referencia. Registro '+
     (registered==='bad'?'marcado como desalineado.':'sin verificar.') :
@@ -702,7 +756,10 @@ function paint() {
     thermal:thermalKey==='adjusted' ? contrastImage ?? images.thermal : images[thermalKey],
     model:contrastImage ?? images.thermal,
   };
-  el('thermalTitle').textContent = thermalTitles[thermalKey] + (sources.thermal ? '' : ' · sin imagen');
+  if (applied) sources.thermal=images.appliedHomography;
+  if (images.manualActive) sources.thermal=images.thermal_original;
+  el('thermalTitle').textContent = images.manualActive ? 'Térmica original · marcar puntos' : applied ? 'Térmica con homografía · revisión local' :
+    thermalTitles[thermalKey] + (sources.thermal ? '' : ' · sin imagen');
   el('modelTitle').textContent = thermalTitles[contrast ? 'adjusted' : 'thermal'] + (sources.model ? '' : ' · sin imagen');
   const unavailable = available.filter(id=>!sources[id] && failed.has(id==='model'||(id==='thermal'&&thermalKey==='adjusted')
     ? 'thermal' : id==='thermal' ? thermalKey : id));
@@ -727,7 +784,12 @@ function paint() {
     focusButton.textContent = view.focus===id ? 'Volver a comparar' : 'Ampliar';
     focusButton.setAttribute('aria-label',view.focus===id ? 'Volver a comparar' : 'Ampliar '+canvas.getAttribute('aria-label'));
     focusButton.setAttribute('aria-pressed',String(view.focus===id));
-    if (!figure.hidden) draw(canvas,sources[id],boxesForPanel(id,[...preview,...focusBoxes]),showFoci);
+    const panelBoxes=boxesForPanel(id,[...preview,...focusBoxes]);
+    if (id==='rgb' && el('blendEnabled').checked && el('blendBoxes').checked && images.registrationBoxes) {
+      panelBoxes.push(...images.registrationBoxes.map(box=>({class:'fire',id:'Proyección '+box.id,
+        xyxy:box[el('blendSource').value],color:'#74eaff',previewOnly:true})));
+    }
+    if (!figure.hidden) draw(canvas,sources[id],panelBoxes,showFoci);
   }
   updateTemperature();
   updateBoxActions();
@@ -788,6 +850,7 @@ function invalidate() {
   const entry = currentEntry();
   entry.decision = 'pending';
   entry.annotation_complete = false;
+  delete entry.express_checked_at;
   el('complete').checked = false;
   el('status').textContent = 'Cambios sin verificar';
   save();
@@ -883,6 +946,13 @@ function viewerUrl(item,key) {
 
 function loadImages(item) {
   images = {};
+  el('applyHomography').disabled=true;
+  el('computeHomography').disabled=false;
+  el('homographyStatus').textContent='';
+  el('blendSource').value='original';
+  el('blendSource').options[1].disabled=true;
+  el('blendBoxesControl').hidden=true;
+  el('blendBoxes').checked=false;
   adjusted = contrastCanvas = grayPixels = null;
   failed.clear();
   radiometric.controller?.abort();
@@ -914,10 +984,144 @@ function loadImages(item) {
     image.src=viewerUrl(item,key);
   }
   loadTemperature(item);
+  if (el('blendEnabled').checked) loadRegistrationPreview();
+  if (!el('blind').checked && currentEntry().viewer_homography) calculateHomography(true);
 }
+function projectHomography(rect,matrix) {
+  const {width,height}=current;
+  const [l,t,r,b]=rect;
+  const corners=[[l,t],[r,t],[r,b],[l,b]].map(([u,v])=>{
+    const x=u*width,y=v*height;
+    const p=matrix.map(([a,b,c])=>a*x+b*y+c);
+    return [p[0]/p[2]/width,p[1]/p[2]/height];
+  });
+  const x=corners.map(p=>p[0]), y=corners.map(p=>p[1]);
+  return [Math.min(...x),Math.min(...y),Math.max(...x),Math.max(...y)].map(v=>clamp(v,0,1));
+}
+async function calculateHomography(restore=false) {
+  const pending=images;
+  const method=restore ? currentEntry().viewer_homography.method ?? 'homography' : el('registrationMethod').value;
+  const saved=restore ? '&saved_matrix='+encodeURIComponent(JSON.stringify(currentEntry().viewer_homography.matrix)) : '';
+  if (!restore && method==='manual' && ((images.manualPairs?.length ?? 0)<4 || images.manualPoint)) {
+    el('homographyStatus').textContent='Completa al menos cuatro pares RGB–IR antes de calcular.';
+    return;
+  }
+  const points=!restore && method==='manual' ? '&points='+encodeURIComponent(JSON.stringify(images.manualPairs)) : '';
+  el('computeHomography').disabled=true;
+  el('applyHomography').disabled=true;
+  el('homographyStatus').textContent='Calculando correspondencias…';
+  try {
+    const response=await fetch('viewer/homography?id='+encodeURIComponent(current.id)+'&method='+method+
+      (current.auditCatalog?'&catalog=audit':'')+saved+points);
+    if (!response.ok) throw Error('Reinicia el servidor del visor para habilitar el cálculo');
+    const result=await response.json();
+    if (result.error) throw Error(result.error);
+    const image=new Image();
+    image.src=result.image;
+    await image.decode();
+    if (images!==pending) return;
+    const {image:_,...record}=result;
+    record.method=method;
+    images.homography={...record,preview:image};
+    images.manualActive=false;
+    images.registrationPreview=image;
+    images.registrationBoxes=(current.originals.ir ?? []).map(box=>({id:box.id,original:xyxy(box),
+      candidate:projectHomography(xyxy(box),record.matrix)}));
+    if (restore && JSON.stringify(currentEntry().viewer_homography.matrix)===JSON.stringify(record.matrix)) {
+      images.appliedHomography=image;
+    }
+    el('blendEnabled').checked=true;
+    if (Number(el('blendOpacity').value)===0) el('blendOpacity').value=50;
+    el('blendSource').options[1].disabled=false;
+    el('blendSource').value='candidate';
+    view.focus=null;
+    el('blendBoxesControl').hidden=false;
+    el('applyHomography').disabled=Boolean(currentEntry().viewer_homography);
+    el('homographyStatus').textContent=record.algorithm+(record.matches?' · '+record.inliers+'/'+record.matches+' coincidencias compatibles':'')+
+      (method==='manual'?' · Revisa la superposición antes de aplicar.':record.eligible?'':' · Baja confianza automática. Requiere confirmación visual.');
+    paint();
+  } catch (error) {
+    if (images===pending) el('homographyStatus').textContent=error.message;
+  } finally {
+    if (images===pending) el('computeHomography').disabled=false;
+  }
+}
+el('computeHomography').onclick=()=>calculateHomography();
+el('registrationMethod').onchange=()=>{
+  images.manualActive=false;
+  el('applyHomography').disabled=true;
+  paint();
+};
+el('manualStart').onclick=()=>{
+  images.manualActive=true;
+  images.manualPairs ??= [];
+  el('applyHomography').disabled=true;
+  view.focus=null;
+  paint();
+};
+el('manualUndo').onclick=()=>{
+  el('applyHomography').disabled=true;
+  if (images.manualPoint) images.manualPoint=null;
+  else images.manualPairs?.pop();
+  paint();
+};
+el('manualClear').onclick=()=>{images.manualPoint=null;images.manualPairs=[];el('applyHomography').disabled=true;paint();};
+el('applyHomography').onclick=()=>{
+  const candidate=images.homography;
+  const entry=currentEntry();
+  if (!candidate || entry.viewer_homography) return;
+  const confirmation=candidate.eligible || candidate.method==='manual' ?
+    '¿Confirmas la superposición y quieres aplicar este ajuste a las imágenes y cajas IR del borrador?' :
+    'La confianza automática es baja. ¿Confirmas que revisaste visualmente la superposición y quieres aplicar esta homografía al borrador?';
+  if (!confirm(confirmation)) return;
+  const changes=entry.boxes.filter(nativeThermal).map(box=>[box,projectHomography(box.xyxy,candidate.matrix)]);
+  if (changes.some(([,coords])=>!coords.every(Number.isFinite) || coords[2]<=coords[0] || coords[3]<=coords[1])) {
+    el('homographyStatus').textContent='La homografía deja una caja fuera del campo. Revisa el candidato antes de aplicarlo.';
+    return;
+  }
+  rememberEdit();
+  const {preview,...record}=candidate;
+  for (const [box,coords] of changes) {
+    box.xyxy_before_homography=[...box.xyxy];
+    box.xyxy=coords;
+    box.drawn_on='rgb';
+  }
+  entry.viewer_homography={...record,accepted_manually_at:new Date().toISOString()};
+  images.appliedHomography=preview;
+  el('overlay').value='draft';
+  invalidate();
+  refreshBoxEdits();
+  el('applyHomography').disabled=true;
+  el('homographyStatus').textContent='Aplicada al borrador. Puedes deshacer el cambio.';
+};
+function loadRegistrationPreview() {
+  if (current?.id!=='flame2_dt__7_frame_0037' || images.registrationPreview) return;
+  const pending=images;
+  const image=new Image();
+  image.onload=()=>{
+    if (images!==pending || pending.homography) return;
+    pending.registrationPreview=image;
+    el('blendSource').options[1].disabled=false;
+    paint();
+  };
+  image.src='registration_previews/'+encodeURIComponent(current.id)+'.png';
+  fetch('registration_previews/'+encodeURIComponent(current.id)+'.json')
+    .then(response=>response.ok ? response.json() : null)
+    .then(boxes=>{
+      if (!boxes || images!==pending || pending.homography) return;
+      pending.registrationBoxes=boxes;
+      el('blendBoxesControl').hidden=false;
+      paint();
+    }).catch(()=>{});
+}
+el('blendEnabled').onchange=()=>{if (el('blendEnabled').checked) loadRegistrationPreview(); paint();};
+el('blendSource').onchange=paint;
+el('blendOpacity').oninput=paint;
+el('blendBoxes').onchange=paint;
 el('retryImages').onclick=()=>{if (current) { loadImages(current); paint(); }};
 function show(item) {
   if (!item) return;
+  const seed=expressMode() && !reviews.edits[item.id];
   clearBoxSelection();
   el('annotationForm').disabled=false;
   if (current!==item) {
@@ -950,6 +1154,7 @@ function show(item) {
     !el('blind').checked && item.geometric_links.length && item.geometric_links.length + ' posibles relaciones RGB–IR',
     ![0,1].includes(item.orientation) && 'EXIF requiere revisar la referencia espacial',
   ].filter(Boolean).join(' · ');
+  if (seed) loadExpressInitial();
   form();
   paint();
 }
@@ -1049,6 +1254,10 @@ function go(offset) {
 function changeDecision(decision) {
   if (!current) return;
   const reviewed = ['verified','partial'].includes(decision);
+  if (reviewed && currentEntry().viewer_homography) {
+    el('status').textContent='El borrador rectificado requiere vincular la térmica derivada antes de exportar como verificado.';
+    return;
+  }
   const reviewer = el('reviewer').value.trim() || (basicMode() && !reviewed ? (prompt('Nombre del revisor') ?? '').trim() : '');
   if (!reviewer) { el('status').textContent = 'Escribe el nombre del revisor.'; return; }
   if (decision==='verified' && (!el('complete').checked || !images.rgb ||
@@ -1130,6 +1339,17 @@ function displayedSelection() {
 }
 
 function updateBoxActions() {
+  el('expressInitial').hidden=!expressMode();
+  el('expressInitial').disabled=!current;
+  el('expressIndicator').hidden=!expressMode() || !current;
+  el('saveNext').textContent=expressMode()?'Correcto y siguiente':'Guardar y siguiente';
+  if (expressMode() && current) {
+    const kind=el('category').value;
+    el('expressIndicator').style.borderColor=colors[kind];
+    const entry=currentEntry();
+    const state=entry.decision==='verified'?'Verificada':entry.express_checked_at?'Confirmada en Exprés':'En revisión';
+    el('expressIndicator').textContent=classLabels[kind]+' activa · '+state;
+  }
   el('boxActions').hidden=!current || el('blind').checked;
   el('boxPicker').hidden=el('boxActions').hidden || el('overlay').value==='none';
   el('undoEdit').disabled=!current || !(editHistory.get(historyKey())?.length);
@@ -1220,7 +1440,9 @@ function acceptBoxes(boxes,{toDraft=false,allowHot=false,redrawn=null,drawnOn=nu
     const audit=isAuditHot(box);
     const cls=audit && auditKind ? 'fire' : allowHot && box.class==='hot_region' ? el('category').value : box.class;
     const projected=audit && auditKind ? box.projected_xyxy : null;
-    const coords=redrawn ?? projected ?? box.xyxy ?? xyxy(box);
+    const original=box.xyxy ?? xyxy(box);
+    const registered=entry.viewer_homography && nativeThermal(box);
+    const coords=redrawn ?? projected ?? (registered ? projectHomography(original,entry.viewer_homography.matrix) : original);
     const unlocated=audit && !projected && el('registration').value!=='ok' && drawnOn!=='rgb';
     if (!box.id || (audit && (!auditKind || unlocated)) || !classOrder.includes(cls) || box.status==='rechazada' || isRejected(box) ||
         !coords.every(Number.isFinite) || coords[2]<=coords[0] || coords[3]<=coords[1]) {
@@ -1229,6 +1451,10 @@ function acceptBoxes(boxes,{toDraft=false,allowHot=false,redrawn=null,drawnOn=nu
     }
     const draft={class:cls,kind:auditKind ?? 'uncertain',xyxy:coords,sources:[box.id],adopted_source:box.id};
     if (drawnOn || nativeThermal(box)) draft.drawn_on=drawnOn ?? (audit?'rgb':'thermal');
+    if (registered && !redrawn) {
+      draft.drawn_on='rgb';
+      draft.xyxy_before_homography=[...original];
+    }
     if (isDuplicate(draft,entry.boxes) || isDuplicate(draft,accepted)) skipped++;
     else accepted.push(draft);
   }
@@ -1277,6 +1503,8 @@ function undoEdit() {
   if (!history?.length) return;
   const restored=JSON.parse(history.pop());
   reviews[currentId()][current.id]=restored;
+  if (!restored.viewer_homography) images.appliedHomography=null;
+  el('applyHomography').disabled=!images.homography || Boolean(restored.viewer_homography);
   foci.editing=start=null;
   el('cancelFocusEdit').hidden=true;
   el('complete').checked=restored.annotation_complete;
@@ -1338,6 +1566,16 @@ for (const id of panels) {
   canvas.onpointerdown = event => {
     if (!current || (event.button!==0 && event.button!==1) || start || view.pan || pickPointer) return;
     const point = relativePointer(event,canvas);
+    if (images.manualActive && event.button===0 && !event.altKey) {
+      if (canvas.dataset.drawable!=='true') return;
+      if (id==='rgb' && !images.manualPoint && images.manualPairs.length<32) images.manualPoint=annotationPoint(point);
+      else if (id==='thermal' && images.manualPoint) {
+        images.manualPairs.push([images.manualPoint,annotationPoint(point)]);
+        images.manualPoint=null;
+      }
+      paint();
+      return;
+    }
     const tool=basicMode() ? 'box' : el('viewTool').value;
     const picking=!el('blind').checked && el('overlay').value!=='audit_previous' && event.button===0 && !event.altKey &&
       (['select','accept','reject'].includes(tool) || (tool==='box' && !isDraftLayer()));
@@ -1352,7 +1590,7 @@ for (const id of panels) {
       const hit=basicMode() && !foci.editing && !event.shiftKey ?
         selectedCorner(canvas,point) ?? {box:boxAt(point,0,false,id)} : {};
       start = {id:event.pointerId, point:annotationPoint(point),x:event.clientX,y:event.clientY,
-        drawnOn:id==='rgb'?'rgb':'thermal',...hit};
+        drawnOn:id==='rgb' || images.appliedHomography && currentEntry().viewer_homography ? 'rgb':'thermal',...hit};
     }
     canvas.setPointerCapture(event.pointerId);
   };
@@ -1448,7 +1686,20 @@ el('useHint').onclick = () => {
   if (proposal) appendList([proposal]);
   else el('status').textContent = 'No se encontró esa propuesta.';
 };
-function updateEvidence() { el('kind').replaceChildren(...evidence[el('category').value].map(v=>option(v,evidenceLabels[v]))); }
+function updateEvidence() {
+  el('kind').replaceChildren(...evidence[el('category').value].map(v=>option(v,evidenceLabels[v])));
+  if (expressMode()) paint();
+}
+function loadExpressInitial() {
+  const boxes=[...rgbOriginals(),...rawLayer('originalIr')];
+  if (current.dataset==='flame2_dt') {
+    const suggestions=current.combined_draft ?? current.suggested ?? [];
+    boxes.push(...suggestions.filter(box=>box.class==='person'),
+      ...current.proposals.filter(box=>box.class==='person' && box.method==='yolo11n_coco_rgb'));
+  }
+  acceptBoxes(boxes,{toDraft:true});
+}
+el('expressInitial').onclick=loadExpressInitial;
 el('category').onchange = updateEvidence;
 el('pending').onchange = el('queue').onchange = filter;
 el('auditSequence').onchange=filter;
@@ -1461,6 +1712,12 @@ el('basicRedraw').onclick=()=>{
 };
 el('saveNext').onclick=()=>{
   if (!current) return;
+  if (expressMode()) currentEntry().express_checked_at=new Date().toISOString();
+  if (!basicMode()) {
+    const entry=currentEntry();
+    entry.notes=el('notes').value;
+    if (entry.decision==='pending') entry.reviewer=el('reviewer').value.trim();
+  }
   if (!save()) return;
   const previous=current;
   go(1);
@@ -1569,14 +1826,18 @@ document.addEventListener('keydown',event=>{
     el('cancelFocusEdit').hidden=true;
     clearBoxSelection();
     paint();
+  } else if (event.key==='Enter' && current && !event.repeat && !event.ctrlKey && !event.metaKey &&
+      !event.altKey && !event.target.closest?.('button,summary,a')) {
+    event.preventDefault();
+    el('saveNext').click();
   } else if (basicMode() && current && !event.ctrlKey && !event.metaKey && !event.altKey) {
     const shortcuts={ArrowLeft:'prev',ArrowRight:'next',r:'useSources',i:'acceptAllIr',
-      Delete:'basicRemove',Backspace:'basicRemove',e:'basicRedraw',Enter:'saveNext',a:'ambiguous',x:'reject',
+      Delete:'basicRemove',Backspace:'basicRemove',e:'basicRedraw',a:'ambiguous',x:'reject',
       '+':'zoomIn','=':'zoomIn','-':'zoomOut'};
     const key=event.key.length===1 ? event.key.toLowerCase() : event.key;
     const cls={1:'fire',2:'smoke',3:'person'}[key];
     if (cls) { event.preventDefault(); el('category').value=cls; updateEvidence(); }
-    else if (shortcuts[key] && !(key==='Enter' && event.target.closest?.('button,summary'))) {
+    else if (shortcuts[key]) {
       event.preventDefault();
       el(shortcuts[key]).click();
     }
