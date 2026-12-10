@@ -22,6 +22,7 @@ Propuesta de exposición de aproximadamente 12–15 minutos. Priorizar el modelo
 - Diagrama: [arquitectura](ARQUITECTURA.md).
 - Gráficas: [entrenamiento](resultados/m6_final/results.png), [matriz de confusión](resultados/m6_final/confusion_matrix.png), [PR](resultados/m6_final/BoxPR_curve.png).
 - Tabla: [métricas finales y latencia](resultados/README.md).
+- [Comparación de experimentos anteriores](resultados/experimentos_anteriores/README.md).
 - Demo: ejecutar el comando indicado en [reproducción](README.md).
 
 ## Mensaje central

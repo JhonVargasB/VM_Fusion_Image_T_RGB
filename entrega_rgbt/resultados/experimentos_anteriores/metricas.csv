@@ -1,0 +1,74 @@
+evaluacion,experimento,pares,clase,precision_pct,recall_pct,ap50_pct,ap50_95_pct
+"Validación video 1 (humo, fuego y persona)","Solo RGBT-3M, sin aumentos adicionales",1623,Promedio,23.216326,33.321271,24.967234,8.221384
+"Validación video 1 (humo, fuego y persona)","Solo RGBT-3M, sin aumentos adicionales",1623,smoke,0.000000,0.000000,0.000000,0.000000
+"Validación video 1 (humo, fuego y persona)","Solo RGBT-3M, sin aumentos adicionales",1623,fire,48.806219,54.158965,41.525667,10.268402
+"Validación video 1 (humo, fuego y persona)","Solo RGBT-3M, sin aumentos adicionales",1623,person,20.842760,45.804848,33.376035,14.395749
+"Validación video 1 (humo, fuego y persona)","Solo RGBT-3M, con aumentos moderados",1623,Promedio,44.751410,22.599057,32.135957,11.264750
+"Validación video 1 (humo, fuego y persona)","Solo RGBT-3M, con aumentos moderados",1623,smoke,0.609002,3.614458,0.070061,0.018398
+"Validación video 1 (humo, fuego y persona)","Solo RGBT-3M, con aumentos moderados",1623,fire,86.475431,26.395267,62.789974,19.783500
+"Validación video 1 (humo, fuego y persona)","Solo RGBT-3M, con aumentos moderados",1623,person,47.169797,37.787446,33.547836,13.992351
+"Validación video 1 (humo, fuego y persona)",D-Fire seguido de ajuste en RGBT-3M,1623,Promedio,40.369721,29.562649,29.232915,9.682629
+"Validación video 1 (humo, fuego y persona)",D-Fire seguido de ajuste en RGBT-3M,1623,smoke,0.476885,2.008032,0.116855,0.028193
+"Validación video 1 (humo, fuego y persona)",D-Fire seguido de ajuste en RGBT-3M,1623,fire,60.470695,37.030191,36.926796,8.112012
+"Validación video 1 (humo, fuego y persona)",D-Fire seguido de ajuste en RGBT-3M,1623,person,60.161582,49.649725,50.655094,20.907681
+"Validación histórica (humo, fuego y persona)",YOLO11n entrenado con RGB,3366,Promedio,91.481909,85.445880,91.285831,57.016962
+"Validación histórica (humo, fuego y persona)",YOLO11n entrenado con RGB,3366,smoke,92.951512,91.752325,96.326449,71.724971
+"Validación histórica (humo, fuego y persona)",YOLO11n entrenado con RGB,3366,fire,90.204292,80.686523,86.640200,45.299199
+"Validación histórica (humo, fuego y persona)",YOLO11n entrenado con RGB,3366,person,91.289924,83.898792,90.890846,54.026715
+"Validación histórica (humo, fuego y persona)",YOLO11n con RGB y térmica de seis canales,3366,Promedio,89.383121,81.749264,89.335106,52.944475
+"Validación histórica (humo, fuego y persona)",YOLO11n con RGB y térmica de seis canales,3366,smoke,91.306926,86.686246,93.628281,66.018671
+"Validación histórica (humo, fuego y persona)",YOLO11n con RGB y térmica de seis canales,3366,fire,88.777425,79.780639,87.092454,45.276301
+"Validación histórica (humo, fuego y persona)",YOLO11n con RGB y térmica de seis canales,3366,person,88.065011,78.780909,87.284583,47.538451
+"Validación histórica (humo, fuego y persona)",Checkpoint adicional de seis canales,3366,Promedio,28.971815,14.848543,15.559646,8.413240
+"Validación histórica (humo, fuego y persona)",Checkpoint adicional de seis canales,3366,smoke,4.304811,0.978953,1.005812,0.286553
+"Validación histórica (humo, fuego y persona)",Checkpoint adicional de seis canales,3366,fire,27.781900,0.323434,0.640426,0.341939
+"Validación histórica (humo, fuego y persona)",Checkpoint adicional de seis canales,3366,person,54.828733,43.243243,45.032699,24.611228
+Prueba exploratoria video 9 (fuego y persona),"Fusión intermedia, control térmico",760,Promedio,43.982695,33.490834,26.243574,6.893555
+Prueba exploratoria video 9,"Fusión intermedia, control térmico",760,fire,46.417843,45.657895,33.391225,9.610895
+Prueba exploratoria video 9,"Fusión intermedia, control térmico",760,person,41.547546,21.323774,19.095924,4.176216
+Prueba exploratoria video 9 (fuego y persona),Fusión intermedia de referencia,760,Promedio,43.982695,33.490834,26.243574,6.893555
+Prueba exploratoria video 9,Fusión intermedia de referencia,760,fire,46.417843,45.657895,33.391225,9.610895
+Prueba exploratoria video 9,Fusión intermedia de referencia,760,person,41.547546,21.323774,19.095924,4.176216
+Prueba exploratoria video 9 (fuego y persona),"Solo RGBT-3M, con aumentos moderados",760,Promedio,44.895426,28.717105,26.145586,7.015739
+Prueba exploratoria video 9,"Solo RGBT-3M, con aumentos moderados",760,fire,47.082583,38.026316,37.870799,10.465623
+Prueba exploratoria video 9,"Solo RGBT-3M, con aumentos moderados",760,person,42.708269,19.407895,14.420374,3.565854
+Prueba exploratoria video 9 (fuego y persona),Fusión intermedia con dos clases,760,Promedio,41.956065,24.329227,23.014024,7.031288
+Prueba exploratoria video 9,Fusión intermedia con dos clases,760,fire,37.849844,36.578947,33.069049,10.289692
+Prueba exploratoria video 9,Fusión intermedia con dos clases,760,person,46.062285,12.079507,12.959000,3.772884
+Prueba exploratoria video 9 (fuego y persona),Fusión intermedia con recortes,760,Promedio,30.264943,26.447368,19.786634,5.673553
+Prueba exploratoria video 9,Fusión intermedia con recortes,760,fire,35.084695,21.315789,23.524484,7.250934
+Prueba exploratoria video 9,Fusión intermedia con recortes,760,person,25.445192,31.578947,16.048784,4.096172
+Prueba exploratoria video 9 (fuego y persona),Fusión intermedia con cambios fotométricos térmicos,760,Promedio,31.638046,29.506579,19.382539,4.820382
+Prueba exploratoria video 9,Fusión intermedia con cambios fotométricos térmicos,760,fire,34.717403,29.078947,21.415236,4.958464
+Prueba exploratoria video 9,Fusión intermedia con cambios fotométricos térmicos,760,person,28.558689,29.934211,17.349842,4.682300
+Prueba exploratoria video 9 (fuego y persona),Fusión intermedia con dos bloques de atención,760,Promedio,34.144659,23.815789,17.792975,5.211206
+Prueba exploratoria video 9,Fusión intermedia con dos bloques de atención,760,fire,33.456184,18.289474,17.718168,4.924752
+Prueba exploratoria video 9,Fusión intermedia con dos bloques de atención,760,person,34.833134,29.342105,17.867783,5.497660
+Prueba exploratoria video 9 (fuego y persona),Fusión intermedia con atención,760,Promedio,35.071508,19.656168,16.636859,4.477520
+Prueba exploratoria video 9,Fusión intermedia con atención,760,fire,33.527361,19.473684,14.914085,4.101086
+Prueba exploratoria video 9,Fusión intermedia con atención,760,person,36.615654,19.838651,18.359632,4.853954
+Prueba exploratoria video 9 (fuego y persona),"Solo RGBT-3M, sin aumentos adicionales",760,Promedio,30.644927,21.500783,14.708533,3.499205
+Prueba exploratoria video 9,"Solo RGBT-3M, sin aumentos adicionales",760,fire,35.130746,37.268071,24.637942,6.066632
+Prueba exploratoria video 9,"Solo RGBT-3M, sin aumentos adicionales",760,person,26.159108,5.733495,4.779124,0.931778
+Prueba exploratoria video 9 (fuego y persona),Fusión temprana histórica con aumentos,760,Promedio,21.173048,23.717105,12.784064,2.880863
+Prueba exploratoria video 9,Fusión temprana histórica con aumentos,760,fire,24.864412,37.894737,16.352772,3.580003
+Prueba exploratoria video 9,Fusión temprana histórica con aumentos,760,person,17.481683,9.539474,9.215356,2.181723
+Prueba exploratoria video 9 (fuego y persona),D-Fire seguido de ajuste en RGBT-3M,760,Promedio,19.789213,27.389242,11.632161,2.349776
+Prueba exploratoria video 9,D-Fire seguido de ajuste en RGBT-3M,760,fire,23.825642,51.973684,18.343467,3.939669
+Prueba exploratoria video 9,D-Fire seguido de ajuste en RGBT-3M,760,person,15.752783,2.804799,4.920854,0.759882
+Prueba exploratoria video 9 (fuego y persona),Fusión temprana histórica de referencia,760,Promedio,18.542879,24.539474,11.416455,2.470925
+Prueba exploratoria video 9,Fusión temprana histórica de referencia,760,fire,15.451872,28.289474,11.931957,2.719391
+Prueba exploratoria video 9,Fusión temprana histórica de referencia,760,person,21.633887,20.789474,10.900953,2.222460
+Prueba exploratoria video 9 (fuego y persona),Modelo RGB entrenado con separación por video,760,Promedio,16.829816,15.671482,8.762740,2.126666
+Prueba exploratoria video 9,Modelo RGB entrenado con separación por video,760,fire,0.377793,0.526316,0.074710,0.011550
+Prueba exploratoria video 9,Modelo RGB entrenado con separación por video,760,person,33.281839,30.816649,17.450769,4.241782
+Prueba exploratoria video 9,"Solo D-Fire, aplicado directamente a RGBT-3M",760,fire,16.535953,9.078947,3.508295,0.803538
+Prueba con separación por video (video 3),Fusión intermedia con atención y video 3 reservado,116,Promedio,30.322156,21.250000,19.759833,6.669484
+Prueba con separación por video (video 3),Fusión intermedia con atención y video 3 reservado,116,fire,60.644312,42.500000,37.356026,12.712475
+Prueba con separación por video (video 3),Fusión intermedia con atención y video 3 reservado,116,person,0.000000,0.000000,2.163640,0.626493
+Evaluación video 5 (fuego y persona),Etiquetas anteriores,159,Promedio,27.691212,27.165183,22.873071,7.808569
+Evaluación video 5,Etiquetas anteriores,159,fire,55.382424,54.330366,45.746143,15.617137
+Evaluación video 5,Etiquetas anteriores,159,person,0.000000,0.000000,0.000000,0.000000
+Evaluación video 5 (fuego y persona),Etiquetas revisadas,159,Promedio,35.939107,31.446541,32.056335,13.315700
+Evaluación video 5,Etiquetas revisadas,159,fire,71.878214,62.893082,64.112671,26.631401
+Evaluación video 5,Etiquetas revisadas,159,person,0.000000,0.000000,0.000000,0.000000

@@ -23,6 +23,7 @@ La evaluación del video 5 corresponde a fotogramas no usados para entrenar, per
 
 - [Arquitectura M6](entrega_rgbt/ARQUITECTURA.md)
 - [Resultados y curvas](entrega_rgbt/resultados/README.md)
+- [Resultados de los experimentos anteriores](entrega_rgbt/resultados/experimentos_anteriores/README.md)
 - [Modelo entrenado (.pt)](entrega_rgbt/modelos/m6_final.pt)
 - [Demostración y reproducción](entrega_rgbt/README.md)
 - [Guion de sustentación](entrega_rgbt/PRESENTACION.md)
