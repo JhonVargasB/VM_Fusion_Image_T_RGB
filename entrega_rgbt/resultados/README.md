@@ -6,6 +6,8 @@
 
 [Tres experimentos comparados en entrenamiento, validación y prueba](comparacion_tres_experimentos.md)
 
+[Evaluación final con validación revisada y prueba ampliada](evaluacion_final/README.md)
+
 ## 1. Entrenamiento
 
 | Configuración | Valor |
@@ -33,7 +35,7 @@
 
 En el video 1, las métricas globales son precisión 54,9 %, recall 42,6 %, mAP50 37,75 % y mAP50–95 14,09 %.
 
-Los 159 fotogramas de la segunda fila pertenecen al video 5, una secuencia parcialmente vista durante el entrenamiento. Los fotogramas evaluados quedaron fuera del entrenamiento. La evaluación con anotaciones revisadas es la estimación vigente del subconjunto. La revisión cambió etiquetas en 85 fotogramas, no el modelo ni las imágenes. Quedaban 129 fotogramas pendientes según el registro de revisión del proyecto. La evaluación no representa una prueba independiente por secuencia ni una evaluación de todos los fotogramas. Las dos personas anotadas no se detectaron.
+Los 159 fotogramas de la segunda fila pertenecen al video 5, una secuencia parcialmente vista durante el entrenamiento. Los fotogramas evaluados quedaron fuera del entrenamiento. La evaluación del subconjunto de 159 pares es el antecedente de la [prueba ampliada de 180 pares](evaluacion_final/README.md). La revisión cambió etiquetas en 85 fotogramas, no el modelo ni las imágenes. Quedaban 129 fotogramas pendientes según el registro de revisión del proyecto. La evaluación no representa una prueba independiente por secuencia ni una evaluación de todos los fotogramas. Las dos personas anotadas no se detectaron.
 
 ![Matriz de confusión en validación](m6_final/confusion_matrix.png)
 

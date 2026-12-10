@@ -12,8 +12,9 @@ El sistema combina imágenes visibles y térmicas para localizar fuego y persona
 |---|---:|
 | Canales de entrada | 4 (RGB + T) |
 | Parámetros | 2,61 millones |
-| AP50 de fuego, validación por secuencia (video 1) | 38,6 % |
-| AP50 de fuego, fotogramas excluidos con etiquetas revisadas (video 5) | 64,1 % |
+| AP50 de fuego, validación revisada (video 1, 150 pares) | 38,78 % |
+| AP50 de fuego, prueba ampliada (video 5, 180 pares) | 63,68 % |
+| AP50 de persona, prueba ampliada (video 5, 180 pares) | 36,84 % |
 | Inferencia en GTX 1650 | 9,91 ms |
 | Procesamiento completo | 28,96 ms/par (34,5 pares/s) |
 
@@ -22,7 +23,8 @@ La evaluación del video 5 corresponde a fotogramas no usados para entrenar, per
 ## Explorar el proyecto
 
 - [Arquitectura M6](entrega_rgbt/ARQUITECTURA.md)
-- [Resultados y curvas](entrega_rgbt/resultados/README.md)
+- [Evaluación final y gráficas](entrega_rgbt/resultados/evaluacion_final/README.md)
+- [Resultados de referencia y latencia](entrega_rgbt/resultados/README.md)
 - [Tres experimentos comparados en entrenamiento, validación y prueba](entrega_rgbt/resultados/comparacion_tres_experimentos.md)
 - [Resultados de los experimentos anteriores](entrega_rgbt/resultados/experimentos_anteriores/README.md)
 - [Modelo entrenado (.pt)](entrega_rgbt/modelos/m6_final.pt)

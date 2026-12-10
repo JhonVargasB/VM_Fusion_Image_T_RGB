@@ -21,7 +21,7 @@ Propuesta de exposición de aproximadamente 12–15 minutos. Priorizar el modelo
 
 - Diagrama: [arquitectura](ARQUITECTURA.md).
 - Gráficas: [entrenamiento](resultados/m6_final/results.png), [matriz de confusión](resultados/m6_final/confusion_matrix.png), [PR](resultados/m6_final/BoxPR_curve.png).
-- Tabla: [métricas finales y latencia](resultados/README.md).
+- [Métricas finales y gráficas para la presentación](resultados/evaluacion_final/README.md) · [Latencia](resultados/README.md).
 - [Comparación de experimentos anteriores](resultados/experimentos_anteriores/README.md).
 - [Tabla de los tres experimentos para el informe](resultados/comparacion_tres_experimentos.md).
 - Demo: ejecutar el comando indicado en [reproducción](README.md).
@@ -30,4 +30,4 @@ Propuesta de exposición de aproximadamente 12–15 minutos. Priorizar el modelo
 
 El proyecto implementa y evalúa un detector multimodal compacto, con registro RGB–T, fusión de características y atención CPCA, capaz de procesar videos grabados a 34,5 pares/s en una GTX 1650. La detección de incendios pequeños y la generalización a nuevas secuencias permanecen como limitaciones.
 
-Mostrar AP50 de fuego de 38,6 % en la validación por secuencia y 64,1 % en los fotogramas excluidos con etiquetas revisadas, aclarando que este último conjunto pertenece a una secuencia parcialmente vista. No presentar AP50 como accuracy ni atribuir la variación por revisión de etiquetas a un nuevo entrenamiento.
+Mostrar el AP50 de fuego de 38,78 % en los 150 pares de validación revisada y de 63,68 % en los 180 pares del test ampliado. El test reúne fotogramas reservados de una secuencia parcialmente vista. El checkpoint se mantuvo fijo durante la revisión de etiquetas.

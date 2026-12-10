@@ -1,0 +1,26 @@
+[
+  {
+    "subset": "anadidos",
+    "pairs": 21,
+    "instances": {
+      "fire": 7,
+      "person": 10
+    },
+    "images_with_class": {
+      "fire": 4,
+      "person": 5
+    }
+  },
+  {
+    "subset": "ampliado",
+    "pairs": 180,
+    "instances": {
+      "fire": 325,
+      "person": 12
+    },
+    "images_with_class": {
+      "fire": 131,
+      "person": 6
+    }
+  }
+]
