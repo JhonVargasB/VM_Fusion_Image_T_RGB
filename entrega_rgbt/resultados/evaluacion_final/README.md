@@ -16,6 +16,8 @@ El entrenamiento usó 400 pares de RGBT-3M y 22 de FLAME2-DT. Para la validació
 
 [Gráfica en PDF](metricas_m6_final.pdf) · [Métricas del checkpoint final](metricas_finales.csv)
 
+[Ejemplos de aciertos, omisiones y falsos positivos](ejemplos/README.md)
+
 ## Curvas por época
 
 Las primeras 10 épocas corresponden a la corrida original. Las 20 siguientes corresponden a la prueba de ajuste iniciada desde el último checkpoint original. La versión revisada y la versión anterior de validación usan los mismos 150 pares para comparar las etiquetas. La curva de prueba usa los 180 pares y se reporta como evidencia exploratoria.
