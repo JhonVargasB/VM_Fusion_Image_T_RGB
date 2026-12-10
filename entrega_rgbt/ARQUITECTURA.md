@@ -28,6 +28,8 @@ flowchart LR
 
 Implementación: [fusión](src/models/mid_fusion.py) · [CPCA](src/models/mid_fusion_cpca.py) · [entrenamiento](experiments/train_m6_reviewed.py) · [aumentos](src/augment.py).
 
+[Código comentado del flujo principal](flujo_m6.py)
+
 ## Evolución del diseño
 
 Se exploraron las variantes M0 (RGB), M1 (térmica), M2 (fusión temprana), M3 (ECA), M4 (Coordinate Attention), M5 (fusión intermedia), M6 (CPCA) y M7 (CPCA + PPAS). M6 es el modelo elegido para la entrega; los resultados exploratorios no constituyen una ablación controlada bajo un único protocolo.
