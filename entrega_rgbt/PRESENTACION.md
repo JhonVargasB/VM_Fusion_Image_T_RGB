@@ -24,7 +24,7 @@ Propuesta de exposición de aproximadamente 12–15 minutos. Priorizar el modelo
 - [Métricas finales y gráficas para la presentación](resultados/evaluacion_final/README.md) · [Latencia](resultados/README.md).
 - [Comparación de experimentos anteriores](resultados/experimentos_anteriores/README.md).
 - [Tabla de los tres experimentos para el informe](resultados/comparacion_tres_experimentos.md).
-- [Código comentado del flujo principal](flujo_m6.py).
+- [Script ejecutable del entrenamiento M6](entrenar_m6.py).
 - Demo: ejecutar el comando indicado en [reproducción](README.md).
 
 ## Mensaje central

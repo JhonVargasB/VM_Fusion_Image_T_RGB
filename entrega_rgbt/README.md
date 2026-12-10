@@ -44,6 +44,8 @@ python -m experiments.live_video5 --benchmark --weights modelos/m6_final.pt \
 
 ## Preparación y entrenamiento
 
+[Script ejecutable del entrenamiento M6](entrenar_m6.py).
+
 La térmica FLAME2-DT debe estar convertida a gris de 8 bits, organizada por secuencias. Véase [conversión](datos/flame2_dt_thermal.txt) y [script](scripts/recover_flame2_thermal.py). Los manifiestos conservan IDs, rutas, cajas, hashes y correcciones geométricas.
 
 ```bash
@@ -52,9 +54,9 @@ python -m scripts.preparar_datos final \
   --flame-thermal /ruta/al/derivado/flame2_dt_thermal/png \
   --output salidas/datos_final
 
-python -m experiments.train_m6_reviewed \
-  --dataset salidas/datos_final/dataset.yaml --profile aug \
-  --fresh-coco --weights /ruta/yolo11n.pt --epochs 10 --device 0
+python entrenar_m6.py \
+  --dataset salidas/datos_final/dataset.yaml \
+  --weights /ruta/yolo11n.pt --epochs 10 --device 0
 ```
 
 El manifiesto publicado contiene 419 pares de entrenamiento y 1.623 de validación (video 1). El checkpoint entregado procede de la corrida histórica con 422 pares; por tanto, no se garantiza una reproducción idéntica de sus pesos o métricas. Se seleccionó la época 8 por mAP50–95 de las dos clases en validación. Los detalles de la corrida se encuentran en [stage.json](resultados/m6_final/stage.json).
