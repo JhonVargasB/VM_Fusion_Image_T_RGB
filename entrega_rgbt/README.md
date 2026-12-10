@@ -44,7 +44,7 @@ python -m experiments.live_video5 --benchmark --weights modelos/m6_final.pt \
 
 ## Preparación y entrenamiento
 
-[Script ejecutable del entrenamiento M6](entrenar_m6.py).
+[Script ejecutable del entrenamiento M6](entrenar_m6.py). El archivo contiene la carga RGB–T, los aumentos, la arquitectura y el entrenamiento de 10 épocas. Guarda los pesos de cada época y evalúa el mejor checkpoint en entrenamiento y validación. Si el test está preparado en `salidas/datos_video5/dataset.yaml`, genera también `evaluacion_test.json`.
 
 La térmica FLAME2-DT debe estar convertida a gris de 8 bits, organizada por secuencias. Véase [conversión](datos/flame2_dt_thermal.txt) y [script](scripts/recover_flame2_thermal.py). Los manifiestos conservan IDs, rutas, cajas, hashes y correcciones geométricas.
 
