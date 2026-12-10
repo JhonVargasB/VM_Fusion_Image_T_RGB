@@ -54,9 +54,8 @@ python -m scripts.preparar_datos final \
   --flame-thermal /ruta/al/derivado/flame2_dt_thermal/png \
   --output salidas/datos_final
 
-python entrenar_m6.py \
-  --dataset salidas/datos_final/dataset.yaml \
-  --weights /ruta/yolo11n.pt --epochs 10 --device 0
+cp /ruta/yolo11n.pt yolo11n.pt
+python entrenar_m6.py
 ```
 
 El manifiesto publicado contiene 419 pares de entrenamiento y 1.623 de validación (video 1). El checkpoint entregado procede de la corrida histórica con 422 pares; por tanto, no se garantiza una reproducción idéntica de sus pesos o métricas. Se seleccionó la época 8 por mAP50–95 de las dos clases en validación. Los detalles de la corrida se encuentran en [stage.json](resultados/m6_final/stage.json).
