@@ -1,0 +1,33 @@
+experimento,conjunto,detalle,pares,clase,precision_pct,recall_pct,ap50_pct,ap50_95_pct
+"1. YOLO11n RGB, reparto histórico",Entrenamiento,Reparto histórico,7854,Promedio global,93.168905,88.600606,93.897226,61.287806
+"1. YOLO11n RGB, reparto histórico",Entrenamiento,Reparto histórico,7854,smoke,93.846003,94.667106,97.965141,75.594080
+"1. YOLO11n RGB, reparto histórico",Entrenamiento,Reparto histórico,7854,fire,90.575308,83.912109,89.421576,49.920723
+"1. YOLO11n RGB, reparto histórico",Entrenamiento,Reparto histórico,7854,person,95.085406,87.222603,94.304960,58.348615
+"1. YOLO11n RGB, reparto histórico",Validación,Fotogramas de videos compartidos,3366,Promedio global,91.481909,85.445880,91.285831,57.016962
+"1. YOLO11n RGB, reparto histórico",Validación,Fotogramas de videos compartidos,3366,smoke,92.951512,91.752325,96.326449,71.724971
+"1. YOLO11n RGB, reparto histórico",Validación,Fotogramas de videos compartidos,3366,fire,90.204292,80.686523,86.640200,45.299199
+"1. YOLO11n RGB, reparto histórico",Validación,Fotogramas de videos compartidos,3366,person,91.289924,83.898792,90.890846,54.026715
+"2. YOLO11n RGB, separación por video",Entrenamiento,"Videos 3, 4, 5 y 10",7542,Promedio global,87.961191,82.160834,87.092815,55.430227
+"2. YOLO11n RGB, separación por video",Entrenamiento,"Videos 3, 4, 5 y 10",7542,smoke,92.324687,95.455319,97.583248,74.976477
+"2. YOLO11n RGB, separación por video",Entrenamiento,"Videos 3, 4, 5 y 10",7542,fire,80.956373,72.511240,75.079099,42.370669
+"2. YOLO11n RGB, separación por video",Entrenamiento,"Videos 3, 4, 5 y 10",7542,person,90.602515,78.515943,88.616098,48.943535
+"2. YOLO11n RGB, separación por video",Validación,Video 1,1623,Promedio global,38.139493,18.380911,20.572335,7.115301
+"2. YOLO11n RGB, separación por video",Validación,Video 1,1623,smoke,0.000000,0.000000,0.003690,0.000985
+"2. YOLO11n RGB, separación por video",Validación,Video 1,1623,fire,42.415066,15.341959,17.044305,3.867115
+"2. YOLO11n RGB, separación por video",Validación,Video 1,1623,person,72.003414,39.800772,44.669011,17.477802
+"2. YOLO11n RGB, separación por video",Prueba,Videos 2 y 8,1295,Promedio global,24.939089,17.171566,14.681310,6.809426
+"2. YOLO11n RGB, separación por video",Prueba,Videos 2 y 8,1295,smoke,45.944230,38.977636,36.620756,18.390621
+"2. YOLO11n RGB, separación por video",Prueba,Videos 2 y 8,1295,fire,4.646521,2.617801,1.247013,0.248577
+"2. YOLO11n RGB, separación por video",Prueba,Videos 2 y 8,1295,person,24.226516,9.919262,6.176161,1.789080
+"2. YOLO11n RGB, separación por video",Prueba exploratoria,Video 9,760,Promedio global,16.829816,15.671482,8.762740,2.126666
+"2. YOLO11n RGB, separación por video",Prueba exploratoria,Video 9,760,fire,0.377793,0.526316,0.074710,0.011550
+"2. YOLO11n RGB, separación por video",Prueba exploratoria,Video 9,760,person,33.281839,30.816649,17.450769,4.241782
+3. Modelo final RGB–T,Entrenamiento,RGBT-3M y FLAME2-DT,422,Promedio global,86.480030,69.708474,79.659954,44.989335
+3. Modelo final RGB–T,Entrenamiento,RGBT-3M y FLAME2-DT,422,fire,81.233878,77.284595,84.391911,46.482985
+3. Modelo final RGB–T,Entrenamiento,RGBT-3M y FLAME2-DT,422,person,91.726182,62.132353,74.927997,43.495685
+3. Modelo final RGB–T,Validación,Video 1,1623,Promedio global,54.875810,42.643085,37.748117,14.089891
+3. Modelo final RGB–T,Validación,Video 1,1623,fire,53.905064,48.182378,38.617639,9.034329
+3. Modelo final RGB–T,Validación,Video 1,1623,person,55.846557,37.103791,36.878594,19.145454
+3. Modelo final RGB–T,Prueba por fotogramas,"Video 5, etiquetas revisadas",159,Promedio global,35.939107,31.446541,32.056335,13.315700
+3. Modelo final RGB–T,Prueba por fotogramas,"Video 5, etiquetas revisadas",159,fire,71.878214,62.893082,64.112671,26.631401
+3. Modelo final RGB–T,Prueba por fotogramas,"Video 5, etiquetas revisadas",159,person,0.000000,0.000000,0.000000,0.000000

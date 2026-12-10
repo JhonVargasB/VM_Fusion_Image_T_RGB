@@ -4,6 +4,8 @@
 
 [Comparación de experimentos anteriores, validación histórica y separación por video](experimentos_anteriores/README.md)
 
+[Tres experimentos comparados en entrenamiento, validación y prueba](comparacion_tres_experimentos.md)
+
 ## 1. Entrenamiento
 
 | Configuración | Valor |
