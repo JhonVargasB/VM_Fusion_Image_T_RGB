@@ -1,39 +1,35 @@
-# Arquitectura M6
+# Arquitectura final M6
 
-M6 adapta YOLO11n a una entrada RGB–T de cuatro canales. El cargador conserva el orden **R, G, B, T**, ajusta la imagen a **640 × 640** con relleno y escala los valores de 8 bits a **[0, 1]**. En los aumentos geométricos se aplica la misma transformación a ambos sensores y a las cajas.
+[Inicio](../README.md) · [Resultados](resultados/README.md)
+
+M6 adapta YOLO11n para procesar imágenes visibles y térmicas con fusión intermedia. La entrada se organiza en R, G, B, T, se ajusta a 640 × 640 con relleno y se normaliza a [0, 1]. Los aumentos geométricos mantienen la correspondencia de ambas modalidades y sus cajas.
 
 ```mermaid
 flowchart LR
     RGB["RGB · 3 canales"] --> R["Rama RGB hasta P2"]
-    IR["IR · 1 canal"] --> T["Rama térmica hasta P2"]
+    IR["Térmica · 1 canal"] --> T["Rama térmica hasta P2"]
     R --> F["Concatenación y proyección P2"]
     T --> F
-    F --> B["Backbone y neck YOLO11n"]
+    F --> B["Backbone compartido YOLO11n"]
     B --> A["CPCA en P3"]
-    A --> D["Cabeza de detección P3, P4 y P5"]
-    A --> P["Ruta hacia P4 y P5"]
-    P --> D
+    A --> N["Backbone restante y neck"]
+    N --> D["Detección P3, P4 y P5"]
     D --> O["Fuego y persona · NMS"]
 ```
 
-La prueba del primer paso comprobó las dos ramas, la concatenación, el gradiente de CPCA y la actualización de sus pesos. El modelo final registró **2.608.970 parámetros antes de fusionar las capas**. [Evidencia del primer paso](resultados/m6_final/first_step.json)
+| Componente | Función |
+|---|---|
+| Dos ramas iniciales | Extraer características visibles y térmicas por separado |
+| Concatenación y proyección P2 | Combinar características de ambas modalidades |
+| CPCA en P3 | Ponderar características por canal y posición espacial |
+| Neck y cabeza de detección | Integrar escalas y predecir cajas y clases |
 
-- [Fusión y ramas RGB–T](src/models/mid_fusion.py)
-- [Bloque CPCA y ubicación en el grafo](src/models/mid_fusion_cpca.py)
-- [Entrenador y selección del checkpoint](experiments/train_m6_reviewed.py)
-- [Aumentos RGB–T](src/augment.py) · [Aumentos térmicos](src/thermal_profiles.py)
+**2.608.970 parámetros** antes de fusionar capas para inferencia. La prueba del primer paso verificó gradientes y actualización de pesos de ambas ramas y CPCA ([registro](resultados/m6_final/first_step.json)).
 
-## Diseños anteriores
+Implementación: [fusión](src/models/mid_fusion.py) · [CPCA](src/models/mid_fusion_cpca.py) · [entrenamiento](experiments/train_m6_reviewed.py) · [aumentos](src/augment.py).
 
-| Diseño | Descripción | Código |
-|---|---|---|
-| M0 | Baseline RGB | [M0](experiments/train_m0_rgb.py) |
-| M1 | Baseline térmico | [M1](experiments/train_m1_thermal.py) |
-| M2 | Fusión temprana RGB–T de cuatro canales | [M2](experiments/train_m2_ef4.py) |
-| M3 | Fusión temprana con ECA | [M3](experiments/train_m3_ef4_eca.py) |
-| M4 | Fusión temprana con atención de coordenadas | [M4](experiments/train_m4_ef4_ca.py) |
-| M5 | Fusión media por concatenación | [M5](experiments/train_mid_fusion.py) |
-| M6 | Fusión media con CPCA | [M6 histórico](experiments/train_mid_fusion_cpca.py) |
-| M7 | Variante con CPCA y PPAS | [M7](experiments/train_mid_fusion_ppas.py) |
+## Evolución del diseño
 
-El diseño de seis canales de las pruebas antiguas concatena RGB con tres copias de la térmica. Sus métricas corresponden al reparto histórico 70/30 con videos compartidos entre entrenamiento y validación. [Curvas históricas de seis canales](resultados/referencia_6_canales/)
+Se exploraron las variantes M0 (RGB), M1 (térmica), M2 (fusión temprana), M3 (ECA), M4 (Coordinate Attention), M5 (fusión intermedia), M6 (CPCA) y M7 (CPCA + PPAS). M6 es el modelo elegido para la entrega; los resultados exploratorios no constituyen una ablación controlada bajo un único protocolo.
+
+La implementación de CPCA se inspira en el trabajo de Zhang, Rui y Song, *Remote Sensing* 17(15), 2593 (2025), DOI: [10.3390/rs17152593](https://doi.org/10.3390/rs17152593). El artículo emplea una arquitectura de fusión distinta y añade PPAS. Las variantes anteriores se conservan en el [archivo](https://github.com/JhonVargasB/VM_Fusion_Image_T_RGB/tree/archivo-desarrollo/entrega_rgbt).

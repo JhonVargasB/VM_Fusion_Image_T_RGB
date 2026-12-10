@@ -1,63 +1,65 @@
-# Detección RGB–T de fuego y personas
+# M6 — Implementación y reproducción
 
-Entrega del proyecto de Visión de Máquina. El modelo principal es **M6**, basado en YOLO11n con fusión media RGB–térmica y atención CPCA. La demostración lee los MP4 del video 5, registra la térmica con una homografía fija y abre una ventana local con las detecciones.
+[Inicio](../README.md) · [Arquitectura](ARQUITECTURA.md) · [Resultados](resultados/README.md) · [Sustentación](PRESENTACION.md)
 
-- [Arquitectura y flujo de inferencia](ARQUITECTURA.md)
-- [Particiones y etiquetas derivadas](datos/particiones/)
-- [Resultados, curvas y tiempos](resultados/README.md)
-- [Checkpoint principal](modelos/m6_final.pt)
-- [Diseños y corridas anteriores](resultados/experimentos_anteriores/)
+Modelo final: [m6_final.pt](modelos/m6_final.pt). Detecta fuego (ID 0) y persona (ID 1). La entrada es RGB más una banda térmica de 8 bits.
 
-## Entorno
+## Organización
 
-Se verificó con Python 3.10, PyTorch 2.12.0+cu130, Ultralytics 8.4.60 y una GTX 1650. Instala PyTorch y torchvision con soporte CUDA adecuado a tu equipo, y las demás dependencias en el mismo entorno.
+| Ruta | Contenido |
+|---|---|
+| `modelos/` | Checkpoint final |
+| `resultados/` | Métricas, curvas y latencia del modelo final |
+| `datos/` | Manifiestos y protocolo de anotación |
+| `configuracion/` | Homografía de la demostración |
+| `experiments/` | Entrenamiento final, evaluación, demo y módulos auxiliares |
+| `src/` | Implementación y dependencias del modelo |
+| `scripts/` | Preparación de datos |
+
+Los experimentos no necesarios para la entrega están en la [rama de archivo](https://github.com/JhonVargasB/VM_Fusion_Image_T_RGB/tree/archivo-desarrollo/entrega_rgbt). Se mantienen los módulos auxiliares importados por el entrenamiento y el checkpoint.
+
+## Entorno y datos
+
+Entorno histórico: Python 3.10, PyTorch 2.12.0+cu130, Ultralytics 8.4.60, GTX 1650. Instala PyTorch y torchvision compatibles con tu equipo y ejecuta:
 
 ```bash
 pip install -r requirements.txt
+export RGBT_DATA_ROOT=/ruta/al/dataset
 ```
 
-Ejecuta los siguientes comandos desde esta carpeta. Los MP4 y las imágenes originales se leen desde tu copia local. `RGBT_DATA_ROOT` debe apuntar al directorio que contiene `RGBT-3M`, `Datasets` y `videos`.
+La ruta debe contener `RGBT-3M`, `Datasets` y `videos`. Las imágenes y MP4 originales no se incluyen. Ejecuta los comandos desde `entrega_rgbt/`.
 
-## Demo local y latencia
+## Demostración y medición
 
 ```bash
-export RGBT_DATA_ROOT=/ruta/al/dataset
 python -m experiments.live_video5 --local --weights modelos/m6_final.pt --device 0 --step 3
 ```
 
-Pulsa **Q** o **Esc** para salir. Usa `--start 30` para comenzar en el segundo 30. El script admite `--rgb`, `--thermal` y `--matrix` para cambiar las entradas. Esta demo usa los MP4 grabados y mide el procesamiento en la laptop.
+Q o Esc cierra la ventana. `--start 30` inicia en el segundo 30. Se pueden indicar `--rgb`, `--thermal` y `--matrix` para cambiar las entradas.
 
 ```bash
 python -m experiments.live_video5 --benchmark --weights modelos/m6_final.pt \
   --device 0 --start 30 --step 3 --frames 60 --metrics salidas/latencia.json
 ```
 
-## Preparar datos y entrenar
+## Preparación y entrenamiento
 
-Los manifiestos congelan los ID, las rutas relativas, las cajas revisadas, los hashes de entrada y las correcciones geométricas. La térmica de FLAME2-DT debe estar disponible en su conversión a gris de 8 bits, con subcarpetas por secuencia. [Método de conversión](datos/flame2_dt_thermal.txt) · [Script de recuperación](scripts/recover_flame2_thermal.py)
+La térmica FLAME2-DT debe estar convertida a gris de 8 bits, organizada por secuencias. Véase [conversión](datos/flame2_dt_thermal.txt) y [script](scripts/recover_flame2_thermal.py). Los manifiestos conservan IDs, rutas, cajas, hashes y correcciones geométricas.
 
 ```bash
 python -m scripts.preparar_datos final \
   --data-root "$RGBT_DATA_ROOT" \
   --flame-thermal /ruta/al/derivado/flame2_dt_thermal/png \
   --output salidas/datos_final
-```
-
-El derivado de entrenamiento contiene **419 pares** y conserva **1.623 pares del video 1 en validación**. Usa `sin-video3` para generar el protocolo de **303 pares de entrenamiento** con el video 3 reservado. Las clases YOLO en ambas vistas son **0 fuego** y **1 persona**.
-
-```bash
-python -m experiments.train_m6_reviewed \
-  --dataset salidas/datos_final/dataset.yaml --profile aug \
-  --fresh-coco --weights /ruta/yolo11n.pt --device 0 --smoke
 
 python -m experiments.train_m6_reviewed \
   --dataset salidas/datos_final/dataset.yaml --profile aug \
   --fresh-coco --weights /ruta/yolo11n.pt --epochs 10 --device 0
 ```
 
-Cada entrenamiento guarda un checkpoint por época. La selección para dos clases usa el mAP50–95 de fuego y persona en el video 1. Los pesos y las métricas ya publicados describen la corrida histórica de 422 pares.
+El manifiesto publicado contiene 419 pares de entrenamiento y 1.623 de validación (video 1). El checkpoint entregado procede de la corrida histórica con 422 pares; por tanto, no se garantiza una reproducción idéntica de sus pesos o métricas. Se seleccionó la época 8 por mAP50–95 de las dos clases en validación. Los detalles de la corrida se encuentran en [stage.json](resultados/m6_final/stage.json).
 
-## Evaluación
+## Evaluación de fotogramas revisados
 
 ```bash
 python -m scripts.preparar_datos video5 \
@@ -68,6 +70,4 @@ python -m experiments.evaluar_entrega \
   --output salidas/evaluacion_video5 --device 0
 ```
 
-Para evaluar el video 3, usa el protocolo `video3` al preparar los datos y declara si el checkpoint vio esa secuencia durante el entrenamiento. El modelo principal sí vio ese video. Consulta el alcance de las evaluaciones archivadas en [Resultados](resultados/README.md).
-
-La comparación de inferencia por recortes está en `experiments/eval_m6_tiles.py` y usa el checkpoint de la corrida histórica de tres clases. Sus resultados archivados se mantienen separados de los de M6 final.
+Esta evaluación usa los 159 fotogramas revisados disponibles y excluye los tres empleados para entrenar. No es una prueba por secuencia independiente. Para los resultados y sus límites, consulta [Resultados](resultados/README.md).

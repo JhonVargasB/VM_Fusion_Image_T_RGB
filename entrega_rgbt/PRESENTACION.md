@@ -1,0 +1,31 @@
+# Sustentación del proyecto
+
+[Inicio](../README.md) · [Arquitectura](ARQUITECTURA.md) · [Resultados](resultados/README.md)
+
+Propuesta de exposición de aproximadamente 12–15 minutos. Priorizar el modelo final, su funcionamiento y la evidencia experimental.
+
+| Diapositiva | Contenido | Tiempo |
+|---|---|---:|
+| 1. Problema | Detección de incendios desde imágenes aéreas y restricciones de cómputo | 1 min |
+| 2. RGB y térmica | Información complementaria: contexto visual y focos de calor | 1 min |
+| 3. Antecedentes | RGBT-3M, FLAME2 y fusión multimodal; explicar la diferencia con el artículo de referencia | 1 min |
+| 4. Datos | Pares alineados, clases fuego/persona, revisión de etiquetas y separación por secuencia | 1,5 min |
+| 5. Evolución del modelo | De RGB y fusión temprana a fusión intermedia y CPCA (M0–M7, sin detallar corridas descartadas) | 1 min |
+| 6. Arquitectura M6 | Dos ramas hasta P2, concatenación, CPCA en P3, detección multiescala; 2,61 M parámetros | 2 min |
+| 7. Entrenamiento | Transferencia COCO, 422 pares históricos, 10 épocas; mejor checkpoint en época 8 | 1 min |
+| 8. Resultados | Validación por secuencia, evaluación de fotogramas excluidos y métricas de fuego | 2 min |
+| 9. Demo y latencia | Homografía, detecciones sobre video, 9,91 ms inferencia y 34,5 pares/s totales | 2 min |
+| 10. Conclusiones | Logros, limitaciones y próximos pasos | 1 min |
+
+## Material para las diapositivas
+
+- Diagrama: [arquitectura](ARQUITECTURA.md).
+- Gráficas: [entrenamiento](resultados/m6_final/results.png), [matriz de confusión](resultados/m6_final/confusion_matrix.png), [PR](resultados/m6_final/BoxPR_curve.png).
+- Tabla: [métricas finales y latencia](resultados/README.md).
+- Demo: ejecutar el comando indicado en [reproducción](README.md).
+
+## Mensaje central
+
+El proyecto implementa y evalúa un detector multimodal compacto, con registro RGB–T, fusión de características y atención CPCA, capaz de procesar videos grabados a 34,5 pares/s en una GTX 1650. La detección de incendios pequeños y la generalización a nuevas secuencias permanecen como limitaciones.
+
+Mostrar AP50 de fuego de 38,6 % en la validación por secuencia y 64,1 % en los fotogramas excluidos con etiquetas revisadas, aclarando que este último conjunto pertenece a una secuencia parcialmente vista. No presentar AP50 como accuracy ni atribuir la variación por revisión de etiquetas a un nuevo entrenamiento.
