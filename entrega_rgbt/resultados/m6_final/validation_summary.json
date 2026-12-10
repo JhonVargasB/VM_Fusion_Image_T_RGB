@@ -1,0 +1,44 @@
+{
+  "variant": "m6_reviewed",
+  "run": "train_aug_20261210T161833068092Z",
+  "split": "val",
+  "videos": [
+    "video1"
+  ],
+  "images": 1623,
+  "dataset_fingerprint": "445f78dbab2bc2f518eae2378ccdaf2137ab375f4ec851d14512bc0b876b451d",
+  "checkpoint": "weights/best.pt",
+  "epochs_completed": 10,
+  "epochs_elapsed_seconds": 557.763,
+  "total_time_seconds": 592.387,
+  "global_metrics": {
+    "precision": 0.5487581025685613,
+    "recall": 0.42643084743205484,
+    "map50": 0.37748116793322517,
+    "map50_95": 0.14089891249702527
+  },
+  "classes": [
+    {
+      "class_id": 0,
+      "class_name": "fire",
+      "images": 1623,
+      "instances": 1623,
+      "precision": 0.5390506390309996,
+      "recall": 0.4818237831176833,
+      "ap50": 0.3861763923351343,
+      "ap50_95": 0.09034328679325362,
+      "f1": 0.5088332365958592
+    },
+    {
+      "class_id": 1,
+      "class_name": "person",
+      "images": 1008,
+      "instances": 1609,
+      "precision": 0.5584655661061231,
+      "recall": 0.37103791174642636,
+      "ap50": 0.368785943531316,
+      "ap50_95": 0.19145453820079691,
+      "f1": 0.4458550233916876
+    }
+  ]
+}

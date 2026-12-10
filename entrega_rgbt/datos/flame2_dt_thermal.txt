@@ -1,0 +1,90 @@
+FLAME2-DT | recuperación de índices térmicos de 8 bits
+
+Origen
+1.280 JPEG de IR/images, 640 x 512, secuencias 3 a 7. Se usa una sola
+copia por fotograma. Los 1.280 archivos tienen únicamente el marcador
+APP0 entre sus segmentos APP. No se encontró metadato radiométrico
+visible en esos segmentos.
+
+Método
+Se extrajeron 10 LUT RGB originales de 256 entradas con la función
+dirp_get_pseudo_color_lut del SDK oficial DJI 1.4 y cinco R-JPEG del
+modelo Mavic 2 Enterprise Advanced incluidos en ese paquete. Las cinco
+muestras devuelven exactamente las mismas tablas. Se compararon con las
+22 LUT de OpenCV 4.13.0 con la misma rejilla por imagen (paso 6 y origen
+alternado) y distancia euclidiana RGB. El histograma de colores usa los
+419.430.400 píxeles, con histogramas de canal de 8 bits y distribución
+conjunta de 5 bits por canal. Los dos intervalos conjuntos más frecuentes
+parten de RGB (120,0,0) y (128,0,0).
+
+Rainbow 1 fue primero globalmente (RMSE 20,58 por canal en la muestra),
+por secuencia, y en 1.264 fotogramas. La segunda tabla global fue DJI
+Medical (44,80) y la primera de OpenCV fue Twilight Shifted (50,79).
+Turbo ganó en la rejilla de 16 fotogramas (7 de secuencia 4 y 9 de
+secuencia 6). Fuera de los índices 0–6 estimados, Rainbow 1 obtuvo
+menor error cuadrático en cada una de esas 16 imágenes en una segunda
+rejilla más densa. Los 16 tienen entre 64,7 % y 75,8 % de sus muestras
+en índices 0–6. Se mantuvo la misma LUT para todos los fotogramas.
+
+Salida y comprobaciones
+png/<secuencia>/<fotograma>.png guarda el índice de la entrada de
+Rainbow 1 más cercana a cada RGB. En empate se escoge el menor índice.
+Se conservan los 256 niveles originales y no se aplica estiramiento
+por imagen. Los PNG son monocromáticos de 8 bits y sin pérdidas.
+
+Al reaplicar Rainbow 1, el RMSE RGB por canal fue 20,58/255, equivalente
+a 21,86 dB de PSNR. Como control, reaplicar la LUT a la luminancia gris
+convencional produjo 128,87/255. Esta prueba mide consistencia de color.
+La comparación de contraste usa P90 dentro de cajas térmicas de fuego
+menos P90 en su vecindad, excluyendo las demás cajas. El contraste por
+fotograma subió de +50 a +91 niveles de mediana y fue positivo en
+todos los fotogramas para ambos procedimientos. Por caja individual,
+de 27.109 evaluables, 26.402 tuvieron contraste positivo, 116 igual
+a cero y 591 negativo (frente a 247 negativas en gris convencional).
+Se excluyeron seis cajas con menos de 16 píxeles interiores o exteriores.
+Las cajas contienen fondo y la región exterior puede contener otras
+fuentes cálidas. Este resultado no certifica el orden píxel a píxel.
+
+Se reabrieron los 1.280 PNG y se comprobaron sus dimensiones, su modo
+monocromático y el error de reconstrucción calculado desde ellos. Los
+1.280 JPEG de entrada siguen coincidiendo con los SHA-256 registrados.
+
+La polaridad también se verificó en los cinco R-JPEG del SDK con sus
+mediciones radiométricas. La correlación de rangos de Spearman por
+muestra fue 0,981 a 0,998. La mediana de índices recuperados en el
+decil frío fue 9–17 y en el decil caliente 233–242. El 0,71 % de
+los píxeles FLAME tienen una alternativa a 32 niveles o más cuyo error
+RGB está a menos de 5 unidades del mínimo. El orden individual de
+esos píxeles queda incierto. La escala representa índices de pantalla
+relativos y no aporta temperatura absoluta ni calibración común entre
+fotogramas o secuencias.
+
+Archivos
+ajuste_paletas.csv     Error de 32 LUT, global y por secuencia.
+metricas_fotogramas.csv Error de reconstrucción, percentiles y contraste.
+metricas_secuencias.csv Métricas agregadas globales y por grupo.
+excepciones_turbo.csv  Reevaluación más densa de las 16 excepciones.
+distribucion_colores.npz Histogramas RGB. RGB conjunto usa índice
+                       (R5 << 10) | (G5 << 5) | B5.
+paletas_rgb.npz        LUT ordenadas por índice, RGB, 256 x 3.
+lut_y_luminancia.png   Rainbow 1 arriba, luminancia de su RGB abajo.
+muestras/              Original, gris, índice, reconstrucción y error.
+resumen.json           Procedencia, estadísticas y verificación.
+png/                   Las 1.280 imágenes monocromáticas derivadas.
+
+Reproducir con las tablas extraídas, desde Proyecto_VM, en el entorno ia
+python scripts/recover_flame2_thermal.py \
+    --lut-file artifacts/flame2_dt_thermal/paletas_rgb.npz \
+    --output artifacts/flame2_dt_thermal_repeticion
+
+Para repetir la extracción oficial, usar --sdk-root con el SDK 1.4
+extraído. En Linux, añadir tsdk-core/lib/linux/release_x64 del SDK a
+LD_LIBRARY_PATH antes de ejecutar. No se requiere el SDK para usar
+--lut-file.
+
+SDK oficial
+https://www.dji.com/downloads/softwares/dji-thermal-sdk
+https://dl.djicdn.com/downloads/dji_thermal_sdk/20221108/dji_thermal_sdk_v1.4_20220929.zip
+SHA-256 del ZIP: 98dc5c0da4e57fe2a400a6862d49bedb44a4101e7ac2f92f73acf52e7e3b8d3c
+Paletas OpenCV
+https://docs.opencv.org/4.13.0/d3/d50/group__imgproc__colormap.html

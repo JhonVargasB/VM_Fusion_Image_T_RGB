@@ -1,0 +1,27 @@
+{
+  "checkpoint": "runs/m6_reviewed/train_aug_20261210T161833068092Z/weights/best.pt",
+  "video": 3,
+  "scope": "training_diagnostic",
+  "pairs": 116,
+  "classes": {
+    "fire": {
+      "precision": 0.6752417788704804,
+      "recall": 0.85,
+      "ap50": 0.8516305596251366,
+      "ap50_95": 0.4434940976953844
+    },
+    "person": {
+      "precision": 0.8930734833424222,
+      "recall": 0.4474561887336483,
+      "ap50": 0.5942316230778769,
+      "ap50_95": 0.2326675243326573
+    }
+  },
+  "global": {
+    "metrics/precision(B)": 0.7841576311064513,
+    "metrics/recall(B)": 0.6487280943668241,
+    "metrics/mAP50(B)": 0.7229310913515068,
+    "metrics/mAP50-95(B)": 0.3380808110140209,
+    "fitness": 0.3380808110140209
+  }
+}

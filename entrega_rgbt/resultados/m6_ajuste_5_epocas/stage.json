@@ -1,0 +1,60 @@
+{
+  "variant": "m6_reviewed",
+  "stage": "train",
+  "profile": "aug",
+  "holdout": {
+    "video": 3,
+    "verified_test_pairs": 116
+  },
+  "initialization": "holdout_checkpoint",
+  "configuration": {
+    "model": {
+      "model": "yolo11n",
+      "dataset": "C",
+      "channels": 4,
+      "fusion": "p2_concat",
+      "attention": "cpca_p3",
+      "classes": [
+        "fire",
+        "person"
+      ]
+    },
+    "settings": {
+      "imgsz": 640,
+      "batch": 2,
+      "optimizer": "SGD",
+      "momentum": 0.937,
+      "weight_decay": 0.0005,
+      "seed": 42,
+      "amp": false,
+      "deterministic": true,
+      "nbs": 2,
+      "warmup_epochs": 0,
+      "patience": 0,
+      "workers": 0,
+      "epochs": 5,
+      "lr0": 0.00015,
+      "fliplr": 0.5
+    },
+    "save_all": true,
+    "augmentation": "rgbt-moderate",
+    "thermal_train": "a1"
+  },
+  "dataset_fingerprint": "5bd019857388bc4d6a9a75c397d72d132b10aa6b188e6b5ea9ceb54f2b72a8b0",
+  "source_dataset_fingerprint": "5bd019857388bc4d6a9a75c397d72d132b10aa6b188e6b5ea9ceb54f2b72a8b0",
+  "dataset": "artifacts/team_jhon_recent_fire_person/dataset/dataset.yaml",
+  "source_checkpoint": "runs/m6_reviewed/train_aug_20261210T155939568622Z/weights/best.pt",
+  "source_sha256": "8360457d18b83c19c13b5bc19f246a10bd7e519bc086291c7a1895cbdc9771c0",
+  "checkpoint_selection": "video1_fire_person_map50_95",
+  "software": {
+    "python": "3.10.20",
+    "torch": "2.12.0+cu130",
+    "cuda_build": "13.0",
+    "ultralytics": "8.4.60",
+    "code_sha256": "d48707516dd156cb75ca4b1c27ef7e3e7704825a7193bbedce5cfe630d16c028",
+    "mid_fusion_cpca_sha256": "1976cc19e832eb2063d448d2ade3552bee0fdf25f66b032ff1180195d596e73b"
+  },
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "transfer_key": "70769c872540532219aff78483fa0484427a5f0b753ccea7af220b8bae7ba319"
+}

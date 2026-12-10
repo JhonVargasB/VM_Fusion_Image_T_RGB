@@ -1,0 +1,60 @@
+{
+  "variant": "m6_reviewed",
+  "stage": "train",
+  "profile": "aug",
+  "holdout": {
+    "video": 3,
+    "verified_test_pairs": 116
+  },
+  "initialization": "coco",
+  "configuration": {
+    "model": {
+      "model": "yolo11n",
+      "dataset": "C",
+      "channels": 4,
+      "fusion": "p2_concat",
+      "attention": "cpca_p3",
+      "classes": [
+        "fire",
+        "person"
+      ]
+    },
+    "settings": {
+      "imgsz": 640,
+      "batch": 2,
+      "optimizer": "SGD",
+      "momentum": 0.937,
+      "weight_decay": 0.0005,
+      "seed": 42,
+      "amp": false,
+      "deterministic": true,
+      "nbs": 2,
+      "warmup_epochs": 0,
+      "patience": 0,
+      "workers": 0,
+      "epochs": 10,
+      "lr0": 0.001,
+      "fliplr": 0.5
+    },
+    "save_all": true,
+    "augmentation": "rgbt-moderate",
+    "thermal_train": "a1"
+  },
+  "dataset_fingerprint": "5bd019857388bc4d6a9a75c397d72d132b10aa6b188e6b5ea9ceb54f2b72a8b0",
+  "source_dataset_fingerprint": "5bd019857388bc4d6a9a75c397d72d132b10aa6b188e6b5ea9ceb54f2b72a8b0",
+  "dataset": "artifacts/team_jhon_recent_fire_person/dataset/dataset.yaml",
+  "source_checkpoint": "yolo11n.pt",
+  "source_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "checkpoint_selection": "video1_fire_person_map50_95",
+  "software": {
+    "python": "3.10.20",
+    "torch": "2.12.0+cu130",
+    "cuda_build": "13.0",
+    "ultralytics": "8.4.60",
+    "code_sha256": "d48707516dd156cb75ca4b1c27ef7e3e7704825a7193bbedce5cfe630d16c028",
+    "mid_fusion_cpca_sha256": "1fc6672653ce8bd86dc1c64700ee6e88a207786df5c47a5365353c7caddbaea5"
+  },
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "transfer_key": "5c610fa798cdeed6ae0fb141331b822da07371c170d9ccf542e9649b7936afdd"
+}

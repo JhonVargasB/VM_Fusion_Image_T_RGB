@@ -1,0 +1,1858 @@
+[
+  {
+    "id": "rgbt3m__video3_frame_02077",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02077.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02077.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "3c4b9ea2198a329b9adc7ed0244f5cdbe6c4ffb7b7369948f92e287ab48360d1",
+    "thermal_sha256": "e2f362ecb81922d9761b7c6847bcb911b1a1486bc09ceb316224f9330c9083f5",
+    "labels": "0 0.449285806 0.872339669 0.050822901 0.148743984\n0 0.502057713 0.926998603 0.052804859 0.084228521\n0 0.453362248 0.526391920 0.089246937 0.378473372\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02297",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02297.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02297.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "3523d750fe0a9abe28f40752ee2781dc4def703ee33c3222251ba25f47d47150",
+    "thermal_sha256": "3fd1c7d533422568aad49a7cfe39fd67fb966a48bf4004afb1b1eadf3eb8a35e",
+    "labels": "0 0.473200369 0.631597746 0.063735159 0.081043810\n0 0.524365025 0.695194964 0.026056954 0.060669923\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02517",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02517.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02517.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "7784f5c067228171d5c0d77c5fc82371a3004a4ea6eeb210f63ba9d14f5113ed",
+    "thermal_sha256": "a8649811f3cd8cb2f7362a161ffd38d35119327a6705b609aaf967f5e3d39e8e",
+    "labels": "1 0.492969000 0.468750000 0.010937000 0.012500000\n0 0.514849799 0.535118206 0.018942846 0.036510305\n0 0.482309365 0.501983854 0.039386116 0.054765457\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01527",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01527.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01527.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "d30881968483358460cebd1a83ac7b634900283f17aca0d1ffc4e3019c092882",
+    "thermal_sha256": "853492a20b7ca6ed6009ba4e1f25dcbf3f8aacf41592ed3bedd0fdc426490b0c",
+    "labels": "0 0.446501021 0.306608424 0.042618225 0.089713615\n1 0.488281000 0.276042000 0.014063000 0.031250000\n0 0.494120111 0.339904236 0.032183979 0.065613985\n0 0.550941307 0.396949307 0.046370489 0.082436425\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02407",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02407.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02407.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "9c0a384443827be989317aff23fe6a8656de00a38369b2581c963f84514bcc8e",
+    "thermal_sha256": "ec675135e8549e898dd369cf5e0aef3ce0a748ddfc4d8e06d456d0d3780d4a91",
+    "labels": "1 0.483594000 0.532292000 0.014063000 0.027083000\n0 0.523628132 0.648167675 0.018149122 0.047533416\n0 0.472421680 0.595232735 0.067411026 0.108462612\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01257",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01257.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01257.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "7f64fbe8e6032dc425fe8bdba4762c00d5416a99f142da64039cf6407e0e864f",
+    "thermal_sha256": "c581d861859a297818ee420d1e0c4e12a9d1defdde80a756cd40ded26e6935ec",
+    "labels": "0 0.462581426 0.406757800 0.060118425 0.092018756\n1 0.467187000 0.369792000 0.009375000 0.022917000\n0 0.521808871 0.467891447 0.025927318 0.048973822\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01327",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01327.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01327.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "9bf8b53b3b9be05317a2541f9120a3f97195168c2ca18516a4652b10560b9371",
+    "thermal_sha256": "558f59e599cceeaa0d2d4744b7fdfa24dc35055af3734b7fc35ef06b2e8fea12",
+    "labels": "0 0.476138740 0.463632495 0.077931802 0.114490552\n1 0.468750000 0.388542000 0.012500000 0.031250000\n0 0.548550881 0.533582156 0.039668796 0.066892480\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01348",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01348.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01348.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "2f26e8d3fd7301b27a0977b6d60c2b9e1165a9c3f36563a30f6198b6f67474fb",
+    "thermal_sha256": "4c5d5062b7c845ec9da11704a81fd2416aef72bad3914e042cc68974038027ca",
+    "labels": "0 0.477271657 0.423091045 0.078964239 0.105285652\n1 0.471875000 0.333333000 0.012500000 0.033333000\n0 0.545875340 0.500375193 0.029121563 0.071683848\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01369",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01369.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01369.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "ea020816feb3dec806052068527ab02125dc6de36ca7ecdb65b1a742268b0d4d",
+    "thermal_sha256": "1029182ac47c2804c86fdf8b6f86cc49b6cf99491dd007ccf291c8d722a792cf",
+    "labels": "0 0.475613754 0.396951818 0.079271176 0.125498136\n1 0.487500000 0.309375000 0.015625000 0.035417000\n0 0.548851145 0.482724344 0.031735037 0.080893231\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01397",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01397.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01397.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "3834c6f3f986259bb7601cdab80503dcde499215b5343fb3dbf3b83941fa0ca9",
+    "thermal_sha256": "f543686cfe9a0a9ec6a41b871b2a89ab703e7ed622d5153f3c9c4c9904b69b03",
+    "labels": "0 0.473705092 0.409356310 0.094856060 0.127359334\n1 0.493750000 0.330208000 0.018750000 0.031250000\n0 0.549694655 0.488716819 0.031585695 0.070787800\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01425",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01425.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01425.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "5dc0934bda000fec3e3e6c05c0232650fa50a28e7f3fd5677ae3c0143e7912dc",
+    "thermal_sha256": "ba25af97aad6c80d29bff20cfee5be247b2b750fff093742bcc046c7cb181dd8",
+    "labels": "0 0.470662393 0.292776199 0.084717109 0.123663794\n1 0.503906000 0.204167000 0.014063000 0.029167000\n0 0.547742811 0.374395825 0.026881443 0.070937141\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01446",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01446.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01446.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "d77e8bc81529ffb4667284f78ce4b4bcbdbe30ed8d4932df7690045df0e2d554",
+    "thermal_sha256": "8a1e6b250dd0f75ec24902214ea7e0e363ea565947b40902c1bcb4dc00632c83",
+    "labels": "0 0.472705665 0.414859589 0.088708762 0.106823987\n1 0.520312000 0.347917000 0.015625000 0.037500000\n0 0.549653795 0.503217458 0.032929768 0.075268040\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01474",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01474.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01474.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "b993dea0a7a6927d209732267a8a17ddf7b250bbc9238d44e461c98d4226ba63",
+    "thermal_sha256": "115f706b8a36e6423f53ff59b320a26680ba66bedaa3c46b2e0a221079979ebb",
+    "labels": "0 0.473584008 0.341012116 0.092565279 0.123360907\n1 0.505469000 0.271875000 0.023438000 0.047917000\n0 0.548428181 0.406799457 0.038082044 0.082884449\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01495",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01495.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01495.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "5ffdb960758594171f15bd157c515517682ea30526ae5359529449e7bfc3bb23",
+    "thermal_sha256": "a2562fbeec1fa137bbbee82b07cb277989bae91148898b7cbdda10ea5d414f28",
+    "labels": "0 0.469766513 0.283000188 0.085578987 0.134219493\n1 0.496094000 0.228125000 0.014063000 0.039583000\n0 0.547851528 0.359325167 0.042535028 0.084615065\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01516",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01516.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01516.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "10885eb1bd4b4356cedfae9595b51e5c9bfd762de12b50f878c301f8c3199e47",
+    "thermal_sha256": "374300c02fd9176979f9369cb1c6e39a07282ff4441517e5acde7e6592b4c22a",
+    "labels": "0 0.465798045 0.286800703 0.093188615 0.115671478\n1 0.485938000 0.235417000 0.015625000 0.045833000\n0 0.543443977 0.355147089 0.036282831 0.084353963\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01541",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_01541.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_01541.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "cd3fceec2f9a950da1e347fc44c2c85600039b38ddf8567de5c919edf6c56fdd",
+    "thermal_sha256": "c80ea51be5380a40ea9bd375de5df54dc3c21c8bc0ea7f068b477ee9ee54dbfe",
+    "labels": "0 0.475208511 0.338825814 0.091934239 0.127645994\n1 0.496094000 0.301042000 0.017188000 0.047917000\n0 0.562867579 0.430813188 0.036089183 0.078078460\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01565",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01565.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01565.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "ba2eb15f1f84943dc537aeef039e2f4e9735ec196ae24da673a3d3727c7ca2da",
+    "thermal_sha256": "fadf4bd8736bf5430b72209781d11eedd7d1ff833d691cdad22195adbcaa4e17",
+    "labels": "0 0.491690352 0.346360063 0.104369109 0.128781191\n1 0.503906000 0.327083000 0.017188000 0.045833000\n0 0.582458678 0.442021348 0.045732584 0.085280710\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01621",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_01621.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_01621.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "b6e0d8241d5c651358632278ba926318f2793168a0eaeb3ad541606d047c6cb3",
+    "thermal_sha256": "c2d7ef4f6932974296fa893a5938a3c903079649602ea2ee03a3a482af1043bf",
+    "labels": "0 0.460218551 0.169191763 0.104689605 0.144923139\n1 0.483594000 0.141667000 0.017188000 0.054167000\n0 0.561736529 0.278087655 0.039794398 0.091406838\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01670",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_01670.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_01670.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "b1ff187d5f2d7a8ca5f10db9c1a615ae9aa345de4881c686047ee63a5b6dd7f7",
+    "thermal_sha256": "7070f446888295f07d52d1960ff6805549b9bbe815b25419e2f62d5b953fe9c9",
+    "labels": "0 0.497894227 0.506662313 0.100698890 0.116782721\n1 0.518750000 0.417708000 0.018750000 0.052083000\n0 0.588181230 0.598243164 0.038664582 0.086695901\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01695",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01695.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01695.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "fe5e15547073cc9ddeb0bec99527f6a8f9c3369d10b59d908f5b22ac220937b5",
+    "thermal_sha256": "300e15ebca33aec88c74b5a0bcc9b11b6a7c30a667ecd4004dfb01bf943a01f6",
+    "labels": "0 0.485129734 0.451742556 0.104690310 0.141283267\n1 0.498437000 0.377083000 0.021875000 0.045833000\n0 0.586915601 0.555206627 0.044486272 0.098630609\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01713",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01713.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01713.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "a0a4cb79fbd38956e79b41080896a5b908558ef9fdea4a84b5575cb2ca39f2a7",
+    "thermal_sha256": "5904c0a647ba5b9448aaadf6b9121f896ac53a56e8786d805d16bdaf073bd51c",
+    "labels": "0 0.489300623 0.447589308 0.118632388 0.146103252\n1 0.484375000 0.368750000 0.021875000 0.054167000\n0 0.586606499 0.552016569 0.050587429 0.098537387\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02019",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02019.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02019.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "fc95c8386973d4cebaf37d27897af955bd60848df40b8e6ed80590ec7c9b28ca",
+    "thermal_sha256": "833dfafd3f3d67c70516076f4a3c66afce7da88977621d0d901c8c1251d7344b",
+    "labels": "0 0.463325744 0.567583839 0.113095607 0.156103819\n1 0.426563000 0.488542000 0.025000000 0.031250000\n0 0.566154730 0.677045421 0.048722615 0.113499426\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02037",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02037.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02037.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "b2cb796c60057bde9d0a312c5621492785db443d5d1b97c4109d4c246fdd61d7",
+    "thermal_sha256": "a1a3cbf66c36413252926e85c26982ebcafaba24383f060128357028f8c31fc6",
+    "labels": "1 0.426563000 0.593750000 0.021875000 0.033333000\n0 0.562860594 0.777690395 0.047602555 0.102298825\n0 0.474655860 0.670911330 0.119846433 0.175476086\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02055",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02055.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02055.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "37469bdc8fae3a376a4f61a225c7d615d443d9d5a53841c0e9b2ece23f0d3d36",
+    "thermal_sha256": "effe16c168f35c890ca884eb383481bb187c96c1781b1a8057568b5da100bde5",
+    "labels": "0 0.474445342 0.800067488 0.104725621 0.164275485\n0 0.561549998 0.900902789 0.039162142 0.097012097\n1 0.433594000 0.725000000 0.017188000 0.033333000\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02085",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02085.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02085.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "7ac4fd07e51409c064930daa29be72117a63a5f113b347311b81eb356fb82252",
+    "thermal_sha256": "8ee3d6968c4b9545f22051d9db3656da0251cba3c6e9010c218a1b0025866384",
+    "labels": "0 0.457061285 0.761279809 0.048464066 0.118839352\n0 0.499870491 0.816017185 0.047522199 0.079256352\n1 0.436719000 0.701042000 0.014063000 0.031250000\n0 0.555217286 0.878942612 0.036289948 0.096773195\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02103",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02103.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02103.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "c759835cbcef412cb95bc2a3c761bf9dae30b4fca8a2354d7a0b4302c7ba7ca1",
+    "thermal_sha256": "02fd8a7b6bacbbae6d5153ec6a44cac2306e08172474fd356fdb1e5a15792211",
+    "labels": "0 0.449054493 0.590189337 0.057719167 0.130585957\n0 0.499964340 0.643877434 0.039903981 0.090413370\n1 0.425000000 0.529167000 0.015625000 0.033333000\n0 0.547357804 0.699911367 0.042562285 0.096325171\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02121",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_02121.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_02121.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "e6d04a3100303007f89233ac7ba2107f583f99c48dcfc9ba9961aca97db23e98",
+    "thermal_sha256": "d5bff6f81a7af803c21f87ccdad7d3dcaf65224e6fe0987a7c640b7f5e66bfc7",
+    "labels": "0 0.455321707 0.629222907 0.036475120 0.110643890\n1 0.425781000 0.564583000 0.017188000 0.037500000\n0 0.498441600 0.680266139 0.040332762 0.063004792\n0 0.548512290 0.740145604 0.034029604 0.079510441\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02139",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02139.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02139.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "c5a4efc26cebb1dbf2afbd03d1dea966040519577d7bb079b4da85c899c27d3a",
+    "thermal_sha256": "fa45f9439f22adaf8f32089d79925dcf12962804646c23b6d895219660073994",
+    "labels": "0 0.456606490 0.687333136 0.040452100 0.121169373\n1 0.428906000 0.622917000 0.014063000 0.041667000\n0 0.502106382 0.735932709 0.040177185 0.080719941\n0 0.555464345 0.794201097 0.035841924 0.072430555\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02157",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02157.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02157.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "46ef9ef9523d9ab1271324cb458e25f5a6cbaf97ef06597e22f45887a7adcb69",
+    "thermal_sha256": "ba237c66eb55a42739a0518ccb47f828347a17609d55641d7113e978088233fe",
+    "labels": "0 0.450431819 0.516808551 0.041588153 0.097954872\n0 0.495709991 0.556145821 0.037052425 0.069459027\n1 0.429688000 0.442708000 0.015625000 0.039583000\n0 0.551198188 0.623581090 0.034945876 0.081540377\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02175",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02175.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02175.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "6e2fba62aed2e9ddbfe60c057beb4057bab1e737184cf62d4699d529a1d93523",
+    "thermal_sha256": "3771ad3615718ec6a14751f641eecde030d2a0aaede4360b44b7a83c0d209ba1",
+    "labels": "0 0.456379361 0.486209133 0.037759723 0.098969384\n0 0.504738699 0.539818670 0.038486278 0.054473677\n1 0.428125000 0.421875000 0.021875000 0.035417000\n0 0.549183191 0.593563598 0.032481744 0.087364690\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02217",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02217.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02217.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "4eb1f59315a710d1094239bd379a0f1efac696bfa57365660434610fd14e3c1e",
+    "thermal_sha256": "feb3fc239244efee59323635717c3150d6fbcec9230bb95c3ef3e9109e579a6d",
+    "labels": "0 0.452198802 0.625774566 0.036426424 0.086915445\n1 0.434375000 0.571875000 0.021875000 0.031250000\n0 0.492385416 0.672803182 0.029946052 0.050298996\n0 0.540536863 0.731221618 0.026445864 0.065336840\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02235",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02235.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02235.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "64b253c58642c5c02689b969d92108ee164fd5421c16e4bbd6d71cd8fc0c72f8",
+    "thermal_sha256": "2c629f765970306143f10821bc4d9dbfdf54d5e4e84708b01f739431b38fea25",
+    "labels": "0 0.460785596 0.671996664 0.031766177 0.076942115\n1 0.448437000 0.609375000 0.015625000 0.027083000\n0 0.493391804 0.714616092 0.031890601 0.041483708\n0 0.537144153 0.761544537 0.026834774 0.062744109\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02253",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02253.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02253.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "b890aa13722acf0ee58fe6db86126ed1e513af19d481814af9e1eb5c9b0e4fc8",
+    "thermal_sha256": "f38cb53de324569d96d8faecc3d24f079cc9204203d15e6eb51d92f6415a1d52",
+    "labels": "0 0.463568900 0.716132141 0.032307495 0.081317256\n1 0.466406000 0.660417000 0.017188000 0.025000000\n0 0.495522107 0.758116838 0.023496632 0.029888436\n0 0.533759015 0.804712849 0.022686403 0.055311611\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02277",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02277.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02277.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "eec132db9bd57c1b604cad3b90547e69a9822eeafb6de62fb100fa7d78dbb183",
+    "thermal_sha256": "49be3628ffe5f7251c494cc76473663c5f683cdc0fb425025320c420527b08ea",
+    "labels": "0 0.469530168 0.664991402 0.047323494 0.074213464\n1 0.457031000 0.600000000 0.010937000 0.025000000\n0 0.519281278 0.725648782 0.021714129 0.046237050\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02295",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02295.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02295.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "ac9b06370066bb5c25afb4ddc402bfbc699ce089586d051d6240b4de305f1daf",
+    "thermal_sha256": "b2370c9dcf134c9005f345894cb69952bd622a477bce83fc99dd0076f9126856",
+    "labels": "0 0.463445730 0.622184069 0.029136447 0.066809409\n1 0.463281000 0.570833000 0.014063000 0.020833000\n0 0.489033063 0.654724530 0.019445488 0.027655805\n0 0.522090393 0.691887019 0.017500939 0.049261904\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02319",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02319.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02319.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "e547def48124b424cf73a07354a600b427003f528c9a8f463862fce97e106310",
+    "thermal_sha256": "39efdb76d048aeb19bb679c589607e538934be4f0a2c562a604d9bfa29f5a019",
+    "labels": "1 0.470313000 0.548958000 0.012500000 0.027083000\n0 0.489338716 0.642103669 0.019445488 0.029038596\n0 0.461337213 0.605027605 0.032668420 0.058595738\n0 0.521618226 0.676587002 0.017112030 0.046150625\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02337",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02337.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02337.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "90f8afcec57d5d166f3a9d5a48b21ae4efe0406d0511045ae0720d27626d209a",
+    "thermal_sha256": "0bdea61e04853ce81a783c99b6e223e9dded4a5e8220813c1f2d9cec763532f6",
+    "labels": "0 0.460649832 0.476476336 0.029147468 0.059974141\n1 0.467969000 0.411458000 0.017188000 0.022917000\n0 0.484557400 0.511908143 0.020223308 0.034742606\n0 0.512947813 0.536279821 0.021001127 0.048224811\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02355",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02355.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02355.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "18ecba4d2730d7d9b2409a4cfa5fc8f21d1bc23bdf516d703ac56e6c3fbcb019",
+    "thermal_sha256": "97933863f395af23021266edfef95723f6fc30376fe3c97930622b4afd90dd74",
+    "labels": "0 0.463708222 0.477141057 0.034416819 0.078934159\n1 0.473438000 0.413542000 0.015625000 0.027083000\n0 0.493167289 0.506755755 0.024501315 0.042520801\n0 0.519807608 0.536572171 0.025668044 0.059632831\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02427",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02427.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02427.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "686a84ef232f8168f2b313a0623779b5be9e94116cb5e09b3786cbbf60e1562c",
+    "thermal_sha256": "7292b0409509f825516bb57387fb9d3be6159585bf288a602fa662e553f84925",
+    "labels": "0 0.481780078 0.675596591 0.029648815 0.061483143\n1 0.492188000 0.628125000 0.012500000 0.018750000\n0 0.506057154 0.689953538 0.021606098 0.044292501\n0 0.530276310 0.721319336 0.020741854 0.049261904\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02445",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02445.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02445.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "914e9e6ad113fc5b3fcc1539ca1ca78a63492d033abedf7c0b4005b2546dfd3f",
+    "thermal_sha256": "ee6c9729339bdf830cfda3ba2d11cb14fa7b99cc3172e0cef531ab6e1dfadad5",
+    "labels": "0 0.478798379 0.657566938 0.024762373 0.044096227\n1 0.492969000 0.618750000 0.014063000 0.029167000\n0 0.502522767 0.679074899 0.024847013 0.050054127\n0 0.527909932 0.714364859 0.020525793 0.045732908\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01341",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_01341.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_01341.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "a5183d4023c1faaadee64c6e4259822aa20506b7e3f452850cf3f996158e399b",
+    "thermal_sha256": "fde852df62bd7d961b8363221ee7b8617287fa83c383602ca4b21e8b1d5913dd",
+    "labels": "1 0.473438000 0.350000000 0.015625000 0.033333000\n0 0.497079714 0.458053193 0.038306056 0.082436425\n0 0.449411822 0.415383465 0.047807900 0.106414838\n0 0.545105714 0.516685851 0.036309238 0.076893372\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01390",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_01390.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_01390.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "2e0e5e3eac67bcbd1576b19f5b877676af22cb20cf95d946dfc311c5e729aae5",
+    "thermal_sha256": "db2d9e653649f4779f6b6bd55c5c5f6824fb47b30d23352297e8c99c9f64276c",
+    "labels": "0 0.456485779 0.414770823 0.036022459 0.095391968\n1 0.492969000 0.343750000 0.023438000 0.029167000\n0 0.498064940 0.454377484 0.039668796 0.078404209\n0 0.549634375 0.506958084 0.035468571 0.079026464\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01439",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01439.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01439.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "18277735c78fdefd81f2c982068be63c356a1c7dc79f50a10a0aea519ce4a109",
+    "thermal_sha256": "c09f29d83e18cd13bf1dba12f5a516fc8b5b02807cc136364832d61adfbb6785",
+    "labels": "0 0.451283786 0.428840998 0.037703954 0.096107633\n1 0.524219000 0.365625000 0.026562000 0.039583000\n0 0.495897146 0.464200800 0.045922465 0.067203607\n0 0.550220062 0.521697219 0.035841924 0.071683848\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01488",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01488.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01488.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "8973f3751c4f7883ec9168a9f4aba09d9c165895cb37cb0ef4b2b81866428ce7",
+    "thermal_sha256": "1fd7b8c03f276a898463dfc1f8f41e5bad66909ce719e0f322dd448bd2c03ee5",
+    "labels": "0 0.448051060 0.277113728 0.046019789 0.106991780\n1 0.496875000 0.231250000 0.015625000 0.037500000\n0 0.493100246 0.304415336 0.038370288 0.091798088\n0 0.546703904 0.366130043 0.035390789 0.075189221\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01537",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01537.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01537.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "a6b0498a612613cc84bf255d931eaf370f8ed3836a9fb33a95c2ccf1f577e47b",
+    "thermal_sha256": "7a19e38ff35f44a150bcaaaffe784901beb56674571996e1c6a59de94702f03f",
+    "labels": "0 0.450929466 0.369958605 0.054901600 0.113556290\n1 0.491406000 0.350000000 0.017188000 0.045833000\n0 0.505372210 0.416817975 0.043087990 0.067128978\n0 0.560255167 0.473913865 0.040322164 0.101552118\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01614",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01614.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01614.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "832c768c942fbbd44952f6f9bb9061208180be9a4d973c583ac15501813e1af1",
+    "thermal_sha256": "ff0374abfc123f94622845d56a34106a8394bee08ee3f44fc254fe56203829ff",
+    "labels": "0 0.457310885 0.190333571 0.049063780 0.117314241\n1 0.503906000 0.180208000 0.020313000 0.060417000\n0 0.516425253 0.253561317 0.041048959 0.075087270\n0 0.579288005 0.325602804 0.052418814 0.110213916\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01688",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01688.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01688.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "19302e18195a8a5025a84635872bc42fae68e69755e2de8808840f6dbd510e0a",
+    "thermal_sha256": "85d7b362f567ba43d0688f271a801cdcb47af6c4b0fa7975710678e0ce93bda5",
+    "labels": "0 0.458608036 0.439810121 0.050582696 0.123391052\n1 0.499219000 0.378125000 0.017188000 0.047917000\n0 0.524286175 0.492871487 0.050273454 0.082978514\n0 0.588905021 0.549294879 0.047602555 0.089604810\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01814",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01814.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01814.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "db3b75e2389dc6f964b1063266d62a5914a014145b33db2d8eb3a93680f33d62",
+    "thermal_sha256": "563290367020d72d21d4513efe178d050fa92072809d33392cfd07a76be9e8fa",
+    "labels": "0 0.458568595 0.423440659 0.048386190 0.132497820\n1 0.462500000 0.344792000 0.021875000 0.056250000\n0 0.511995259 0.462808126 0.053090850 0.118278349\n0 0.581214975 0.541660358 0.053090850 0.116486253\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02031",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_02031.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_02031.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "19d568109d9cdd621a3a5b63951c31cab342d5fb62d9a21582dbab6523b9feca",
+    "thermal_sha256": "f330abfc5ea60767d9efba16be2571493a56bd73dabd541f94f0f8ead8548114",
+    "labels": "0 0.443269291 0.628210817 0.055757942 0.132809617\n1 0.425781000 0.550000000 0.020313000 0.025000000\n0 0.504414047 0.658325677 0.051746778 0.129926974\n0 0.561201095 0.731801622 0.044354381 0.117382301\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02073",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02073.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02073.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "8a2b8ca08eb5e440af71238e1b7d5b829aa4a874e3777cf80f29bbdded092274",
+    "thermal_sha256": "aa28216a130894a8c243f1d23f488d0fdfc902a0728e668e99b8bd73c92aedc1",
+    "labels": "0 0.453750642 0.894704528 0.045438140 0.104147885\n0 0.496366702 0.939401859 0.039609405 0.092029282\n1 0.436719000 0.848958000 0.020313000 0.039583000\n0 0.551848719 0.983091787 0.034838350 0.033816425\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02115",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02115.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02115.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "ff460b2bcc391496ac0b945c16099dd1cfe9fb158ca3410331d27db570b222b7",
+    "thermal_sha256": "cc42970178a844177b4fe1fd9f5d1b1fc11d4729de578501309fedb29ce3d329",
+    "labels": "0 0.451216120 0.595340176 0.045362435 0.142292173\n1 0.426563000 0.552083000 0.015625000 0.041667000\n0 0.498818675 0.664493381 0.043122315 0.066709129\n0 0.546701245 0.725102742 0.031361683 0.069443728\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02151",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_02151.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_02151.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "1814900b75d3233207852fc41ea75ee9cfe7c513160a061de49f654bc3c2eba9",
+    "thermal_sha256": "57d3f967f2b9bc49dcad178a39592dec0602d80e9d3581757c1966a33194f177",
+    "labels": "0 0.451215356 0.564324314 0.038159952 0.113847985\n1 0.429688000 0.501042000 0.015625000 0.035417000\n0 0.499515148 0.625696711 0.034525356 0.055319971\n0 0.551779705 0.685465087 0.030801653 0.071683848\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02193",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02193.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02193.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "d1f2b3a258527a355c96a16a194a135b3dc98e83b4497fb135ce48cdb1cebdde",
+    "thermal_sha256": "78e8980f4b4def2a19c360b8541afbfff2f86c92f184e14205bfa55ea084f8b1",
+    "labels": "0 0.448055034 0.483917514 0.042548213 0.105417550\n1 0.427344000 0.428125000 0.023438000 0.035417000\n0 0.492178367 0.544110799 0.032257732 0.055554982\n0 0.545269217 0.597873685 0.026881443 0.071683848\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02229",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02229.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02229.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "1344d69bba598041ccd8777e7e71619c51463a5c63e6d7794b04c86573f47c7f",
+    "thermal_sha256": "5ecbe552990b4d4048a4b77eaf253dec279f09ec4e6ca4e33c9166d7fba1e0f3",
+    "labels": "0 0.458518789 0.650624248 0.047135863 0.092716088\n1 0.434375000 0.584375000 0.018750000 0.031250000\n0 0.494920743 0.691070863 0.035001879 0.051647217\n0 0.536590519 0.733478689 0.028561533 0.080644329\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02265",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02265.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02265.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "b9f7518ee4f82e1e7ea45769ff4d91008650f90d9bd7b6b45439fe0ef9595ae3",
+    "thermal_sha256": "65fdb94fc4714fde7ce186a2655b7bf8ccb975a189e2ccbbc9e024e593335ed7",
+    "labels": "0 0.461759828 0.706212543 0.034721864 0.070190434\n1 0.462500000 0.645833000 0.015625000 0.025000000\n0 0.492561481 0.738320933 0.021281142 0.035841924\n0 0.522803105 0.770802677 0.025761383 0.050029352\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02313",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02313.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02313.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "240a2f38f7a2a042a43e2e442d6e80aef95b46b184551a6e414dd980fc60d58b",
+    "thermal_sha256": "25affcefde58acf3e039e03802ba2706f0c21222243683050bdb190beaea53bc",
+    "labels": "0 0.464666752 0.624380859 0.032224325 0.073745634\n1 0.468750000 0.573958000 0.009375000 0.022917000\n0 0.493099576 0.658640202 0.023521263 0.036588631\n0 0.525581320 0.697468953 0.025761383 0.054509593\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02349",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02349.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02349.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "61a7fc45d4c32a26a939e4b384afedbc8f358508105cd24070433324a104adbc",
+    "thermal_sha256": "cfd5912a6204dd3354ba78a2bdcd2cad0bbf2f2d5051164362b6a244ba41e380",
+    "labels": "0 0.460570657 0.471666431 0.037056336 0.072170538\n1 0.473438000 0.411458000 0.015625000 0.022917000\n0 0.490579441 0.508498407 0.026321413 0.050776059\n0 0.516620839 0.538740030 0.023521263 0.051522766\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02439",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02439.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02439.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "d16df544d2b0f230a6c1e83049c8f7155010ecf796d22e69e9650aabb027a3fc",
+    "thermal_sha256": "84b5e66376f43b7cbc48a4419a3ee43f258d379d58c3a407cb626cebffd32826",
+    "labels": "0 0.488625452 0.666452766 0.050342971 0.069374936\n1 0.495312000 0.620833000 0.015625000 0.025000000\n0 0.527330997 0.711096324 0.023334586 0.049780450\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01282",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_01282.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_01282.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "7878e8579c003f42853bf2ed8f709ea97d963052590817f6cc0dba56e1fbf818",
+    "thermal_sha256": "12f3bd902f58538e6e6d97099ac446291638facb8f60e55da432a4d6ea461d48",
+    "labels": "0 0.456945252 0.405072762 0.047963668 0.111712200\n1 0.472656000 0.373958000 0.017188000 0.027083000\n0 0.497727987 0.440319756 0.030913659 0.066307559\n0 0.538722188 0.486914257 0.043010309 0.073475944\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01313",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01313.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01313.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "9a2e3d02534c2749298ff47441467c2d31fff3b4005bf4eba336fa38bcd9d178",
+    "thermal_sha256": "a997204240a05c01b977aa5bf0b8989d325361969f551399e41d53c3a691bad6",
+    "labels": "0 0.484202830 0.445097548 0.080200733 0.115059043\n1 0.477344000 0.381250000 0.014063000 0.029167000\n0 0.549706160 0.520368822 0.034677061 0.076343298\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01572",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_01572.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_01572.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "7b4aaeae1f936d4a0605e776ddeebaa9740df1f88efddfe2bbe6bd7d3162b01b",
+    "thermal_sha256": "5196571ee97223c86a85950a1a4e5a00fc694383423181afaa9b29cd2b283528",
+    "labels": "0 0.493849422 0.345874657 0.102953998 0.141480221\n1 0.498437000 0.331250000 0.025000000 0.029167000\n0 0.581952387 0.434983754 0.038306056 0.110213916\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01590",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_01590.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_01590.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "bec632d8a31e7c2d884b3b83530d869a7ddeb3028b909921247507c36d8098c9",
+    "thermal_sha256": "e8d9559364117ef0074b917d79bfccb94e30deab5c9769aff86f2306e6928fbe",
+    "labels": "0 0.489562103 0.291369170 0.105534288 0.136098111\n1 0.502344000 0.280208000 0.023438000 0.043750000\n0 0.581643357 0.398396318 0.045026417 0.090500858\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01649",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01649.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01649.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "fbe471c002f662e8f5f7d42a11209f9d3143e4c40aa43daa266bca93134fb58c",
+    "thermal_sha256": "1b82bd700a52836a40e1b6461b584706d12b15fd0d069b7fd899c935de94f7df",
+    "labels": "0 0.497167955 0.553198725 0.109054435 0.146854129\n1 0.507812000 0.507292000 0.021875000 0.047917000\n0 0.587178677 0.656195377 0.037096391 0.104299999\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01684",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01684.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01684.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "28a0f3dcf55386262f062bb4e4565a18cf8b36a7b9c91d54e9989ee63b7970cd",
+    "thermal_sha256": "ce5c212132cb2ca6f53444ebbd19d936ae3aba6b565b12160ae7d6b2341de4b4",
+    "labels": "0 0.492609359 0.457334488 0.126448099 0.166190978\n1 0.498437000 0.380208000 0.018750000 0.047917000\n0 0.589771231 0.562831179 0.047714561 0.107525772\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01740",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_01740.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_01740.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "0d70bb7260d75ede54d64d7afb2f0351d2a733986589dccd25a91a6b3a0014ed",
+    "thermal_sha256": "0b2525d8d7289f719cf674f5ade6317c628a4a7af98685235020e09f02eacbbd",
+    "labels": "0 0.482561369 0.451967973 0.113878181 0.150754815\n1 0.466406000 0.352083000 0.020313000 0.037500000\n0 0.588223075 0.549746583 0.049058633 0.100357387\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01887",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01887.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01887.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "2c328d940d21055bd7f816866f8021cb4740c1b424547f247891543df18b60bb",
+    "thermal_sha256": "db74dbfa25214133d02c93db9f4ad558c15b6c43e3193649002efd824fbeb21e",
+    "labels": "0 0.473821327 0.449224997 0.130370747 0.152346901\n1 0.450781000 0.347917000 0.026562000 0.037500000\n0 0.579328865 0.550487794 0.047042525 0.102149483\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02379",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02379.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02379.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "6071807691dd403cb58ac9a8f26cc0cd83fa6adc88c457829220f5c4c14c3216",
+    "thermal_sha256": "c8733ccefaa95aa543388a087e153b86f699a96637b6fbcb737f33608182d9e3",
+    "labels": "0 0.474622419 0.487478839 0.062902576 0.090321648\n1 0.478125000 0.416667000 0.015625000 0.029167000\n0 0.523977744 0.543920245 0.026445864 0.053928821\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02397",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02397.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02397.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "6f95925935c8b0c1ba5de0b3713bb3ad4904a3754d5583ce1b85f38c61c47ed2",
+    "thermal_sha256": "d51516e2881e60d0b201014d59c87149a5433b03341a7a3a07e9b6e1889fc349",
+    "labels": "1 0.485938000 0.489583000 0.015625000 0.029167000\n0 0.479498838 0.549258440 0.067763637 0.084377863\n0 0.524301243 0.598914439 0.022961233 0.047789232\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02475",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02475.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02475.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "ac69eb951b6fc9093f5eb5f9d6ee9a02f63130baa18010854a8a73d19a8b5f74",
+    "thermal_sha256": "cdbba4a99e892a7518da9ae7e50fb342c47c2559b4a1b39da7b94cf89362c254",
+    "labels": "0 0.469482784 0.475772629 0.023340569 0.040373009\n1 0.479687000 0.441667000 0.012500000 0.025000000\n0 0.489553520 0.498572607 0.017920962 0.032108390\n0 0.511114677 0.522467223 0.017360932 0.042562285\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02493",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02493.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02493.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "cae9d04f411eb1c69015abc9f5511cc897a1e43f429311c1b142e24c98836234",
+    "thermal_sha256": "a981ecc41c36366f37abbbb74658463c9c1f45f89b99860e2e46d0db621ff15f",
+    "labels": "1 0.491406000 0.445833000 0.010937000 0.025000000\n0 0.471515948 0.468558384 0.025117089 0.046453111\n0 0.494877541 0.488724076 0.021065946 0.037810672\n0 0.515943487 0.517352156 0.014043964 0.030248537\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02535",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02535.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02535.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "c3db63048372541c45489972199515f1be86b8ea4dd230923e2a2ff34079fb82",
+    "thermal_sha256": "5eed255a90240fd14dbe8ae00aa4c8c3f2d3660ad2228d8043c2e23ce3b953ff",
+    "labels": "1 0.496875000 0.531250000 0.009375000 0.016667000\n0 0.468310951 0.535064006 0.021001127 0.044076440\n0 0.491256627 0.556065133 0.022556766 0.030075688\n0 0.515563488 0.580696085 0.015945300 0.034742606\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01271",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_01271.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_01271.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "7aa1b2acc9dfce156c38a78b9a054b9709eb659b8870a193334ce9be0bd5345a",
+    "thermal_sha256": "4e49b584771744e2470098a994fe45f5ca884e9b86dce1e420c875c38a1c0a67",
+    "labels": "0 0.476952042 0.458553395 0.066404084 0.071273790\n1 0.469531000 0.405208000 0.014063000 0.027083000\n0 0.529894583 0.508162801 0.027782925 0.055240162\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01289",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01289.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01289.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "a835c143d3a40c7a0359709aa4425797aceddcad6f8757682d6487b9daa34368",
+    "thermal_sha256": "8926ba519362da1397efd9fe74a3b2929f61ad2c2f51aee4f2bc23f10e02ef65",
+    "labels": "0 0.481726046 0.437371786 0.063453092 0.074744572\n1 0.475781000 0.366667000 0.014063000 0.033333000\n0 0.537710750 0.496181226 0.018616726 0.046635213\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01376",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01376.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01376.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "7ba3213606386dcaf424a927d480e95978a6637306567333125c01a58e47e635",
+    "thermal_sha256": "f9aabddb5f611a6991e5b0060236c2622389dd5601820f20bdadb22fbddcf12c",
+    "labels": "0 0.473298942 0.388951912 0.081318711 0.109790240\n1 0.488281000 0.293750000 0.014063000 0.041667000\n0 0.546615420 0.466917923 0.027295505 0.068237847\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01579",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01579.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01579.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "d197ec477330b8e8297e4431c0f55bca88b80384ea04d340f9a4a0a2f69cb355",
+    "thermal_sha256": "bedc663afb9232aa358692077e58082dd8f39af8ac645c79d8a5a37ae5d273b7",
+    "labels": "0 0.490269860 0.337767567 0.110559262 0.139648068\n0 0.581618552 0.441060640 0.031194863 0.094233217\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01607",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01607.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01607.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "c9b50c70774e3c20a7e81f2792eb97cb90748298be16c72acd48d252fd08bcdb",
+    "thermal_sha256": "b113a7f4c894a58b8fd0be839b5aa04727f08b1544ab502c96347b0f241921f9",
+    "labels": "0 0.489674783 0.294052566 0.123440586 0.131839664\n1 0.503906000 0.276042000 0.017188000 0.052083000\n0 0.581435703 0.388367225 0.040336240 0.083868165\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01656",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01656.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01656.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "b4707787627e34cbe7a7413ced979718f0a1da779f36fd0194e5646b66569317",
+    "thermal_sha256": "76b15e78504cdd53bed4c446972d7ef27913e20ee4a98a158a05dae9c4c82a56",
+    "labels": "0 0.461719000 0.536458000 0.014063000 0.022917000\n1 0.517969000 0.495833000 0.020313000 0.050000000\n0 0.488484416 0.518697477 0.118735448 0.199644444\n0 0.587040687 0.648154421 0.050301717 0.099822222\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01723",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01723.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01723.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "e581ca88be9b128c7faee94a25ebfd80ab4e029574f0e55867c63cb1a7eb764d",
+    "thermal_sha256": "8bc1da7cde29e8b367e6ec702375f7a1d4786b5d9c6431200eed9a5ea5487926",
+    "labels": "0 0.450781000 0.446875000 0.023438000 0.043750000\n1 0.482812000 0.363542000 0.021875000 0.052083000\n0 0.480038407 0.444483399 0.140657638 0.170695999\n0 0.588690115 0.555098898 0.056431507 0.102193000\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01775",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01775.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01775.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "b1d20a042a9eee6e6dfffaf0ce87459993f3089f11bf3420b2c8c866f2e8c1c4",
+    "thermal_sha256": "80b473a6542cc9514805e53b5d53fc3bca9c91071df48cffbcf06d1e94f2fc5f",
+    "labels": "0 0.453906000 0.451042000 0.029687000 0.035417000\n1 0.470313000 0.352083000 0.015625000 0.054167000\n0 0.469409069 0.454859918 0.166767738 0.161711999\n0 0.586062260 0.549191918 0.056431507 0.107808000\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01831",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_01831.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_01831.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "e6fa7cfa3ccf0781f7ec537b4dc4002fc7044bf5e297512a809c4bf512a6c533",
+    "thermal_sha256": "7a9c23e4350cd4129d61631107f75270b53053e92f51940ef08e3cb7c7b61de8",
+    "labels": "0 0.473753032 0.442022049 0.133148878 0.160615418\n1 0.464062000 0.351042000 0.031250000 0.039583000\n0 0.583990297 0.540118078 0.067919951 0.106729920\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01851",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_01851.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_01851.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "b62a7c4e3086edd3cac6a053baa0d7e44cc9f4b73c973fd19bd888ba24eb3375",
+    "thermal_sha256": "eaddf6e2d77c02713b89516c06c339a3afa24661493e5678908606c5b85d26a1",
+    "labels": "0 0.478548375 0.431253786 0.118744201 0.159120461\n1 0.463281000 0.350000000 0.032813000 0.045833000\n0 0.583835415 0.545907767 0.050886620 0.106061111\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01911",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_01911.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_01911.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "8c0341294b2edd043d9433a37250da95a8a02330dd9423ef0e732a9ac926b46b",
+    "thermal_sha256": "f9eba1d4d97b3b4d205574dd054dc588e094d1e4a0442f6f46da3e7fc28a836a",
+    "labels": "0 0.473695706 0.439938549 0.129624962 0.164782418\n1 0.448437000 0.351042000 0.031250000 0.052083000\n0 0.573074591 0.549012238 0.044875682 0.118049760\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01929",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01929.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01929.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "6185bb019f9e88ef05a87ea86cd5f4006cc69cbf6216f93d061ea6af3fd32f99",
+    "thermal_sha256": "0bbfa87da49816b833351ca4cc5465dcd77aa64d2dc46eb117615cb4bdf29bfe",
+    "labels": "0 0.468915013 0.428716393 0.128405403 0.179335785\n1 0.435156000 0.342708000 0.029687000 0.035417000\n0 0.566808167 0.535697202 0.039305527 0.087032500\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02385",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02385.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02385.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "38dc88364302530ae79bfdf5b741f66891af5a9072d341b2b6604b580212c0fc",
+    "thermal_sha256": "63e60150a3f36072d8e6df8c9cc4e79c1e88f0a8d843a1b2c18756c765539ee0",
+    "labels": "0 0.494069312 0.526755312 0.098081301 0.134190624\n1 0.479687000 0.435417000 0.015625000 0.025000000\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02403",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02403.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02403.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "21f43d9c86e077a83739cd7f167abafe1dc6d8a411d677de14a24ae4789c7943",
+    "thermal_sha256": "d460f5abc4ef86ee5e6dc878418cdace154a60dfb27848ba0868ca303e435740",
+    "labels": "1 0.483594000 0.513542000 0.010937000 0.022917000\n0 0.494363192 0.596487981 0.101951961 0.125102719\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02499",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02499.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02499.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "b69c9dcc79ac5b5371887fda3fd998513292c5f3db109500ba880846ee268141",
+    "thermal_sha256": "a1350e56bdcc4b669ea706c65ea044d792562f55d00472ef95c5412244b00ba1",
+    "labels": "0 0.488850117 0.488217894 0.087026611 0.109679898\n1 0.492188000 0.445833000 0.015625000 0.029167000\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02523",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02523.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02523.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "08936e897a4455cc2bb8f7c77d470598e1428ab159d10fe9865b8fea725226cb",
+    "thermal_sha256": "ac54ff6183a29210d079ddbf911c6a19c57917b5d4ea5e345b04183510e2aea2",
+    "labels": "1 0.493750000 0.489583000 0.009375000 0.020833000\n0 0.488854543 0.525001874 0.080131805 0.103721527\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02199",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02199.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02199.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "1532ae29252561b553e6594298db0ac30f2e5d344c3535a137c8b8e874aad1fd",
+    "thermal_sha256": "5101d3247d8ab511ea63b2c394a86cd97a86d602019aec7af2e2e9feab8b0b95",
+    "labels": "0 0.466744274 0.530728712 0.092979149 0.155870226\n1 0.431250000 0.460417000 0.018750000 0.029167000\n0 0.545155562 0.623896642 0.039650128 0.091396906\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01747",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01747.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01747.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "2413d2d996e23c4e6f052de7ae112c5acfb5d424d37c620771772fc59c48b749",
+    "thermal_sha256": "7713aa5e91171936985644edfb3a1bbbaf1f23b93b702a9fccec8e6381e6a9ee",
+    "labels": "0 0.457830275 0.441447966 0.053173746 0.101301265\n1 0.468750000 0.352083000 0.021875000 0.054167000\n0 0.515118590 0.461684015 0.042814950 0.116979166\n0 0.584254206 0.554331515 0.044920603 0.098262500\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01306",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01306.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01306.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "d052d637397dfcdb7cad5b5cce3480bfa011af742b518c792d14b984eef3033a",
+    "thermal_sha256": "f8b9a1d02459f3cd2409823a111b1f2d4800f315eb3eff7aff8136b1e76dad50",
+    "labels": "0 0.461502807 0.399108078 0.043201201 0.094361870\n1 0.475000000 0.361458000 0.015625000 0.031250000\n0 0.502928471 0.438224580 0.036961984 0.071683848\n0 0.546610816 0.491539442 0.034273840 0.070787800\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01264",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01264.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01264.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "345d356629cf0850c8805b060ca99a37751d01217f6fde0aa17d3383ace04dd9",
+    "thermal_sha256": "265451653daf3571cf1c2bf1bc44a385bd5c8c794307136d31aa3aee6beaa48a",
+    "labels": "0 0.454600423 0.406248815 0.032618764 0.086040067\n1 0.470313000 0.373958000 0.015625000 0.031250000\n0 0.486660651 0.429045541 0.030723871 0.060151377\n0 0.523699085 0.472611609 0.027068120 0.054758495\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01334",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01334.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01334.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "fba3debbde4117f33bddef5fe70c05d032b06ecf3c0a3c226851f3c5b344ea17",
+    "thermal_sha256": "c3615f9e970edd3ef71d3c55f3b5d307711b25c2e1cb41ec43905120d74c10d8",
+    "labels": "0 0.458106752 0.445628439 0.034102353 0.074370327\n1 0.471875000 0.375000000 0.015625000 0.033333000\n0 0.496353511 0.477628139 0.043168984 0.078819046\n0 0.546911780 0.530001320 0.033835150 0.066373933\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01355",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01355.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01355.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "a4e2e04680158fa43e6605d38533b66b188461c0f9ab4b5efe5a933cff8aac8f",
+    "thermal_sha256": "63f1053d2886d6cb78749895b1f3040cd0805aa042fc10b0368934d86f60c869",
+    "labels": "0 0.457019824 0.363602621 0.027951929 0.070789952\n1 0.471875000 0.282292000 0.018750000 0.035417000\n0 0.495302649 0.387114243 0.036946428 0.065250416\n0 0.543189783 0.444526935 0.028390413 0.079337592\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01383",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01383.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01383.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "1a4d1972853e381e156778c28439d41bebf4d69c953f7ad5a7ff8f5ea9e70195",
+    "thermal_sha256": "db0209a5ea6ff1a443c62868acad8024cd6316feff88ae68d082f9141ebd2014",
+    "labels": "0 0.456171083 0.393758513 0.038518068 0.092054970\n1 0.488281000 0.320833000 0.017188000 0.029167000\n0 0.498391349 0.421865036 0.034721864 0.074670675\n0 0.554954386 0.489068643 0.039202104 0.076164088\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01404",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01404.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01404.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "f7c79a47380e865a614f019a177d0c4c93a5a9880685b8f61ef5f3f7c7cd4f51",
+    "thermal_sha256": "bddc0101f37b2195af0aa5d75977ebe3ebdc40a93737614369e7409910972744",
+    "labels": "0 0.452008810 0.379837348 0.041157942 0.092678370\n1 0.485938000 0.300000000 0.021875000 0.037500000\n0 0.495549013 0.407882217 0.042562285 0.079897622\n0 0.548191839 0.466498697 0.033601804 0.089604810\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01432",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_01432.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_01432.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "6685e3d1aa3d6e5c1651d944a1a7aaa361ea1062c0aa8a2c296103749928915a",
+    "thermal_sha256": "96d55bc8f7480c46618fda1d4536a2649469ea3b41ae478bcac1b05e9e234e2e",
+    "labels": "0 0.452422570 0.441106178 0.035266101 0.087229203\n1 0.521094000 0.367708000 0.026562000 0.039583000\n0 0.498897169 0.464186343 0.045362435 0.078404209\n0 0.549859904 0.523922883 0.034161834 0.082884449\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01460",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_01460.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_01460.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "4bfa7a401f25a97d97e3164912f74b9fa41244b59d241e3a990fde09599d78dc",
+    "thermal_sha256": "92faa2c87901e9588c1333d668feaa6e0ba46f7c634abac269ef1c7d689a9776",
+    "labels": "0 0.474296494 0.389046057 0.085319793 0.126658404\n1 0.517188000 0.325000000 0.021875000 0.033333000\n0 0.551230231 0.468504124 0.034945876 0.078852233\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01481",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_01481.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_01481.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "d990e8acef4643cf3907f9396b29841e61d6018e3dd81906013549b9ae13ad80",
+    "thermal_sha256": "6717c2dc33427ed1edf0593a7abcef18c497be1fd87253684c1420bbb2828dd7",
+    "labels": "0 0.467117068 0.322373304 0.089711939 0.122718350\n1 0.497656000 0.260417000 0.014063000 0.041667000\n0 0.549215036 0.389332779 0.046482495 0.096325171\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01499",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01499.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01499.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "c309d3021a1f9e15e541db441b9e2bd5ea509fe1f1aedacdba7a788bd75d155c",
+    "thermal_sha256": "9e45385961f3c54f619f17c8550a87749071ddd6d945921fd77d3ed4cb63a926",
+    "labels": "0 0.471272762 0.297666456 0.086329030 0.126603722\n1 0.496094000 0.236458000 0.014063000 0.039583000\n0 0.548711117 0.370376822 0.040322164 0.081540377\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01523",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01523.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01523.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "862397a3e82b3650f017dff9143575b962ae9a5ce9d85b996f2c0d69e6e13abc",
+    "thermal_sha256": "1bf31d511af25a5b38f38f92e2575c0b7a7ef4b42fe641ef23e1d5254426c47d",
+    "labels": "0 0.467561543 0.300578993 0.093904227 0.135969315\n1 0.485156000 0.254167000 0.017188000 0.033333000\n0 0.544128893 0.372483595 0.033734517 0.066830786\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01548",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01548.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01548.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "e57a08a0cc55b445ff578abe1a6fa14843dd16c4597614cc9f2c4a2bc4bdcf0d",
+    "thermal_sha256": "2047e381907d408ccb39a3dae38ead9ab0c3b49db852da9b8156e26a5e22e8a2",
+    "labels": "0 0.481133015 0.324075818 0.102215038 0.152091859\n1 0.490625000 0.294792000 0.028125000 0.039583000\n0 0.569194614 0.420613625 0.034961683 0.084462979\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01594",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01594.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01594.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "375e7ad086b749f9da84867619417d02bcfd00ce092f8e9856922e054ee1a622",
+    "thermal_sha256": "0b05192233a4288f3e57f1a3c5fb09d3dcc4eb3f35e057e5002e0aeb8371bb78",
+    "labels": "0 0.492670563 0.305219485 0.108156847 0.142381933\n1 0.500781000 0.293750000 0.017188000 0.045833000\n0 0.582126397 0.412607061 0.052502818 0.100079446\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01625",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01625.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01625.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "8c49c04051d0620f0177771fb92d6ff2b27e7ab78481f7671432eb524bba1672",
+    "thermal_sha256": "b05568ade3b3a1dfd5ba18db41eb4e6dff0b6676991bb3176f9cccc61a88b073",
+    "labels": "0 0.527264711 0.177182340 0.110443082 0.154094587\n1 0.550781000 0.129167000 0.020313000 0.045833000\n0 0.621324955 0.286691097 0.050009447 0.103534116\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01677",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_01677.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_01677.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "0bbfb39881e9edc84f329864efc3386406c679667328fc0bf61d716f37323463",
+    "thermal_sha256": "7eb69c68b7f13ff66d1f850f4640eb673fb1151ca86b8a4409be3d65224eb43c",
+    "labels": "0 0.490922366 0.471500019 0.111918185 0.153571868\n1 0.506250000 0.392708000 0.018750000 0.047917000\n0 0.586993679 0.580109663 0.042002255 0.113499426\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01702",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_01702.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_01702.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "6ed2c89bc13634da76e222a3ecb3623ff1a61469812712a7231d9175e412465c",
+    "thermal_sha256": "a1ca7fc7dd3946352ad5cd15054ce2cc5ef3a167e7c3ddf47b72fc46b5816e91",
+    "labels": "0 0.488119162 0.440619538 0.108197808 0.163976802\n1 0.490625000 0.379167000 0.025000000 0.045833000\n0 0.587580501 0.553521598 0.074596004 0.112006012\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_01810",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_01810.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_01810.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "deb180e4bd79f2f641aa505f9368fd3644d3b060ca0077999af55a1ce07c6239",
+    "thermal_sha256": "a739e8ffff7c25e964e20d662dbdfabb4141b51e4bcc55ffdb1a2fc07e925b50",
+    "labels": "0 0.483456081 0.445404859 0.108242703 0.143929039\n1 0.464844000 0.354167000 0.026562000 0.062500000\n0 0.579579687 0.541263995 0.054882946 0.117979666\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02001",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/test/video3_frame_02001.jpg",
+    "thermal": "RGBT-3M/ir/test/video3_frame_02001.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "599d3df6d64fd36f274aadf831efbf02c78d960126d069a5ae9d56dc99094237",
+    "thermal_sha256": "e5ce9f6f939e6734af2eb3dd29c1fb4dcaa4b852368a41273c7cf640139ddea3",
+    "labels": "0 0.465080260 0.507076343 0.120294457 0.157704465\n0 0.566972957 0.603548313 0.046884060 0.099167740\n1 0.442969000 0.401042000 0.032813000 0.047917000\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02025",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02025.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02025.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "67132c0b40fbece5361b314d2cb853fa9b31a67fbb1e9a0691e84c70d0a9b61f",
+    "thermal_sha256": "14a07bb88a71cbcae97e20de898af553f4362d1629f49bd5f2783ab9c4e7fe62",
+    "labels": "0 0.468174910 0.609042364 0.120792830 0.151552747\n1 0.424219000 0.515625000 0.023438000 0.022917000\n0 0.561672703 0.701152906 0.040322164 0.103941579\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02043",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02043.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02043.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "5dea772f8c00fef25046bb0816b0f28bb93c0d8af401901694e3f2b5310f549b",
+    "thermal_sha256": "faab61e6fd995d2b326930656481226e57249aca3cc6ca80e3976a7b402cd268",
+    "labels": "0 0.442963889 0.710492979 0.063457920 0.133469873\n1 0.424219000 0.634375000 0.020313000 0.018750000\n0 0.501582606 0.749859495 0.052659455 0.083111695\n0 0.559817418 0.822403673 0.044802405 0.100805411\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02067",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02067.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02067.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "6ee67519a97e9c8b9a1df703d7c254c4a88ec4aa0c129fa4a4eb79ffe87358dc",
+    "thermal_sha256": "a4afe91daf5dafe4a7a396bdc87ee87afbb529557a0f6ce2c29ea24f72b3028c",
+    "labels": "0 0.456439862 0.862187211 0.039573581 0.127681851\n0 0.501111353 0.922672987 0.047435943 0.068887409\n1 0.437500000 0.810417000 0.018750000 0.033333000\n0 0.550886279 0.960487242 0.035779698 0.065855387\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02089",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02089.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02089.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "d10e76b12346b3dc6d5f5cfd63fe90004f969d6672ef7ad48a66c4dcf6a2105b",
+    "thermal_sha256": "f08ae3fdf895af200c796df4872ce98075a5014336d8d0d88bc4e42064905755",
+    "labels": "0 0.451101969 0.647261741 0.043519802 0.135097365\n0 0.497813425 0.704280461 0.038768316 0.067106839\n1 0.433594000 0.590625000 0.014063000 0.035417000\n0 0.551966116 0.754012527 0.046202480 0.060981051\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02109",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02109.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02109.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "caddea78e6b2eac1dac362552b1653b2e5b90b6e47aa12f921b017df188aff28",
+    "thermal_sha256": "b2d8fb86dbeb393de1ec7d774d3c19578bf0480c981e28f63a412bccf9068d46",
+    "labels": "0 0.453769179 0.607358742 0.046392598 0.127665218\n1 0.427344000 0.546875000 0.010937000 0.027083000\n0 0.498930261 0.649985161 0.040074943 0.102148920\n0 0.545289145 0.709273395 0.051522766 0.107525772\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02127",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02127.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02127.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "9c4626385f1021eedd5ae82f4d75d543703e1acffaf64ada368840e13dec1b56",
+    "thermal_sha256": "c7c5f8e9b8d6d720025414ab1ceed823ba17810bc866d6b2e2b6250a5b47ca0e",
+    "labels": "0 0.456956458 0.627614195 0.044255700 0.123596086\n1 0.426563000 0.563542000 0.015625000 0.043750000\n0 0.499765414 0.680716345 0.035249901 0.076530961\n0 0.553680313 0.741831052 0.044354381 0.101253435\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02505",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02505.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02505.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "acb4b9355d6c522c2f1fe886eeb29e0750b1cccde0d85dcff877fe3f4b2e26a4",
+    "thermal_sha256": "93601056248ee6f4a387c844c34875a319fd80cb33647ca72e539698f6af7b35",
+    "labels": "0 0.478905115 0.482268289 0.032497596 0.047327337\n1 0.492188000 0.450000000 0.012500000 0.025000000\n0 0.514460681 0.519097898 0.015754446 0.029108215\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02529",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02529.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02529.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "ff4b7e1631e0ae6bba9e00eab7c6b6537673fa08b55b68bdd78d0deb85bcf940",
+    "thermal_sha256": "6d8e7a8d805b20718ebd896bc4ebf46617262717991d1dec2f2d2e5eacaee60e",
+    "labels": "1 0.495312000 0.514583000 0.009375000 0.016667000\n0 0.481661444 0.529099085 0.037270519 0.053295042\n0 0.513125325 0.567089807 0.019715564 0.039971281\n"
+  },
+  {
+    "id": "rgbt3m__video3_frame_02547",
+    "dataset": "rgbt3m",
+    "sequence": "video3",
+    "event": null,
+    "method": "team_verified",
+    "rgb": "RGBT-3M/rgb/train/video3_frame_02547.jpg",
+    "thermal": "RGBT-3M/ir/train/video3_frame_02547.jpg",
+    "thermal_root": "data",
+    "registration": {
+      "mode": "original"
+    },
+    "rgb_sha256": "f02f374bf85b0246d4d837f0bf9e2c1a98acb4d44c2fc41ae3a7c6bf4e7ed722",
+    "thermal_sha256": "2606139d61d1006f2d49e4ef6745c4143ddfaba4c145d07066234b016b54d09e",
+    "labels": ""
+  }
+]

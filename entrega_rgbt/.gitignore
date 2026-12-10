@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+/salidas/
+/runs/
+/artifacts/
+/yolo11n.pt

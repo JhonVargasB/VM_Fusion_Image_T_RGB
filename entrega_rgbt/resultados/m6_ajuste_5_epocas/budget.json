@@ -1,0 +1,8 @@
+{
+  "samples": 1530,
+  "updates": 765,
+  "epochs_completed": 5,
+  "elapsed_seconds": 256.796,
+  "peak_gpu_allocated_bytes": 695269888,
+  "nominal_epochs": 5
+}

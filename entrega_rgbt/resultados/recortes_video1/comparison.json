@@ -1,0 +1,103 @@
+{
+  "video": 1,
+  "checkpoint": "runs/m6_reviewed/train_aug_20261210T034612109785Z/weights/best.pt",
+  "sha256": "35cbb81342a7989fa82310511f1e065217f458ab1fd57dc8f2ade419d19b1e8f",
+  "tile_fraction": 0.6,
+  "merge_iou": 0.5,
+  "modes": {
+    "full": {
+      "classes": {
+        "smoke": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "ap50": 0.0,
+          "ap50_95": 0.0
+        },
+        "fire": {
+          "precision": 0.5284362937507575,
+          "recall": 0.6469500924214417,
+          "ap50": 0.4096286470380003,
+          "ap50_95": 0.09508681590925486
+        },
+        "person": {
+          "precision": 0.8553934685179804,
+          "recall": 0.31617004334853227,
+          "ap50": 0.4448439598647168,
+          "ap50_95": 0.16959346810900025
+        }
+      },
+      "ms_per_frame": 8.430146382615135,
+      "fire_targets": {
+        "small": 680,
+        "medium": 943
+      },
+      "min_precision": 0.7,
+      "max_fire_fp_budget": 128,
+      "best_at_precision": {
+        "confidence": 0.9322070479393005,
+        "tp": 2,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.0012322858903265558,
+        "small_recall": 0.0,
+        "fp_per_100_frames": 0.0
+      },
+      "best_within_fp_budget": {
+        "confidence": 0.7742581963539124,
+        "tp": 189,
+        "fp": 124,
+        "precision": 0.6038338658146964,
+        "recall": 0.11645101663585952,
+        "small_recall": 0.0,
+        "fp_per_100_frames": 7.640172520024645
+      }
+    },
+    "hybrid": {
+      "classes": {
+        "smoke": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "ap50": 0.0,
+          "ap50_95": 0.0
+        },
+        "fire": {
+          "precision": 0.5506446495744106,
+          "recall": 0.6598943669446055,
+          "ap50": 0.45175255179685203,
+          "ap50_95": 0.1083630560525098
+        },
+        "person": {
+          "precision": 0.9008605550203664,
+          "recall": 0.3049644056860512,
+          "ap50": 0.4448439593376683,
+          "ap50_95": 0.16959346712646312
+        }
+      },
+      "ms_per_frame": 75.58856660383286,
+      "fire_targets": {
+        "small": 680,
+        "medium": 943
+      },
+      "min_precision": 0.7,
+      "max_fire_fp_budget": 128,
+      "best_at_precision": {
+        "confidence": 0.9322070479393005,
+        "tp": 2,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.0012322858903265558,
+        "small_recall": 0.0,
+        "fp_per_100_frames": 0.0
+      },
+      "best_within_fp_budget": {
+        "confidence": 0.7742581963539124,
+        "tp": 189,
+        "fp": 124,
+        "precision": 0.6038338658146964,
+        "recall": 0.11645101663585952,
+        "small_recall": 0.0,
+        "fp_per_100_frames": 7.640172520024645
+      }
+    }
+  }
+}

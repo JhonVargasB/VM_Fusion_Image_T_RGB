@@ -1,0 +1,12 @@
+{
+  "budget": {
+    "samples": 4220,
+    "updates": 2110,
+    "epochs_completed": 10,
+    "elapsed_seconds": 592.387,
+    "peak_gpu_allocated_bytes": 695270400,
+    "nominal_epochs": 10
+  },
+  "transfer_key": "dbd5859869eab8e5560688b63501c96badb30a558b48413025dd638610b074d3",
+  "checkpoint_sha256": "b300d20cbdd6c291da937c7a1f33e3d7f90880f3831a26efd209ca4da20f4193"
+}
