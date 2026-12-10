@@ -20,6 +20,7 @@ from ultralytics.nn.tasks import DetectionModel, load_checkpoint
 import yaml
 
 
+# Rutas relativas al archivo. El YAML apunta al inventario de pares ya preparados.
 RAIZ = Path(__file__).resolve().parent
 DATOS = RAIZ / 'salidas/datos_final/dataset.yaml'
 PRUEBA = RAIZ / 'salidas/datos_video5/dataset.yaml'
@@ -40,10 +41,13 @@ class AumentosRGBT:
         dx, dy = (random.uniform(-0.05, 0.05) for _ in range(2))
         contraste = random.uniform(0.85, 1.15)
         brillo = random.uniform(-20, 20)
+        # El brillo y el contraste de este paso actúan solo sobre RGB.
         imagen = muestra['img']
         rgb = (imagen[..., :3].astype(np.float32) - 127.5) * contraste + 127.5 + brillo
         imagen[..., :3] = np.rint(rgb).clip(0, 255).astype(np.uint8)
 
+        # El relleno conserva la proporción. Después se aplica una sola matriz
+        # afín a los cuatro canales para mantener el registro entre sensores.
         muestra = self.relleno(muestra)
         alto, ancho = muestra['img'].shape[:2]
         tx, ty = (1 - escala) * ancho / 2 + dx * ancho, (1 - escala) * alto / 2 + dy * alto
@@ -67,11 +71,13 @@ class ParesRGBT(YOLODataset):
         super().__init__(data=data, **kwargs)
 
     def load_image(self, i, rect_mode=True):
+        # Cada ID enlaza la imagen visible y su térmica en el mismo marco.
         par = self.pairs[Path(self.im_files[i]).stem]
         rgb = cv2.imread(par['rgb'], cv2.IMREAD_COLOR)
         termica = cv2.imread(par['ir'], cv2.IMREAD_GRAYSCALE)
         if rgb is None or termica is None or rgb.shape[:2] != termica.shape:
             raise ValueError(f'Par RGB–T inválido: {self.im_files[i]}')
+        # OpenCV lee BGR. Al invertir esos tres canales obtenemos el orden del modelo.
         imagen = np.dstack((rgb[..., ::-1], termica))  # R, G, B, T
         alto, ancho = imagen.shape[:2]
         escala = self.imgsz / max(alto, ancho)
@@ -85,6 +91,7 @@ class ParesRGBT(YOLODataset):
             pasos = [AumentosRGBT(self.imgsz), RandomFlip(p=0.5, direction='horizontal')]
         else:
             pasos = [LetterBox(new_shape=(self.imgsz, self.imgsz), scaleup=False)]
+        # Format prepara el tensor por canales y las cajas YOLO en xywh normalizado.
         pasos.append(Format(bbox_format='xywh', normalize=True, batch_idx=True, bgr=0.0))
         return Compose(pasos)
 
@@ -92,6 +99,8 @@ class ParesRGBT(YOLODataset):
 def aumentar_termica(lote):
     """Aumentar ganancia, contraste, desplazamiento y gamma sobre T."""
     imagen = lote['img'].clone()
+    # ratio_pad identifica el área de imagen original. El ajuste térmico deja
+    # el relleno tal como estaba y conserva las cajas y los canales visibles.
     regiones = {}
     for i, ((alto, ancho), ((rh, rw), (x, y))) in enumerate(zip(lote['ori_shape'], lote['ratio_pad'])):
         region = (int(y), int(x), round(alto * rh), round(ancho * rw))
@@ -101,6 +110,7 @@ def aumentar_termica(lote):
         minimo = canal.new_tensor([.85, .80, -.08, .80]).view(4, 1, 1, 1, 1)
         maximo = canal.new_tensor([1.15, 1.20, .08, 1.25]).view(4, 1, 1, 1, 1)
         muestra = torch.rand((4, len(indices), 1, 1, 1), device=canal.device, dtype=canal.dtype)
+        # Se sortean cuatro parámetros por imagen del lote, en la escala [0, 1].
         ganancia, contraste, desplazamiento, gamma = minimo + muestra * (maximo - minimo)
         nivel = (canal * ganancia - .5) * contraste + .5 + desplazamiento
         imagen[indices, 3:4, y:y+alto, x:x+ancho] = nivel.clamp(0, 1).pow(gamma)
@@ -112,8 +122,11 @@ class FusionP2(nn.Module):
     def __init__(self, rgb, termica, canales):
         super().__init__()
         self.rgb, self.thermal = rgb, termica
+        # En P2 cada rama aporta 32 canales. Concatenar produce 64 y la
+        # convolución 1×1 los proyecta de nuevo a 32 para el backbone compartido.
         self.projection = nn.Conv2d(2 * canales, canales, 1, bias=False)
         with torch.no_grad():
+            # Al inicio la proyección conserva RGB y suma la mitad del aporte térmico.
             identidad = torch.eye(canales)
             self.projection.weight.copy_(torch.cat((identidad, .5 * identidad), dim=1)[..., None, None])
 
@@ -139,9 +152,13 @@ class CPCA(nn.Module):
         self.gain = nn.Parameter(torch.full((1, canales, 1, 1), .01))
 
     def forward(self, x):
+        # Atención de canal: el promedio y el máximo espaciales generan un
+        # peso por canal, compartido por todas sus posiciones.
         media = self.channel_mlp(x.mean(dim=(2, 3), keepdim=True))
         maximo = self.channel_mlp(x.amax(dim=(2, 3), keepdim=True))
         refinado = x * (media + maximo).sigmoid()
+        # Atención espacial: una convolución local y ramas de 7, 11 y 21
+        # agregan contexto a distintas escalas. La salida se suma al mapa original.
         local = self.local(refinado)
         espacial = local + sum(rama(local) for rama in self.spatial_branches)
         return x + self.gain * refinado * self.mix(espacial)
@@ -167,6 +184,8 @@ def construir_m6(cfg, coco):
     if any(coco.yaml.get(k) != modelo.yaml[k] for k in ('backbone', 'head')):
         raise ValueError('Los pesos COCO deben tener el mismo grafo YOLO11n.')
 
+    # Transferir por nombre y forma conserva las capas compatibles del backbone,
+    # el neck y la regresión de cajas. Los clasificadores se adaptan a dos clases.
     origen = coco.state_dict()
     destino = modelo.state_dict()
     compatibles = {k: v for k, v in origen.items() if k in destino and v.shape == destino[k].shape}
@@ -183,6 +202,8 @@ def construir_m6(cfg, coco):
     # Las dos convoluciones iniciales de YOLO11n se duplican hasta P2.
     rgb = nn.Sequential(deepcopy(coco.model[0]), deepcopy(modelo.model[1]))
     termica = deepcopy(rgb)
+    # La primera convolución térmica recibe un canal y parte del promedio
+    # de los tres filtros RGB. La segunda parte de los mismos pesos de P2.
     termica[0].conv.weight = nn.Parameter(rgb[0].conv.weight.detach().mean(1, keepdim=True))
     termica[0].conv.in_channels = 1
     p2 = modelo.model[1].conv.out_channels
@@ -204,6 +225,7 @@ def construir_m6(cfg, coco):
 class ValidacionM6(DetectionValidator):
     def get_stats(self):
         stats = super().get_stats()
+        # fitness es el criterio que emplea el entrenador para guardar best.pt.
         stats['fitness'] = stats['metrics/mAP50-95(B)']
         return stats
 
@@ -213,6 +235,8 @@ class EntrenadorM6(DetectionTrainer):
         return construir_m6(cfg, weights)
 
     def build_dataset(self, img_path, mode='train', batch=None):
+        # La misma clase de datos se usa en train y val. augment activa
+        # la geometría y el ajuste RGB exclusivamente durante el entrenamiento.
         return ParesRGBT(img_path=img_path, imgsz=TAMANO, batch_size=batch or LOTE,
                          augment=mode == 'train', hyp=copy(self.args), rect=False,
                          stride=32, pad=0.0, task='detect', data=self.data, cache=False)
@@ -242,6 +266,8 @@ def evaluar(checkpoint, archivo, split, salida):
                         hyp=args, rect=False, stride=32, pad=0.0, task='detect', data=datos, cache=False)
     loader = build_dataloader(dataset, LOTE, 0, shuffle=False)
     validador = ValidacionM6(loader, save_dir=salida, args=args)
+    # Cargar el mejor checkpoint y volver a medirlo sin aumentos. El validador
+    # compara las predicciones con las etiquetas de la partición solicitada.
     validador(model=checkpoint)
     metricas = validador.metrics
     detalle = {'pares': len(dataset), 'global': metricas.results_dict, 'clases': {
@@ -274,9 +300,11 @@ def entrenar():
     entrenador = EntrenadorM6(overrides={
         'model': 'yolo11n.yaml', 'data': str(DATOS), 'pretrained': str(PESOS_COCO),
         'epochs': EPOCAS, 'imgsz': TAMANO, 'batch': LOTE, 'device': '0',
+        # SGD usa la tasa inicial de la corrida original y su momento.
         'optimizer': 'SGD', 'lr0': .001, 'momentum': .937, 'weight_decay': .0005,
         'nbs': LOTE, 'warmup_epochs': 0, 'patience': 0, 'seed': 42, 'deterministic': True,
         'amp': False, 'workers': 0, 'cache': False, 'rect': False, 'close_mosaic': 0,
+        # save_period=1 conserva los pesos de cada época, además de best y last.
         'save': True, 'save_period': 1, 'plots': False,
         'project': str(RAIZ / 'runs/m6_reviewed'),
         'name': datetime.now().strftime('train_m6_%Y%m%d_%H%M%S_%f'),
@@ -287,6 +315,7 @@ def entrenar():
     # Medir el checkpoint elegido sin aumentos en entrenamiento y validación.
     evaluar(entrenador.best, DATOS, 'train', entrenador.save_dir)
     evaluar(entrenador.best, DATOS, 'val', entrenador.save_dir)
+    # El test se evalúa después de elegir el checkpoint con validación.
     if PRUEBA.is_file():
         prueba = yaml.safe_load(PRUEBA.read_text())
         pares_test = json.loads(Path(prueba['rgbt_pairs']).read_text())
